@@ -1,0 +1,219 @@
+guiTypes = {
+    containerWindowType = {
+        name = "OTM_CHN_launcher"
+        orientation = lower_right
+        position = { x = -215 y = -336 }
+        size = { width = 123 height = 36 }
+        buttonType = {
+            name = "otm_chn_toggle"
+            position = { x = 0 y = 0 }
+            quadTextureSprite = "GFX_tno_button_123x34"
+            buttonText = "OTM_CHN_button"
+            buttonFont = "Bomb_16"
+            pdx_tooltip = "OTM_CHN_toggle_tt"
+            clicksound = click_default
+        }
+    }
+
+    containerWindowType = {
+        name = "OTM_CHN_panel"
+        orientation = center
+        position = { x = -295 y = -198 }
+        size = { width = 590 height = 396 }
+        moveable = yes
+        click_to_front = yes
+        background = {
+            name = "background"
+            quadTextureSprite = "GFX_tiled_window_1b_border"
+        }
+        instantTextBoxType = {
+            name = "heading"
+            position = { x = 50 y = 22 }
+            font = "Bomb_24"
+            text = "OTM_CHN_heading"
+            maxwidth = 490
+            maxheight = 32
+            format = center
+        }
+        instantTextBoxType = {
+            name = "rules"
+            position = { x = 20 y = 61 }
+            font = "Bomb_16"
+            text = "OTM_CHN_rules"
+            maxwidth = 550
+            maxheight = 32
+            format = center
+        }
+        containerWindowType = {
+            name = "otm_chn_progress_frame"
+            position = { x = 20 y = 87 }
+            size = { width = 550 height = 38 }
+            background = {
+                name = "progress_bg"
+                quadTextureSprite = "GFX_metal1_internalcrt_tile"
+            }
+        }
+        instantTextBoxType = {
+            name = "count"
+            position = { x = 32 y = 97 }
+            font = "Bomb_16"
+            text = "OTM_CHN_count"
+            maxwidth = 150
+            maxheight = 32
+            format = left
+        }
+        instantTextBoxType = {
+            name = "notice"
+            position = { x = 182 y = 97 }
+            font = "Bomb_16"
+            text = "[OTM_CHN_notice]"
+            maxwidth = 376
+            maxheight = 32
+            format = right
+        }
+        instantTextBoxType = {
+            name = "name_industry"
+            position = { x = 32 y = 147 }
+            font = "Bomb_16"
+            text = "OTM_CHN_name_industry"
+            maxwidth = 184
+            maxheight = 32
+            format = left
+        }
+        instantTextBoxType = {
+            name = "reward_industry"
+            position = { x = 222 y = 147 }
+            font = "Bomb_16"
+            text = "OTM_CHN_reward_industry"
+            maxwidth = 196
+            maxheight = 32
+            format = left
+        }
+        buttonType = {
+            name = "otm_chn_industry"
+            position = { x = 435 y = 139 }
+            quadTextureSprite = "GFX_tno_button_123x34"
+            buttonText = "[OTM_CHN_status_industry]"
+            buttonFont = "Bomb_16"
+            pdx_tooltip = "OTM_CHN_tt_industry"
+            clicksound = click_default
+        }
+        instantTextBoxType = {
+            name = "name_roads"
+            position = { x = 32 y = 195 }
+            font = "Bomb_16"
+            text = "OTM_CHN_name_roads"
+            maxwidth = 184
+            maxheight = 32
+            format = left
+        }
+        instantTextBoxType = {
+            name = "reward_roads"
+            position = { x = 222 y = 195 }
+            font = "Bomb_16"
+            text = "OTM_CHN_reward_roads"
+            maxwidth = 196
+            maxheight = 32
+            format = left
+        }
+        buttonType = {
+            name = "otm_chn_roads"
+            position = { x = 435 y = 187 }
+            quadTextureSprite = "GFX_tno_button_123x34"
+            buttonText = "[OTM_CHN_status_roads]"
+            buttonFont = "Bomb_16"
+            pdx_tooltip = "OTM_CHN_tt_roads"
+            clicksound = click_default
+        }
+        instantTextBoxType = {
+            name = "name_power"
+            position = { x = 32 y = 243 }
+            font = "Bomb_16"
+            text = "OTM_CHN_name_power"
+            maxwidth = 184
+            maxheight = 32
+            format = left
+        }
+        instantTextBoxType = {
+            name = "reward_power"
+            position = { x = 222 y = 243 }
+            font = "Bomb_16"
+            text = "OTM_CHN_reward_power"
+            maxwidth = 196
+            maxheight = 32
+            format = left
+        }
+        buttonType = {
+            name = "otm_chn_power"
+            position = { x = 435 y = 235 }
+            quadTextureSprite = "GFX_tno_button_123x34"
+            buttonText = "[OTM_CHN_status_power]"
+            buttonFont = "Bomb_16"
+            pdx_tooltip = "OTM_CHN_tt_power"
+            clicksound = click_default
+        }
+        instantTextBoxType = {
+            name = "name_steel"
+            position = { x = 32 y = 291 }
+            font = "Bomb_16"
+            text = "OTM_CHN_name_steel"
+            maxwidth = 184
+            maxheight = 32
+            format = left
+        }
+        instantTextBoxType = {
+            name = "reward_steel"
+            position = { x = 222 y = 291 }
+            font = "Bomb_16"
+            text = "OTM_CHN_reward_steel"
+            maxwidth = 196
+            maxheight = 32
+            format = left
+        }
+        buttonType = {
+            name = "otm_chn_steel"
+            position = { x = 435 y = 283 }
+            quadTextureSprite = "GFX_tno_button_123x34"
+            buttonText = "[OTM_CHN_status_steel]"
+            buttonFont = "Bomb_16"
+            pdx_tooltip = "OTM_CHN_tt_steel"
+            clicksound = click_default
+        }
+        instantTextBoxType = {
+            name = "name_oil"
+            position = { x = 32 y = 339 }
+            font = "Bomb_16"
+            text = "OTM_CHN_name_oil"
+            maxwidth = 184
+            maxheight = 32
+            format = left
+        }
+        instantTextBoxType = {
+            name = "reward_oil"
+            position = { x = 222 y = 339 }
+            font = "Bomb_16"
+            text = "OTM_CHN_reward_oil"
+            maxwidth = 196
+            maxheight = 32
+            format = left
+        }
+        buttonType = {
+            name = "otm_chn_oil"
+            position = { x = 435 y = 331 }
+            quadTextureSprite = "GFX_tno_button_123x34"
+            buttonText = "[OTM_CHN_status_oil]"
+            buttonFont = "Bomb_16"
+            pdx_tooltip = "OTM_CHN_tt_oil"
+            clicksound = click_default
+        }
+        buttonType = {
+            name = "otm_chn_close"
+            position = { x = -46 y = 15 }
+            orientation = "UPPER_RIGHT"
+            quadTextureSprite = "GFX_TNO_closebutton"
+            pdx_tooltip = "OTM_CHN_close"
+            shortcut = "ESCAPE"
+            clicksound = click_close
+        }
+    }
+}

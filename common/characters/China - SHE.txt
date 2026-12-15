@@ -1,0 +1,28 @@
+characters = {
+	SHE_shen_shicai = {
+		name = shen_shicai
+		country_leader = {
+			expire = "1999.1.1"
+			ideology = despotism_military_junta_subtype 
+			id = -1
+		}
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SHE/shenshicai.png"
+			}
+			army = {
+				large = "gfx/leaders/SHE/shenshicai.png"
+			}
+		}
+		corps_commander = {
+			traits = {
+				infantry_commander
+			}
+			skill = 3
+			attack_skill = 2
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 1
+		}
+	}
+}

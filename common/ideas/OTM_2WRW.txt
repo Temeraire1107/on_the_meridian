@@ -1,0 +1,100 @@
+ideas = {
+    country = {
+        GER_NOOOOOOO = {
+            allowed = {
+				original_tag = GER
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = -0.25
+				army_org_factor = -0.25
+				army_morale_factor = -0.25
+				conscription_factor = -0.4
+				army_defence_factor = -0.25
+			}
+        }
+		KUZ_partisan_warfare = {
+			allowed = {
+				OR = {
+					tag = MCW
+					tag = OST
+					tag = JAP
+					tag = CHI
+					tag = UKR
+				}
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+					army_attack_factor = -0.25
+					army_org_factor = -0.25
+					army_morale_factor = -0.25
+					conscription_factor = -0.4
+					army_defence_factor = -0.25
+			}
+		}
+		KUZ_wr_war_germany = {
+			picutre = GFX_goal_generic_major_war
+			allowed = { always = yes }
+
+			modifier = {
+				attack_bonus_against = {
+					tag = GER
+					bonus = 0.2
+				}
+			}
+		}
+		KUZ_operation_bagration_idea = {
+			picutre = GFX_goal_generic_major_war
+			allowed = { always = yes }
+
+			modifier = {
+				army_attack_factor = 0.25
+				army_org_factor = 0.25
+				army_morale_factor = 0.25
+				conscription_factor = 0.4
+				army_defence_factor = 0.25
+			}
+		}
+		KUZ_increase_production_idea = {
+			picutre = GFX_goal_generic_major_war
+			allowed = { always = yes }
+
+			modifier = {
+				industrial_capacity_factory = 0.15
+				production_factory_max_efficiency_factor = 0.15
+				consumer_goods_use_modifier = 0.10
+				production_speed_buildings_factor = 0.05
+			}
+		}
+		KUZ_prepare_the_war_idea = {
+			picutre = GFX_idea_generic_war_preparation
+			allowed = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				industrial_capacity_factory = 0.15
+				production_factory_max_efficiency_factor = 0.10
+				production_factory_efficiency_gain_factor = 0.15
+				line_change_production_efficiency_factor = 0.15
+				military_factory_max_efficiency_factor = 0.05
+			}
+		}
+		KUZ_fanfu = {
+			allowed = { always = yes }
+			removal_cost = -1
+			picutre = RUS_soviet_remnants
+			modifier = {
+				misc_income_modifier = 0.03
+				stability_factor = -0.02
+				political_power_factor = -0.5
+			}
+		}
+    }
+}

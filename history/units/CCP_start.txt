@@ -1,0 +1,251 @@
+########################################################################
+### CHN 开局陆军（1962）
+###
+### 编制：
+###   摩托化步兵师  ：6 摩托化 + 2 摩托化火炮
+###   骑兵师        ：6 骑兵 + 1 炮兵支援连
+###   民兵师        ：6 民兵（light_infantry）
+###   步兵师        ：6 步兵 + 2 炮兵 + 1 反坦克
+###   中央警卫师    ：6 精锐步兵 + 1 防空 + 2 炮兵 + 1 反坦克
+###   所有 CHN 师统一挂 宪兵队 + 后勤支援连
+###
+### 装备 1.0；经验 0.85，民兵师 0.65。
+### 中央警卫师驻乌鲁木齐市，其他各师分驻边区各州。
+########################################################################
+
+focus = {
+	current = "CHN_xue_man_gong"
+	progress = 10.5
+}
+
+division_template = {
+	name = "摩托化步兵师"
+	regiments = {
+		motorized = { x = 0 y = 0 }
+		motorized = { x = 0 y = 1 }
+		motorized = { x = 0 y = 2 }
+		motorized = { x = 1 y = 0 }
+		motorized = { x = 1 y = 1 }
+		motorized = { x = 1 y = 2 }
+		mot_artillery_brigade = { x = 2 y = 0 }
+		mot_artillery_brigade = { x = 2 y = 1 }
+	}
+	support = {
+		military_police = { x = 0 y = 0 }
+		logistics_company = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "骑兵师"
+	regiments = {
+		cavalry = { x = 0 y = 0 }
+		cavalry = { x = 0 y = 1 }
+		cavalry = { x = 0 y = 2 }
+		cavalry = { x = 1 y = 0 }
+		cavalry = { x = 1 y = 1 }
+		cavalry = { x = 1 y = 2 }
+	}
+	support = {
+		artillery = { x = 0 y = 0 }
+		military_police = { x = 0 y = 1 }
+		logistics_company = { x = 0 y = 2 }
+	}
+}
+
+division_template = {
+	name = "民兵师"
+	regiments = {
+		light_infantry = { x = 0 y = 0 }
+		light_infantry = { x = 0 y = 1 }
+		light_infantry = { x = 0 y = 2 }
+		light_infantry = { x = 1 y = 0 }
+		light_infantry = { x = 1 y = 1 }
+		light_infantry = { x = 1 y = 2 }
+	}
+	support = {
+		military_police = { x = 0 y = 0 }
+		logistics_company = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "步兵师"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+		artillery_brigade = { x = 2 y = 0 }
+		artillery_brigade = { x = 2 y = 1 }
+		anti_tank_brigade = { x = 3 y = 0 }
+	}
+	support = {
+		military_police = { x = 0 y = 0 }
+		logistics_company = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "中央警卫师"
+	regiments = {
+		elite_infantry = { x = 0 y = 0 }
+		elite_infantry = { x = 0 y = 1 }
+		elite_infantry = { x = 0 y = 2 }
+		elite_infantry = { x = 1 y = 0 }
+		elite_infantry = { x = 1 y = 1 }
+		elite_infantry = { x = 1 y = 2 }
+		anti_air_brigade = { x = 2 y = 0 }
+		artillery_brigade = { x = 2 y = 1 }
+		artillery_brigade = { x = 2 y = 2 }
+		anti_tank_brigade = { x = 3 y = 0 }
+	}
+	support = {
+		military_police = { x = 0 y = 0 }
+		logistics_company = { x = 0 y = 1 }
+	}
+}
+
+units = {
+
+	# ---- 摩托化步兵师、中央警卫师 ----
+	division = {
+		name = "摩托化步兵师"
+		location = 19428
+		division_template = "摩托化步兵师"
+		start_experience_factor = 0.85
+		start_equipment_factor = 1
+		start_manpower_factor = 1
+	}
+
+	division = {
+		name = "中央警卫师"
+		location = 17208
+		division_template = "中央警卫师"
+		start_experience_factor = 0.85
+		start_equipment_factor = 1
+		start_manpower_factor = 1
+	}
+
+	# ---- 骑兵师 ----
+	division = {
+		name = "骑兵第一师"
+		location = 9077
+		division_template = "骑兵师"
+		start_experience_factor = 0.85
+		start_equipment_factor = 1
+		start_manpower_factor = 1
+	}
+
+	division = {
+		name = "骑兵第二师"
+		location = 4849
+		division_template = "骑兵师"
+		start_experience_factor = 0.85
+		start_equipment_factor = 1
+		start_manpower_factor = 1
+	}
+
+	division = {
+		name = "骑兵第三师"
+		location = 14679
+		division_template = "骑兵师"
+		start_experience_factor = 0.85
+		start_equipment_factor = 1
+		start_manpower_factor = 1
+	}
+
+	# ---- 民兵师（经验 0.65）----
+	division = {
+		name = "民兵第一师"
+		location = 17216
+		division_template = "民兵师"
+		start_experience_factor = 0.65
+		start_equipment_factor = 1
+		start_manpower_factor = 1
+	}
+
+	division = {
+		name = "民兵第二师"
+		location = 19427
+		division_template = "民兵师"
+		start_experience_factor = 0.65
+		start_equipment_factor = 1
+		start_manpower_factor = 1
+	}
+
+	division = {
+		name = "民兵第三师"
+		location = 19426
+		division_template = "民兵师"
+		start_experience_factor = 0.65
+		start_equipment_factor = 1
+		start_manpower_factor = 1
+	}
+
+	division = {
+		name = "民兵第四师"
+		location = 4751
+		division_template = "民兵师"
+		start_experience_factor = 0.65
+		start_equipment_factor = 1
+		start_manpower_factor = 1
+	}
+
+	division = {
+		name = "民兵第五师"
+		location = 10911
+		division_template = "民兵师"
+		start_experience_factor = 0.65
+		start_equipment_factor = 1
+		start_manpower_factor = 1
+	}
+
+	# ---- 步兵师 ----
+	division = {
+		name = "步兵第一师"
+		location = 7792
+		division_template = "步兵师"
+		start_experience_factor = 0.85
+		start_equipment_factor = 1
+		start_manpower_factor = 1
+	}
+
+	division = {
+		name = "步兵第二师"
+		location = 1943
+		division_template = "步兵师"
+		start_experience_factor = 0.85
+		start_equipment_factor = 1
+		start_manpower_factor = 1
+	}
+
+	division = {
+		name = "步兵第三师"
+		location = 19396
+		division_template = "步兵师"
+		start_experience_factor = 0.85
+		start_equipment_factor = 1
+		start_manpower_factor = 1
+	}
+
+	division = {
+		name = "步兵第四师"
+		location = 4714
+		division_template = "步兵师"
+		start_experience_factor = 0.85
+		start_equipment_factor = 1
+		start_manpower_factor = 1
+	}
+
+	division = {
+		name = "步兵第五师"
+		location = 7850
+		division_template = "步兵师"
+		start_experience_factor = 0.85
+		start_equipment_factor = 1
+		start_manpower_factor = 1
+	}
+}

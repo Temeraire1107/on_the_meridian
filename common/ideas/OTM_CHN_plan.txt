@@ -1,0 +1,11 @@
+ideas = {
+    hidden_ideas = {
+        # Legacy saves only. Converted on the first daily tick.
+        OTM_CHN_restored_workshops = {
+            removal_cost = -1
+            modifier = {
+                free_production_units_modifier = 1
+            }
+        }
+    }
+}

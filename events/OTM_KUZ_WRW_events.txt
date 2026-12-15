@@ -1,0 +1,742 @@
+add_namespace = KUZ.wrw
+add_namespace = KUZ_wrw
+add_namespace = KUZ_ending
+country_event = {
+	id = KUZ.wrw.0
+	title = KUZ.wrw.0.t
+	is_triggered_only = yes
+	fire_only_once = yes
+	desc = KUZ.wrw.0.d
+	option = {
+		name = KUZ.wrw.0.a
+	}
+}
+country_event = {#结束，已废弃
+	id = KUZ.wrw.1
+	title = KUZ.wrw.1.t
+	desc = KUZ.wrw.1.d
+	fire_only_once = yes
+	is_triggered_only = yes
+	option = {
+		trigger = {
+			AND = {
+				MCW = {
+					has_capitulated = yes
+				}
+			}
+		}
+		name = KUZ.wrw.1.a
+		MCW = {
+			every_owned_state = {
+				add_core = WRS
+			}
+		}
+		annex_country = {
+			target = MCW
+			transfer_troops = NO
+		}
+	}
+	option = {
+		name = KUZ.wrw.1.b
+		trigger = {
+			AND = {
+				MCW = {
+					has_capitulated = yes
+				}
+				OST = {
+					has_capitulated = yes
+				}
+				UKR = {
+					has_capitulated = yes
+				}
+			}
+		}
+		MCW = {
+			every_owned_state = {
+				add_core_of = WRS
+			}
+		}
+		annex_country = {
+			target = MCW
+			transfer_troops = NO
+		}
+		UKR = {
+			every_owned_state = {
+				add_core_of = WRS
+			}
+		}
+		annex_country = {
+			target = UKR
+			transfer_troops = NO
+		}
+		OST = {
+			every_owned_state = {
+				add_core_of = WRS
+			}
+		}
+		annex_country = {
+			target = OST
+			transfer_troops = NO
+		}
+		CAU = {
+			every_owned_state = {
+				add_core_of = WRS
+			}
+		}
+		annex_country = {
+			target = CAU
+			transfer_troops = NO
+		}
+	}
+	option = {
+		name = KUZ.wrw.1.c
+		trigger = {
+			AND = {
+				MCW = {
+					has_capitulated = yes
+				}
+				OST = {
+					has_capitulated = yes
+				}
+				UKR = {
+					has_capitulated = yes
+				}
+				has_country_flag = ger_russians_is_here
+			}
+		}
+		MCW = {
+			every_owned_state = {
+				add_core_of = WRS
+			}
+		}
+		annex_country = {
+			target = MCW
+			transfer_troops = NO
+		}
+		UKR = {
+			every_owned_state = {
+				add_core_of = WRS
+			}
+		}
+		annex_country = {
+			target = UKR
+			transfer_troops = NO
+		}
+		OST = {
+			every_owned_state = {
+				add_core_of = WRS
+			}
+		}
+		annex_country = {
+			target = OST
+			transfer_troops = NO
+		}
+		CAU = {
+			every_owned_state = {
+				add_core_of = WRS
+			}
+		}
+		annex_country = {
+			target = CAU
+			transfer_troops = NO
+		}
+	}
+}
+
+country_event = {#孤立德国
+	id = KUZ.wrw.2
+	title = KUZ.wrw.2.t
+	desc = KUZ.wrw.2.d
+	is_triggered_only = yes
+
+
+	option = {
+		name = KUZ.wrw.2.a
+	}
+}
+
+country_event = {#最终胜利
+	id = KUZ.wrw.3
+	title = KUZ.wrw.3.t
+	desc = KUZ.wrw.3.d
+	is_triggered_only = yes
+
+
+	option = {
+		name = KUZ.wrw.3.a
+	}
+}
+
+country_event = {
+	id = KUZ.wrw.4
+	title = KUZ.wrw.4.t
+	desc = KUZ.wrw.4.d
+	is_triggered_only = yes
+
+	option = {
+		name = KUZ.wrw.4.a
+	}
+}
+
+country_event = {
+	id = KUZ.wrw.5
+	title = KUZ.wrw.5.t
+	desc = KUZ.wrw.5.d
+	is_triggered_only = yes
+
+
+
+	option = {
+		name = KUZ.wrw.5.a
+		1442 = {
+			add_core_of = WRS
+		}
+		set_capital = {
+			state = 1442
+			remember_old_capital = no
+		}
+		add_stability = 0.05
+		add_war_support = 0.05
+	}
+}
+country_event = {
+	id = KUZ.wrw.6
+	title = KUZ.wrw.6.t
+	desc = KUZ.wrw.6.d
+	is_triggered_only = yes
+
+
+
+	option = {
+		name = KUZ.wrw.6.a
+	}
+}
+country_event = {#731-1
+	id = KUZ.wrw.7
+	title = KUZ.wrw.7.t
+	desc = KUZ.wrw.7.d
+	is_triggered_only = yes
+
+
+	option = {
+		name = KUZ.wrw.7.a
+		custom_effect_tooltip = KUZ_731_REALITY_CHECK_TOOLTIP
+	}
+}
+country_event = {
+	id = KUZ.wrw.8
+	title = KUZ.wrw.8.t
+	desc = KUZ.wrw.8.d
+	is_triggered_only = yes
+
+	option = {
+		name = KUZ.wrw.8.a
+	}
+}
+country_event = {#731-2
+	id = KUZ.wrw.9
+	title = KUZ.wrw.9.t
+	desc = KUZ.wrw.9.d
+	is_triggered_only = yes
+
+	option = {
+		name = KUZ.wrw.9.a
+		set_country_flag = has_criminals
+	}
+}
+country_event = {#731-3
+	id = KUZ.wrw.10
+	title = KUZ.wrw.10.t
+	desc = KUZ.wrw.10.d
+	is_triggered_only = yes
+
+	option = {
+		name = KUZ.wrw.10.a
+	}
+}
+country_event = {#结局1-莫斯科+高加索
+	id = KUZ.wrw.11
+	title = KUZ.wrw.11.t
+	desc = KUZ.wrw.11.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = KUZ.wrw.11.a
+		white_peace = GER
+		annex_country = {
+    		target = MCW
+    		transfer_troops = no
+		}
+		annex_country = {
+    		target = CAU
+    		transfer_troops = no
+		}
+		news_event = {id = RUS_news.96 days = 1}
+		country_event = {id = KUZ.wrw.13 days = 3}#迁都莫斯科
+	}
+	option = {
+		name = KUZ.wrw.11.b
+	}
+}
+country_event = {#结局2-莫斯科+高加索+东方+乌克兰
+	id = KUZ.wrw.12
+	title = KUZ.wrw.12.t
+	desc = KUZ.wrw.12.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = KUZ.wrw.12.a
+		white_peace = GER
+		annex_country = {
+    		target = MCW
+    		transfer_troops = no
+		}
+		annex_country = {
+    		target = CAU
+    		transfer_troops = no
+		}
+		annex_country = {
+    		target = UKR
+    		transfer_troops = no
+		}
+		if = {
+			limit = { OST = { exists = yes } }
+			WRS = { annex_country = { target = OST transfer_troops = no } }
+		}
+		if = {
+			limit = { JST = { exists = yes } }
+			WRS = { annex_country = { target = JST transfer_troops = no } }
+		}
+		if = {
+			limit = { DST = { exists = yes } }
+			WRS = { annex_country = { target = DST transfer_troops = no } }
+		}
+		if = {
+			limit = { MST = { exists = yes } }
+			WRS = { annex_country = { target = MST transfer_troops = no } }
+		}
+		if = {
+			limit = { BLR = { exists = yes } }
+			WRS = { annex_country = { target = BLR transfer_troops = no } }
+		}
+		if = {
+			limit = { UPO = { exists = yes } }
+			WRS = { annex_country = { target = UPO transfer_troops = no } }
+		}
+		196 = {
+			set_state_owner_to = WRS
+			set_state_controller_to = WRS
+			add_core_of = WRS
+		}
+		137 = {
+			set_state_owner_to = WRS
+			set_state_controller_to = WRS
+			add_core_of = WRS
+		}
+		1282 = {
+			set_state_owner_to = WRS
+			set_state_controller_to = WRS
+			add_core_of = WRS
+		}
+		192 = {
+			set_state_owner_to = WRS
+			set_state_controller_to = WRS
+			add_core_of = WRS
+		}
+		1966 = {
+			set_state_owner_to = WRS
+			set_state_controller_to = WRS
+			add_core_of = WRS
+		}
+		1965 = {
+			set_state_owner_to = WRS
+			set_state_controller_to = WRS
+			add_core_of = WRS
+		}
+		195 = {
+			set_state_owner_to = WRS
+			set_state_controller_to = WRS
+			add_core_of = WRS
+		}
+		198 = {
+			set_state_owner_to = WRS
+			set_state_controller_to = WRS
+			add_core_of = WRS
+		}
+		1532 = {#改名为塞瓦斯托波尔
+			set_state_owner_to = WRS
+			set_state_controller_to = WRS
+			add_core_of = WRS
+			set_state_name = STATE_1532_sevastopol
+		}
+		set_province_name = { id = 3686 name = VICTORY_POINTS_3686_sevastopol }
+		news_event = {id = RUS_news.96 days = 1}
+		country_event = {id = KUZ.wrw.13 days = 3}#迁都莫斯科
+	}
+}
+#####迁都#####
+country_event = {#迁都回莫斯科
+	id = KUZ.wrw.13
+	title = KUZ.wrw.13.t
+	desc = KUZ.wrw.13.d
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		original_tag = WRS
+		owns_state = 1442
+		controls_state = 1442
+		NOT = { capital_scope = { state = 1442 } }
+	}
+
+	option = {#迁都莫斯科
+		name = KUZ.wrw.13.a
+		ai_chance = { factor = 100 }
+		1442 = {
+			add_core_of = WRS
+		}
+		set_capital = {
+			state = 1442
+			remember_old_capital = no
+		}
+		add_stability = 0.05
+		add_war_support = 0.05
+	}
+	option = {#留在阿尔汉格尔斯克
+		name = KUZ.wrw.13.b
+		ai_chance = { factor = 0 }
+	}
+}
+
+#####结语#####
+country_event = {#普通
+	id = KUZ_ending.1
+	title = KUZ_ending.1.t
+	is_triggered_only = yes
+	fire_only_once = yes
+	desc = KUZ_ending.1.d
+	option = {
+		name = KUZ_ending.1.a
+		custom_effect_tooltip = KUZ_norm_ending
+		TNO_russia_ending_screen = yes
+	}
+}
+
+country_event = {#最高苏维埃
+	id = KUZ_ending.2
+	title = KUZ_ending.2.t
+	is_triggered_only = yes
+	fire_only_once = yes
+	desc = KUZ_ending.2.d
+	option = {
+		name = KUZ_ending.2.a
+		TNO_russia_ending_screen = yes
+	}
+}
+
+country_event = {#欧亚
+	id = KUZ_ending.3
+	title = KUZ_ending.3.t
+	is_triggered_only = yes
+	fire_only_once = yes
+	desc = KUZ_ending.3.d
+	option = {
+		name = KUZ_ending.3.a
+	}
+}
+
+country_event = {#
+	id = KUZ_ending.4
+	title = KUZ_ending.4.t
+	is_triggered_only = yes
+	fire_only_once = yes
+	desc = KUZ_ending.4.d
+	option = {
+		name = KUZ_ending.4.a
+	}
+}
+news_event = {#莫斯科
+    id = KUZ_wrw.1
+    title = KUZ_wrw.1.t
+    is_triggered_only = yes
+	picture = GFX_kuz_wrw
+    major = yes
+    desc = KUZ_wrw.1.d
+    immediate = { log = "[GetDateText]: [Root.GetName]: news event KUZ_wrw.1" }
+    option = {
+        name = KUZ_wrw.1.a
+    }
+}
+
+news_event = {
+    id = KUZ_wrw.2
+    title = KUZ_wrw.2.t
+    is_triggered_only = yes
+	picture = GFX_kuz_wrw
+    major = yes
+    desc = KUZ_wrw.2.d
+    immediate = { log = "[GetDateText]: [Root.GetName]: news event KUZ_wrw.2" }
+    option = {
+        name = KUZ_wrw.2.a
+    }
+}
+
+news_event = {
+    id = KUZ_wrw.3
+    title = KUZ_wrw.3.t
+    is_triggered_only = yes
+	picture = GFX_kuz_wrw
+    major = yes
+    desc = KUZ_wrw.3.d
+    immediate = { log = "[GetDateText]: [Root.GetName]: news event KUZ_wrw.3" }
+    option = {
+        name = KUZ_wrw.3.a
+    }
+}
+
+news_event = {
+    id = KUZ_wrw.4
+    title = KUZ_wrw.4.t
+    is_triggered_only = yes
+    major = yes
+    desc = KUZ_wrw.4.d
+    immediate = { log = "[GetDateText]: [Root.GetName]: news event KUZ_wrw.4" }
+    option = {
+        name = KUZ_wrw.4.a
+    }
+}
+
+news_event = {
+    id = KUZ_wrw.5
+    title = KUZ_wrw.5.t
+    is_triggered_only = yes
+    major = yes
+    desc = KUZ_wrw.5.d
+    immediate = { log = "[GetDateText]: [Root.GetName]: news event KUZ_wrw.5" }
+    option = {
+        name = KUZ_wrw.5.a
+		WRS = {
+            create_faction = com_mao
+            add_to_faction = CHN
+        }
+    }
+}
+
+news_event = {
+    id = KUZ_wrw.6
+    title = KUZ_wrw.6.t
+    is_triggered_only = yes
+    major = yes
+    desc = KUZ_wrw.6.d
+    immediate = { log = "[GetDateText]: [Root.GetName]: news event KUZ_wrw.6" }
+    option = {
+        name = KUZ_wrw.6.a
+    }
+}
+
+news_event = {
+    id = KUZ_wrw.7
+    title = KUZ_wrw.7.t
+    is_triggered_only = yes
+    major = yes
+    desc = KUZ_wrw.7.d
+    immediate = { log = "[GetDateText]: [Root.GetName]: news event KUZ_wrw.7" }
+    option = {
+        name = KUZ_wrw.7.a
+		
+    }
+}
+
+news_event = {
+    id = KUZ_wrw.8
+    title = KUZ_wrw.8.t
+    is_triggered_only = yes
+    major = yes
+    desc = KUZ_wrw.8.d
+    immediate = { log = "[GetDateText]: [Root.GetName]: news event KUZ_wrw.8" }
+    option = {
+        name = KUZ_wrw.8.a
+    }
+}
+
+news_event = {
+    id = KUZ_wrw.9
+    title = KUZ_wrw.9.t
+    is_triggered_only = yes
+    major = yes
+    desc = KUZ_wrw.9.d
+    immediate = { log = "[GetDateText]: [Root.GetName]: news event KUZ_wrw.9" }
+    option = {
+        name = KUZ_wrw.9.a
+    }
+}
+
+news_event = {
+    id = KUZ_wrw.10
+    title = KUZ_wrw.10.t
+    is_triggered_only = yes
+    major = yes
+    desc = KUZ_wrw.10.d
+    immediate = { log = "[GetDateText]: [Root.GetName]: news event KUZ_wrw.10" }
+    option = {
+        name = KUZ_wrw.10.a
+    }
+}
+
+#####轴心仆从国倒戈#####
+#由 on_state_control_changed 延迟发出，避免在领土易手回调内部执行
+#set_cosmetic_tag / econ_leave_sphere(force_update_map_mode) / puppet
+#注意：这里绝对不能用 white_peace。目标国还在德国阵营的同一场战争里，white_peace 是整场战争级的，
+#      会让西俄战争在巴尔干就提前结束。puppet 默认 end_wars = yes，本身就会取消目标国的战争关系。
+country_event = {#匈牙利
+	id = KUZ.wrw.20
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event KUZ.wrw.20 HUN defects"
+		HUN = {
+			set_cosmetic_tag = HUN_ra
+			leave_faction = yes
+			econ_leave_sphere = yes
+			remove_ideas = {
+				Pakt_Mitstreiter
+			}
+		}
+		WRS = {
+			puppet = HUN
+		}
+	}
+}
+
+country_event = {#罗马尼亚
+	id = KUZ.wrw.21
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event KUZ.wrw.21 ROM defects"
+		ROM = {
+			set_cosmetic_tag = ROM_ra
+			leave_faction = yes
+			econ_leave_sphere = yes
+			remove_ideas = {
+				Pakt_Mitstreiter
+			}
+		}
+		WRS = {
+			puppet = ROM
+		}
+	}
+}
+
+country_event = {#总督府
+	id = KUZ.wrw.22
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event KUZ.wrw.22 GGN defects"
+		GGN = {
+			set_cosmetic_tag = GGN_ra
+			leave_faction = yes
+			econ_leave_sphere = yes
+			remove_ideas = {
+				Pakt_Mitstreiter
+			}
+		}
+		WRS = {
+			puppet = GGN
+		}
+	}
+}
+
+country_event = {#保加利亚
+	id = KUZ.wrw.23
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event KUZ.wrw.23 BUL defects"
+		BUL = {
+			set_cosmetic_tag = BUL_ra
+			leave_faction = yes
+			econ_leave_sphere = yes
+			remove_ideas = {
+				Pakt_Mitstreiter
+			}
+		}
+		WRS = {
+			puppet = BUL
+		}
+	}
+}
+
+country_event = {#斯洛伐克
+	id = KUZ.wrw.24
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event KUZ.wrw.24 SLO defects"
+		SLO = {
+			set_cosmetic_tag = SLO_ra
+			leave_faction = yes
+			econ_leave_sphere = yes
+			remove_ideas = {
+				Pakt_Mitstreiter
+			}
+		}
+		WRS = {
+			puppet = SLO
+		}
+	}
+}
+
+country_event = {#东方专员辖区：直接吞并（含内战胜者）
+	id = KUZ.wrw.25
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event KUZ.wrw.25 OSTLAND annexed"
+		if = {
+			limit = { OST = { exists = yes has_capitulated = yes } }
+			WRS = { annex_country = { target = OST transfer_troops = no } }
+		}
+		if = {
+			limit = { JST = { exists = yes has_capitulated = yes } }
+			WRS = { annex_country = { target = JST transfer_troops = no } }
+		}
+		if = {
+			limit = { DST = { exists = yes has_capitulated = yes } }
+			WRS = { annex_country = { target = DST transfer_troops = no } }
+		}
+		if = {
+			limit = { MST = { exists = yes has_capitulated = yes } }
+			WRS = { annex_country = { target = MST transfer_troops = no } }
+		}
+		if = {
+			limit = { BLR = { exists = yes has_capitulated = yes } }
+			WRS = { annex_country = { target = BLR transfer_troops = no } }
+		}
+		if = {
+			limit = { UPO = { exists = yes has_capitulated = yes } }
+			WRS = { annex_country = { target = UPO transfer_troops = no } }
+		}
+	}
+}
+
+country_event = {#波兰（与 GGN 共用 GGN_ra）
+	id = KUZ.wrw.26
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event KUZ.wrw.26 POL defects"
+		POL = {
+			set_cosmetic_tag = GGN_ra
+			leave_faction = yes
+			econ_leave_sphere = yes
+			remove_ideas = {
+				Pakt_Mitstreiter
+			}
+		}
+		WRS = {
+			puppet = POL
+		}
+	}
+}

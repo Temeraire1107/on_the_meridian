@@ -1,0 +1,94 @@
+########################################################################
+### ETR（东突厥斯坦）开局陆军 · 1962
+###
+### 编制：骑兵师 = 6 骑兵；民兵师 = 4 民兵（light_infantry）；步兵师 = 5 步兵（模板备用）
+### 部署：3 个骑兵师 + 2 个民兵师，集中在喀什（619）
+### 装备 0.75；经验 0.2
+########################################################################
+
+division_template = {
+	name = "Atliq Esker Diwiziye"
+	regiments = {
+		cavalry = { x = 0 y = 0 }
+		cavalry = { x = 0 y = 1 }
+		cavalry = { x = 0 y = 2 }
+		cavalry = { x = 1 y = 0 }
+		cavalry = { x = 1 y = 1 }
+		cavalry = { x = 1 y = 2 }
+	}
+	support = {
+	}
+}
+
+division_template = {
+	name = "Xelq Esker Diwiziye"
+	regiments = {
+		light_infantry = { x = 0 y = 0 }
+		light_infantry = { x = 0 y = 1 }
+		light_infantry = { x = 1 y = 0 }
+		light_infantry = { x = 1 y = 1 }
+	}
+	support = {
+	}
+}
+
+division_template = {
+	name = "Piyade Esker Diwiziye"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+	}
+	support = {
+	}
+}
+
+units = {
+
+	division = {
+		name = "1. Atliq Esker Diwiziye"
+		location = 1766
+		division_template = "Atliq Esker Diwiziye"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.75
+		start_manpower_factor = 1
+	}
+
+	division = {
+		name = "2. Atliq Esker Diwiziye"
+		location = 7949
+		division_template = "Atliq Esker Diwiziye"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.75
+		start_manpower_factor = 1
+	}
+
+	division = {
+		name = "3. Atliq Esker Diwiziye"
+		location = 2015
+		division_template = "Atliq Esker Diwiziye"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.75
+		start_manpower_factor = 1
+	}
+
+	division = {
+		name = "1. Xelq Esker Diwiziye"
+		location = 19399
+		division_template = "Xelq Esker Diwiziye"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.75
+		start_manpower_factor = 1
+	}
+
+	division = {
+		name = "2. Xelq Esker Diwiziye"
+		location = 5087
+		division_template = "Xelq Esker Diwiziye"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.75
+		start_manpower_factor = 1
+	}
+}

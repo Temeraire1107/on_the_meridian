@@ -1,0 +1,18 @@
+on_actions = {
+    on_startup = {
+        effect = {
+            ETR = {
+                if = {
+                    limit = {
+                        owns_state = 619
+                        controls_state = 619
+                        num_divisions < 1
+                        NOT = { has_country_flag = OTM_ETR_start_checked }
+                    }
+                    load_oob = "ETR_1962"
+                }
+                set_country_flag = OTM_ETR_start_checked
+            }
+        }
+    }
+}

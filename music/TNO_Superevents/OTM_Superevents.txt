@@ -1,0 +1,31 @@
+music_station = "tno_superevents"
+music = {
+	song = "TNO_SE_RUSSIAN_REUNIFICATION_WRRF_KUZ"
+	chance = {
+		modifier = { factor = 0 }
+	}
+}
+music = {
+	song = "TNO_SE_RUSSIAN_REUNIFICATION_WRRF_IDEAL"
+	chance = {
+		modifier = { factor = 0 }
+	}
+}
+music = {
+	song = "TNO_SE_RUSSIAN_SECOND_WRW_VICTORY_KUZ"
+	chance = {
+		modifier = { factor = 0 }
+	}
+}
+music = {
+	song = "TNO_SE_RUSSIAN_SECOND_WRW_KUZ"
+	chance = {
+		modifier = { factor = 0 }
+	}
+}
+music = {
+	song = "TNO_SE_CHINESE_REUNIFICATION"
+	chance = {
+		modifier = { factor = 0 }
+	}
+}

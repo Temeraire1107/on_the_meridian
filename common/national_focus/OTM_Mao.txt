@@ -1,0 +1,164 @@
+focus_tree = {
+    id = Mao_wrw
+    country = {
+		factor = 0
+		modifier = {
+			add = 10
+            tag = WRS
+		}
+	}
+    default = no
+    focus = {
+        id = Mao_Arise_GreatCountry
+        x = 5
+        y = 0
+        cost = 1
+        ai_will_do = {
+			factor = 20
+		}
+        allowed = {
+            date > 1973.6.23
+        }
+        completion_reward = {
+            ROOT = {
+                declare_war_on = {
+                    tag = GER
+                    type = annex_everything
+                }
+            }
+        }
+    }
+    focus = {
+        id = Mao_to_moscow
+        x= 5
+        y = 1
+        prerequisite = {
+            focus = Mao_Arise_GreatCountry
+        }
+        cost = 2
+        ai_will_do = {
+            factor = 20
+        }
+        allowed = {
+            ROOT = {
+                controls_state = 1442
+            }
+        }
+        completion_reward = {
+            MCW = {
+                add_war_support = -100
+            }
+            GER = {
+                add_War_support = -10
+            }
+        }
+    }
+    focus = {
+        id = Mao_towards_Germania
+        x = 5
+        y = 2
+        cost = 2
+        prerequisite = {
+            focus = Mao_to_moscow
+        }
+        allowed = {
+            AND = {
+                MCW = has_capitulated
+                OST = has_capitulated
+            }
+        }
+        completion_reward = {
+            GER = {
+                add_ideas = GER_NOOOOOOO
+            }
+        }
+    }
+    focus = {
+        id = Mao_victory_over_europe
+        x = 5
+        y = 3
+        cost = 2
+        prerequisite = {
+            focus = Mao_towards_Germania
+        }
+        allowed = {
+            MCW = has_capitulated
+            OST = has_capitulated
+        }
+        completion_reward = {
+            event = {id = Mao.eurasia.11 days = 0}
+        }
+    }
+    focus = {
+        id = Mao_look_eastward
+        x = 0
+        y = 1
+        cost = 2
+        prerequisite = {
+            focus = Mao_victory_over_europe
+        }
+        relative_position_id = Mao_victory_over_europe
+        completion_reward = {
+            WRS = {
+                create_faction = com_mao
+                add_to_faction = CHN
+            }
+        }
+    }
+    focus = {
+        id = Mao_final_war
+        x = 0
+        y = 1
+        cost = 3
+        prerequisite = {
+            focus = Mao_look_eastward
+        }
+        relative_position_id = Mao_look_eastward
+        completion_reward = {
+            CHN = {
+                declare_war_on = CHI
+                type = annex_everything
+            }
+        }
+    }
+    focus = {
+        id = Mao_peace_in_asia
+        x = -1
+        y = 1
+        cost = 2
+        prerequisite = {
+            focus = Mao_final_war
+        }
+        mutually_exclusive = {
+            focus = Mao_peace_in_eurasia
+        }
+        allowed = {
+            NOT = {
+                has_country_flag = Mao_eurasia
+            }
+        }
+        relative_position_id = Mao_final_war
+        completion_reward = {
+            event = {id = Mao.eurasia.12 days = 0}
+        }
+    }
+    focus = {
+        id = Mao_peace_in_eurasia
+        x = 1
+        y = 1
+        cost = 2
+        allowed = {
+            has_country_flag = Mao_eurasia
+        }
+        mutually_exclusive = {
+            focus = Mao_peace_in_asia
+        }
+        prerequisite = {
+            focus = Mao_final_war
+        }
+        relative_position_id = Mao_final_war
+        completion_reward = {
+            event = {id = Mao.eurasia.13 days = 0}
+        }
+    }
+}

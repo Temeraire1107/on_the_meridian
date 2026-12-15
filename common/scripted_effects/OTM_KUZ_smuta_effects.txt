@@ -1,0 +1,112 @@
+# Kuznetsov Smuta package: two national spirits + a 9-infantry / 5-artillery
+# division template with 5-7 divisions.
+# Called from WRS_Admiral_Kuznetsov (the first focus of WRS_kuznetsov_warlord).
+
+OTM_KUZ_smuta_package = {
+	add_ideas = KUZ_smuta_vanguard
+	add_ideas = KUZ_smuta_veterans
+
+	division_template = {
+		name = "OTM_Smuta_Strelkovaya_Diviziya"
+		division_names_group = WRS_Infantry
+
+		regiments = {
+			infantry = { x = 0 y = 0 }
+			infantry = { x = 0 y = 1 }
+			infantry = { x = 0 y = 2 }
+			infantry = { x = 1 y = 0 }
+			infantry = { x = 1 y = 1 }
+			infantry = { x = 1 y = 2 }
+			infantry = { x = 2 y = 0 }
+			infantry = { x = 2 y = 1 }
+			infantry = { x = 2 y = 2 }
+			artillery_brigade = { x = 3 y = 0 }
+			artillery_brigade = { x = 3 y = 1 }
+			artillery_brigade = { x = 3 y = 2 }
+			artillery_brigade = { x = 4 y = 0 }
+			artillery_brigade = { x = 4 y = 1 }
+		}
+
+		support = {
+			engineer = { x = 0 y = 0 }
+		}
+	}
+
+	# 5 divisions guaranteed, plus 0-2 extra (5-7 total)
+	OTM_KUZ_spawn_smuta_div_1 = yes
+	OTM_KUZ_spawn_smuta_div_2 = yes
+	OTM_KUZ_spawn_smuta_div_3 = yes
+	OTM_KUZ_spawn_smuta_div_4 = yes
+	OTM_KUZ_spawn_smuta_div_5 = yes
+
+	random_list = {
+		1 = { set_variable = { OTM_smuta_extra_div = 0 } }
+		1 = { set_variable = { OTM_smuta_extra_div = 1 } }
+		1 = { set_variable = { OTM_smuta_extra_div = 2 } }
+	}
+
+	if = {
+		limit = { check_variable = { OTM_smuta_extra_div > 0 } }
+		OTM_KUZ_spawn_smuta_div_6 = yes
+	}
+	if = {
+		limit = { check_variable = { OTM_smuta_extra_div > 1 } }
+		OTM_KUZ_spawn_smuta_div_7 = yes
+	}
+}
+
+OTM_KUZ_spawn_smuta_div_1 = {
+	create_unit = {
+		division = "name = \"1-ya Udarnaya Strelkovaya Diviziya\" division_template = \"OTM_Smuta_Strelkovaya_Diviziya\" start_experience_factor = 0.8 start_equipment_factor = 1.0 start_manpower_factor = 1"
+		owner = ROOT
+		prioritize_location = 3338
+	}
+}
+
+OTM_KUZ_spawn_smuta_div_2 = {
+	create_unit = {
+		division = "name = \"2-ya Udarnaya Strelkovaya Diviziya\" division_template = \"OTM_Smuta_Strelkovaya_Diviziya\" start_experience_factor = 0.8 start_equipment_factor = 1.0 start_manpower_factor = 1"
+		owner = ROOT
+		prioritize_location = 3338
+	}
+}
+
+OTM_KUZ_spawn_smuta_div_3 = {
+	create_unit = {
+		division = "name = \"3-ya Udarnaya Strelkovaya Diviziya\" division_template = \"OTM_Smuta_Strelkovaya_Diviziya\" start_experience_factor = 0.8 start_equipment_factor = 1.0 start_manpower_factor = 1"
+		owner = ROOT
+		prioritize_location = 3338
+	}
+}
+
+OTM_KUZ_spawn_smuta_div_4 = {
+	create_unit = {
+		division = "name = \"4-ya Udarnaya Strelkovaya Diviziya\" division_template = \"OTM_Smuta_Strelkovaya_Diviziya\" start_experience_factor = 0.8 start_equipment_factor = 1.0 start_manpower_factor = 1"
+		owner = ROOT
+		prioritize_location = 3338
+	}
+}
+
+OTM_KUZ_spawn_smuta_div_5 = {
+	create_unit = {
+		division = "name = \"5-ya Udarnaya Strelkovaya Diviziya\" division_template = \"OTM_Smuta_Strelkovaya_Diviziya\" start_experience_factor = 0.8 start_equipment_factor = 1.0 start_manpower_factor = 1"
+		owner = ROOT
+		prioritize_location = 3338
+	}
+}
+
+OTM_KUZ_spawn_smuta_div_6 = {
+	create_unit = {
+		division = "name = \"6-ya Udarnaya Strelkovaya Diviziya\" division_template = \"OTM_Smuta_Strelkovaya_Diviziya\" start_experience_factor = 0.8 start_equipment_factor = 1.0 start_manpower_factor = 1"
+		owner = ROOT
+		prioritize_location = 3338
+	}
+}
+
+OTM_KUZ_spawn_smuta_div_7 = {
+	create_unit = {
+		division = "name = \"7-ya Udarnaya Strelkovaya Diviziya\" division_template = \"OTM_Smuta_Strelkovaya_Diviziya\" start_experience_factor = 0.8 start_equipment_factor = 1.0 start_manpower_factor = 1"
+		owner = ROOT
+		prioritize_location = 3338
+	}
+}

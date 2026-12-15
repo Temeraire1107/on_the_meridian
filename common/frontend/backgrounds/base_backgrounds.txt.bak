@@ -1,0 +1,18 @@
+# OTM backgrounds - overrides the vanilla background database
+# so that only this mod's loading screens are used.
+# Each entry's name must match the .dds filename in gfx/loadingscreens/
+
+001 = {}
+002 = {}
+003 = {}
+004 = {}
+005 = {}
+006 = {}
+007 = {}
+008 = {}
+
+load_prc_steppe_cavalry = {}
+load_russia_horse_soldier = {}
+load_russia_officer_orders = {}
+load_russia_red_navy = {}
+load_russia_soldiers_tank = {}

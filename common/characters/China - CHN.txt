@@ -1,0 +1,418 @@
+characters = {
+	CHN_Mao_Anying = {
+		name = CHN_Mao_Anying #毛主席\o/\o/\o/\o/\o/\o/\o/\o/\o/\o/\o/\o/\o/
+		portraits = {
+			civilian = {
+				#large = "gfx/leaders/OTM/Portrait_WRS_Mao_Anying.png"
+				large = "gfx/leaders/OTM/chairman_mao.png"
+			}
+			army = {
+				large = "gfx/leaders/OTM/mao_anying_army.png"
+			}
+		}
+		#country_leader = {
+		#	expire = "1999.1.1"
+		#	ideology = communist_mao_zedong_thought_subtype
+		#	id = -1
+		#}
+		field_marshal = {
+			traits = {
+				bearer_of_artillery
+				armor_officer
+			}
+			skill = 2
+			attack_skill = 2
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 1
+		}
+	}
+	CHN_Zhu_De = {
+		name = CHN_Zhu_De
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/CHN/zhude.png"
+			}
+			army = {
+				large = "gfx/leaders/CHN/zhude_military.png"
+			}
+		}
+		country_leader = {
+			expire = "1999.1.1"
+			desc = "CHN_Zhu_De_desc"
+			ideology = communist_mao_zedong_thought_subtype
+			id = -1
+			traits = {
+				CHN_Zhu_De_lw
+				CHN_Zhu_De_hf
+			}
+		}
+		field_marshal = {
+			traits = {
+				infantry_officer
+			}
+			skill = 3
+			attack_skill = 2
+			defense_skill = 1
+			planning_skill = 2
+			logistics_skill = 1
+		}
+	}
+	CHN_Peng_Dehuai = {
+		name = CHN_Peng_Dehuai
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/CHN/pdh.png"
+			}
+			army = {
+				large = "gfx/leaders/CHN/pdh.png"
+			}
+		}
+		field_marshal = {
+			traits = {
+				infantry_officer
+			}
+			skill = 4
+			attack_skill = 4
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 1
+		}
+		advisor = {
+			slot = security_minister
+			idea_token = CHN_Peng_Dehuai_sm
+			traits = { }
+			allowed = {original_tag=CHN}
+			ledger = civilian
+		}
+	}
+	CHN_Zhou_Enlai = {
+		name = CHN_Zhou_Enlai
+		advisor = {
+			slot = head_of_government
+			idea_token = CHN_Zhou_Enlai_hog
+			allowed = {original_tag=CHN}
+			traits = {
+				hog_silent_workhorse
+			}
+			ledger = civilian
+			cost = -1
+			can_be_fired = no
+			ai_will_do = { factor = 0 }
+		}
+	}
+	CHN_bo_gu = {
+		name = CHN_bo_gu
+		advisor = {
+			slot = foreign_minister
+			idea_token = CHN_bo_gu_fm
+			traits = { }
+			allowed = {original_tag=CHN}
+			ledger = civilian
+			cost = -1
+			can_be_fired = no
+			ai_will_do = { factor = 0 }
+		}
+	}
+	CHN_Deng_Xiaoping = {
+		name = CHN_Deng_Xiaoping
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/CHN/dengxiaoping.png"
+			}
+			army = {
+				large = "gfx/leaders/CHN/dengxiaoping.png"
+			}
+		}
+		country_leader = {
+			expire = "1999.1.1"
+			ideology = socialist_chinese_socialism_subtype
+			id = -1
+		}
+	}
+	CHN_wu_lanfu = {
+		name = CHN_wu_lanfu
+		country_leader = {
+			expire = "1999.1.1"
+			ideology = socialist_subtype
+			id = -1
+		}
+	}
+#####将军们#####
+	CHN_Liu_Bochen={
+		name = CHN_Liu_Bochen
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/CHN/liubochen.png"
+			}
+			army = {
+				large = "gfx/leaders/CHN/liubochen.png"
+			}
+		}
+		field_marshal = {
+			traits = {
+				infantry_officer
+				brilliant_strategist
+			}
+			skill = 4
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 1
+		}
+	}
+	CHN_Lin_Biao = {
+		name = CHN_Lin_Biao
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/CHN/linbiao.png"
+			}
+			army = {
+				large = "gfx/leaders/CHN/linbiao.png"
+			}
+		}
+		field_marshal = {
+			traits = {
+				infantry_officer
+				brilliant_strategist
+				politically_connected
+				career_officer
+				defensive_doctrine
+				fast_planner
+			}
+			skill = 5
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 1
+			logistics_skill = 1
+		}
+	}
+	CHN_Zhang_ZhiZhong = {
+		name = CHN_Zhang_ZhiZhong
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/CHN/zhangzizhong.png"
+			}
+			army = {
+				large = "gfx/leaders/CHN/zhangzizhong.png"
+			}
+		}
+		country_leader = {
+			expire = "1999.1.1"
+			ideology = progressivism_sanming_socialism_subtype
+			id = -1
+		}
+	}
+	CHN_Zhao_hanqi = {
+		name = CHN_Zhao_hanqi
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/CHN/zhaohanqi.png"
+			}
+			army = {
+				large = "gfx/leaders/CHN/zhaohanqi.png"
+			}
+		}
+		country_leader = {
+			expire = "1999.1.1"
+			ideology = liberalism_subtype
+			id = -1
+		}
+	}
+	CHN_He_Long = {
+		name = CHN_He_Long
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/CHN/helong.png"
+			}
+			army = {
+				large = "gfx/leaders/CHN/helong.png"
+			}
+		}
+		corps_commander = {
+			traits = {
+				mountain_warfare_expert
+				infantry_leader
+			}
+			skill = 4
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 1
+		}
+	}
+	CHN_Wu_faxian = {
+		name = CHN_Wu_faxian
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/CHN/wufaxian.png"
+			}
+			army = {
+				large = "gfx/leaders/CHN/wufaxian.png"
+			}
+		}
+		corps_commander = {
+			traits = {
+				airborne_leader
+				politically_connected
+			}
+			skill = 2
+			attack_skill = 2
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 1
+		}
+	}
+	CHN_Su_yu = {
+		name = CHN_Su_yu
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/CHN/suyu.png"
+			}
+			army = {
+				large = "gfx/leaders/CHN/suyu.png"
+			}
+		}
+		corps_commander = {
+			traits = {
+				armored_leader
+				panzer_leader
+			}
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 1
+			logistics_skill = 1
+		}
+	}
+	CHN_Chen_Yi = {
+		name = CHN_Chen_Yi
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/CHN/chenyi.png"
+			}
+			army = {
+				large = "gfx/leaders/CHN/chenyi.png"
+			}
+		}
+		corps_commander = {
+			traits = {
+				infantry_leader
+			}
+			skill = 3
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 1
+		}
+	}
+	CHN_Nie_Rongzhen = {
+		name = CHN_Nie_Rongzhen
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/CHN/nierongzhen.png"
+			}
+			army = {
+				large = "gfx/leaders/CHN/nierongzhen.png"
+			}
+		}
+		corps_commander = {
+			traits = {
+				fortress_buster
+				engineer_leader
+			}
+			skill = 4
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 1
+		}
+	}
+	CHN_Luo_rongheng = {
+		name = CHN_Luo_rongheng
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/CHN/luorongheng.png"
+			}
+			army = {
+				large = "gfx/leaders/CHN/luorongheng.png"
+			}
+		}
+		corps_commander = {
+			traits = {
+				mountain_warfare_expert
+				infantry_leader
+			}
+			skill = 3
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 1
+			logistics_skill = 1
+		}
+	}
+	CHN_Xu_xiangqian={
+		name = CHN_Xu_xiangqian
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/CHN/xuxiangqian.png"
+			}
+			army = {
+				large = "gfx/leaders/CHN/xuxiangqian.png"
+			}
+		}
+		corps_commander = {
+			traits = {
+				armor_officer
+				panzer_leader
+			}
+			skill = 4
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 1
+		}
+	}
+	CHN_chen_gen={
+		name = CHN_chen_gen
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/CHN/chengen.png"
+			}
+			army = {
+				large = "gfx/leaders/CHN/chengen.png"
+			}
+		}
+		corps_commander = {
+			traits = {
+				mountain_warfare_expert
+				infantry_leader
+			}
+			skill = 3
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 1
+			logistics_skill = 1
+		}
+	}
+	CHN_su_rongshen = {
+		name = CHN_su_rongshen
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/CHN/surongsheng.png"
+			}
+			army = {
+				large = "gfx/leaders/CHN/surongsheng.png"
+			}
+		}
+		corps_commander = {
+			traits = {
+				infantry_leader
+			}
+			skill = 1
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 1
+			logistics_skill = 1
+		}
+	}
+}

@@ -1,0 +1,114 @@
+characters ={
+	SOR_LIU_YALOU = {
+		name = "刘亚楼"
+		#desc = "SOR_LIU_YALOU_desc"
+		country_leader = {
+			expire = "1999.1.1"
+			ideology = communist_mao_zedong_thought_subtype
+			id = -1
+		}
+		portraits = {
+			army = {
+				large = "gfx/leaders/SOR/Portrait_Liu_Yalou.png"
+			}
+			civilian = {
+				large = "gfx/leaders/SOR/Portrait_Liu_Yalou.png"
+			}
+		}
+		corps_commander = {
+				traits = {
+					infantry_leader
+				}
+				skill = 2
+				attack_skill = 2
+				defense_skill = 1
+				planning_skill = 1
+				logistics_skill = 1
+		}
+	}
+	SOR_KIM_ilsen = {
+		name = "金正日"
+		desc = SOR_KIM_ilsen_desc
+		portraits = {
+			army = {
+				large = "gfx/leaders/SOR/Portrait_Kim_Ilsen.png"
+			}
+			civilian = {
+				large = "gfx/leaders/SOR/Portrait_Kim_Ilsen.png"
+			}
+		}
+		country_leader = {
+				expire = "1999.1.1"
+				ideology = SOR_dprk_fraction
+				id = -1
+		}
+		corps_commander = {
+				traits = {
+					infantry_leader
+				}
+				skill = 2
+				attack_skill = 2
+				defense_skill = 1
+				planning_skill = 1
+				logistics_skill = 1
+		}
+	}
+	SOR_Vasily_Blyukher = {
+		name = "瓦西里·布柳赫尔"
+		desc = SOR_Vasily_Blyukher_desc
+		portraits = {
+			army = {
+				large = "gfx/leaders/SOR/Portrait_Vasily_Blyukher.png"
+			}
+			civilian = {
+				small = "gfx/leaders/SOR/Portrait_Vasily_Blyukher_minister.png"
+			}
+		}
+		country_leader = {
+				expire = "1999.1.1"
+				ideology = SOR_ussr_fraction
+				id = -1
+		}
+		corps_commander = {
+				traits = {
+					infantry_leader
+				}
+				skill = 2
+				attack_skill = 2
+				defense_skill = 1
+				planning_skill = 1
+				logistics_skill = 1
+		}
+		advisor={
+				slot = army_chief 
+				idea_token = SOR_Vasily_Blyukher_COL
+				traits = {
+				}
+				cost = 100
+				ai_will_do = {
+					factor = 1.000
+				}
+				can_be_fired = no
+		}
+	}
+	SOR_Alexander_Novikov = {
+		name = "亚历山大·诺韦科夫"
+		country_leader = {
+				expire = "1999.1.1"
+				ideology = SOR_ussr_fraction_b
+				id = -1
+		}
+		advisor={
+			slot = air_chief
+			idea_token = SOR_Alexander_Novikov_COA
+			cost = 100
+			traits = {
+				air_tech_specialist
+			}
+			AI_will_do = {
+				factor = 1.000
+			}
+			can_be_fired = no
+		}
+	}
+}

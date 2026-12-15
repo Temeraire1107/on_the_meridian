@@ -1,0 +1,23 @@
+air_wings = {
+	214 = {
+		# 1-y Gv. Krasnoznam. IAP "Normandiya" — full-strength, veteran Yak-3 wing
+		fighter_equipment_1 = {
+			owner = "WRS"
+			amount = 100
+			version_name = "Yak-3"
+		}
+		start_experience_factor = 1.0
+
+		# 32-y Gv. IAP — the other Guards fighter regiment
+		fighter_equipment_1 = {
+			owner = "WRS"
+			amount = 75
+		}
+
+		# Ground-attack wing, unchanged
+		CAS_equipment_1 = {
+			owner = "WRS"
+			amount = 75
+		}
+	}
+}

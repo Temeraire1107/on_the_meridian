@@ -1,0 +1,146 @@
+guiTypes = {
+	containerwindowtype = {
+		name = "OTM_Country_Info_Window"
+		size = { width = 943 height = 442 }
+		orientation = center
+		position = { x = -471 y = -221 }
+		moveable = yes
+		click_to_front = yes
+		clipping = no
+		fade_time = 15000
+		fade_type = linear
+		
+		background = {
+			name = "bg"
+			quadtexturesprite = "GFX_tiled_window_transparent"
+		}
+		iconType = {
+			name = "poster"
+			position = { x = 749 y = 8 }
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "background"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_CountryInfo_background"
+			alwaystransparent = yes
+		}
+
+		### Tabs at the top ###
+		# CountryInfo_top_tabs_entry
+		gridboxtype = {
+			name = "top_tabs"
+			position = { x = 99 y = -39 }
+			slotsize = { width = 188 height = 45 }
+			add_horizontal = yes
+			max_slots_horizontal = 4
+		}
+
+		### Flag and country name at the top left ###
+
+		iconType = {
+			name = "flag"
+			position = { x = 10 y = 13 }
+			spriteType = "GFX_flag_small"
+		}
+		instantTextBoxType = {
+			name = "country_name"
+			position = { x = 43 y = 5 }
+			text = "[ROOT.GetName]"
+			font = "Bomb_16"
+			maxwidth = 150
+			maxheight = 36
+			vertical_alignment = center
+		}
+
+		### Folders and content entries on the left side ###
+
+		containerWindowType = {
+			name = "gridbox_container"
+			size = { width = 177 height = 379 }
+			position = { x = 14 y = 49 }
+			clipping = yes
+			# CountryInfo_Folder_Entry and CountryInfo_Content_Entry
+			gridboxtype = {
+				name = "entry_gridbox"
+				slotsize = { width = 0 height = 36 }
+				add_horizontal = no
+				max_slots_horizontal = 1
+			}
+		}
+
+		### Center piece ###
+
+		instantTextBoxType = {
+			name = "center_title"
+			position = { x = 195 y = 15 }
+			text = "==[CountryInfo_GET_Content_Country]=="
+			font = "aldrich_32_outline"
+			maxwidth = 545
+			maxheight = 32
+			format = left
+			text_color_code = G
+			format = center
+		}
+		instantTextBoxType = {
+			name = "center_desc"
+			position = { x = 195 y = 52 }
+			text = "[CountryInfo_GET_Content_desc_Country]"
+			font = "aldrich_18_outline"
+            maxwidth = 520
+            maxheight = 375
+            format = left
+            scrollbarType = standardtext_slider
+		}
+
+		### Close button ###
+
+		buttonType = {
+			name = "close_button"
+			position = { x = 782 y = 401 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonFont = "Bomb_16"
+			buttonText = "[GET_CLOSEBUTTON_TEXT]"
+			pdx_tooltip = TNO_COUNTRY_INFO_BUTTON_TT
+			shortcut = "ESCAPE"
+		}
+
+		### Social Media Links ###
+		buttonType = {
+			name = "TNO_discord_button"
+			quadTextureSprite = "GFX_discord_button"
+			position = { x = 207 y = 180 }
+			web_link = "https://discord.gg/theneworder"
+		}
+		buttonType = {
+			name = "TNO_reddit_button"
+			quadTextureSprite = "GFX_reddit_button"
+			position = { x = 385 y = 180 }
+			web_link = "https://www.reddit.com/r/TNOmod/"
+		}
+		buttonType = {
+			name = "TNO_youtube_button"
+			quadTextureSprite = "GFX_youtube_button"
+			position = { x = 563 y = 180 }
+			web_link = "https://www.youtube.com/c/TheNewOrderDevelopmentTeam"
+		}
+		buttonType = {
+			name = "TNO_twitter_button"
+			quadTextureSprite = "GFX_twitter_button"
+			position = { x = 207 y = 230 }
+			web_link = "https://twitter.com/tnomod"
+		}
+		buttonType = {
+			name = "TNO_twitch_button"
+			quadTextureSprite = "GFX_twitch_button"
+			position = { x = 385 y = 230 }
+			web_link = "https://www.twitch.tv/tnomod"
+		}
+		buttonType = {
+			name = "TNO_tvtropes_button"
+			quadTextureSprite = "GFX_tvtropes_button"
+			position = { x = 563 y = 230 }
+			web_link = "https://tvtropes.org/pmwiki/pmwiki.php/VideoGame/TheNewOrderLastDaysOfEurope"
+		}
+	}
+}

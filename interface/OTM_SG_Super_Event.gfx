@@ -1,0 +1,24 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_SE_RUSSIAN_REUNIFICATION_WRRF_KUZ"
+		textureFile = "gfx/se/russian_unification_kuz.dds"
+	}
+	spriteType = {
+		name = "GFX_SE_RUSSIAN_REUNIFICATION_WRRF_IDEAL"
+		textureFile = "gfx/se/russian_unification_kuz_lixiang.dds"
+	}
+	spritetype = {
+		name = "GFX_SE_RUSSIAN_SECOND_WRW_VICTORY_KUZ"
+		textureFile = "gfx/se/kuz_victory.dds"
+	}
+	spriteType = {
+		name = "GFX_SE_RUSSIAN_SECOND_WRW_KUZ"
+		textureFile = "gfx/se/kuz_2wrw.dds"
+	}
+	spriteType = {
+		name = "GFX_SE_CHINESE_REUNIFICATION"
+		textureFile = "gfx/se/china_unification_ccp.dds"
+	}
+	##USE SUPER_EVENT_MAKER_GUI IN USEFUL PYTHON PROGRAMS TO MAKE NEW SUPER EVENTS##
+}
+

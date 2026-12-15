@@ -1,0 +1,18 @@
+﻿l_simp_chinese:
+####OTM######
+ TNO_PEACE_POPUP_WAR_CONCLUSION_2WRW_SOV: "在§V第二次伟大的卫国战争§!中，§Y[winning_country.GetNameWithFlag]§!击败了[losing_country.GetNameWithFlag], 三十载§g屈辱§!，今日昭雪，§V胜利§!之日，已然到来！"
+ TNO_PEACE_POPUP_FLAVOR_GER: "有时我认为，那些为国捐躯的§V英雄§!，他们并不是埋在我们的§j大地§!，而是化作了§B白鹤§!，飞回了他们的§Y家乡§!"
+ TNO_PEACE_POPUP_WAR_CONCLUSION_GAW_CCP: "在§V中国人民抗日战争§!中，§Y[winning_country.GetNameWithFlag]§!击败了[losing_country.GetNameWithFlag], 数十载§g屈辱§!，今日昭雪，§V胜利§!之日，已然到来！"
+ TNO_PEACE_POPUP_WAR_CONTINUING_GAW_CCP: "在§V中国人民抗日战争§!中，§Y[winning_country.GetNameWithFlag]§!击败了[losing_country.GetNameWithFlag], 数十载§g屈辱§!，今日昭雪，§V胜利§!之日，已然到来！"
+ TNO_PEACE_POPUP_FLAVOR_JAP: "§Y英雄§!的§V人民§!，站起来了！\n我们§x团结§!§e友爱§!坚强如§g钢§!！"
+ TNO_PEACE_POPUP_FLAVOR_MCW: "他们以为征服了俄罗斯，却不知自己被俄罗斯吞没"
+ TNO_PEACE_POPUP_FLAVOR_UKR_KUZ: "帝国的镰刀割下§Y穗子§!，也割断了人的尊严。可当奴隶拿起了镰刀，他们收获的不再是§Y麦穗§!，而是§Q自由§!"
+ TNO_PEACE_POPUP_FLAVOR_CAU: "高加索的石油从来都不是侵略者美味的战利品"
+ TNO_PEACE_POPUP_FLAVOR_GGN_KUZ: "这一次，维斯瓦河没能阻止红军西进的步伐"
+ TNO_PEACE_POPUP_FLAVOR_HUN: "他们为帝国挥舞刀剑，却被抛在废墟中等待审判"
+ TNO_PEACE_POPUP_FLAVOR_SER: "当帝国崩塌时，巴尔干的夜空再度燃起火光。\n这一次，行军的脚步不是入侵——而是报偿"
+ TNO_PEACE_POPUP_FLAVOR_ROM: "这个世界上不是只有仅允许你占他人便宜的规矩"
+ TNO_PEACE_POPUP_FLAVOR_SLO_KUZ: "布拉迪斯拉发再次燃起了希望……"
+ TNO_PEACE_POPUP_FLAVOR_DEN: "最终，丹麦的童话故事迎来了一个美好的结局"
+ TNO_PEACE_POPUP_FLAVOR_BUL: "昔日的巴尔干忠犬终究被自己主人的坍塌一同拖入深渊"
+ TNO_PEACE_POPUP_WAR_CONTINUING_2WRW: "§V第二次伟大的卫国战争§!仍在继续，\n§Y[winning_country.GetNameWithFlag]§!的§V红军§!,§V红§!§Q海§!§V军§!及英勇的§V人民§!击败了[losing_country.GetNameWithFlag]"

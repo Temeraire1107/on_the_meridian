@@ -1,0 +1,112 @@
+OTM_sec_wrw_decisions = {
+    yanzhandu_mission = {     
+		allowed = {
+			tag = WRS
+		}
+		available = {
+			always = no
+		}
+		activation = {                
+			always = no
+		}    
+		cancel_trigger = {
+			has_idea = ger_defeated
+		}
+		is_good = no 
+		days_mission_timeout = 10
+		selectable_mission = no
+		timeout_effect = {                      
+			add_to_variable = {yanzhandu= 2}  
+			GER = {
+				add_to_variable = {ger_yanzhandu = 2}
+			} 
+			activate_mission = yanzhandu_mission
+			if = {
+				limit = {
+					check_variable = {ger_yanzhandu>50}
+				}
+				GER = {
+					add_idea = GER_NOOOOOOO
+				}
+			}
+			if = {
+				limit = {
+					OR = {
+						check_variable = {ger_yanzhandu>100}
+						check_variable = {yanzhandu>100}
+					}
+					ROOT = {
+						country_event = {id = KUZ.wrw.1 days = 0}
+					}
+				}
+			}
+		}       
+	}
+    KUZ_train_troops = {
+		cost = 30
+		days_remove = 30
+		fire_only_once = no
+		available = {
+			tag = WRS
+		}
+		visible = {
+			tag = WRS
+		}
+		ai_will_do = {
+			factor = 99
+		}
+		remove_effect = {
+			custom_effect_tooltip = KUZ_train_troops_tooltip
+			hidden_effect = {
+				load_oob = "WRS_motorized_2wrw"
+			}
+		}
+	}
+    KUZ_victory_propaganda = {
+        cost = 30
+		days_remove = 30
+		fire_only_once = no
+		available = {
+			tag = WRS
+		}
+		allowed = {
+			tag = WRS
+			#check_variable = {yanzhandu>10}
+		}
+		visible = {
+			tag = WRS
+		}
+		ai_will_do = {
+			factor = 99
+		}
+        remove_effect = {
+            add_to_variable = {yanzhandu = -10}
+			random_unit_leader = {}
+        }
+    }
+    KUZ_heroic_propaganda = {
+        cost = 30
+		days_remove = 10
+		fire_only_once = no
+		available = {
+			tag = WRS
+		}
+		allowed = {
+			tag = WRS
+			check_variable = {yanzhandu>10}
+		}
+		visible = {
+			tag = WRS
+		}
+		ai_will_do = {
+			factor = 99
+		}
+        modifier = {
+			add_to_variable = {yanzhandu = +1}
+		}
+        remove_effect = {
+            add_to_variable = {yanzhandu = -20}
+			add_manpower = 100
+        }
+    }
+}

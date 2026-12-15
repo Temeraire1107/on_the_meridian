@@ -1,0 +1,312 @@
+SpriteTypes = {
+
+	### Generic Focus Icons ###
+	SpriteType = {
+		name = "GFX_goals_KUZ_Argekhanelsk"
+		texturefile = "gfx/interface/goals/KUZ/Argekhanelsk.png"
+	}
+	SpriteType = {
+		name = "GFX_focus_generic_ussr_Gosplan"
+		texturefile = "gfx/interface/goals/KUZ/KUZ_ussr_Gosplan.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_KUZ_red_sun"
+		texturefile = "gfx/interface/goals/KUZ/KUZ_red_sun.dds"
+	}
+	SpriteType = {
+		name = "GFX_goals_KUZ_kuznetsov"
+		texturefile = "gfx/interface/goals/KUZ/kuznetsov.png"
+	}
+	SpriteType = {
+		name = "GFX_goals_KUZ_red_cavalry"
+		texturefile = "gfx/interface/goals/KUZ/red_cavalry.png"
+	}
+	SpriteType = {
+		name = "GFX_goals_KUZ_red_marines_2"
+		texturefile = "gfx/interface/goals/KUZ/red_marines_2.png"
+	}
+	SpriteType = {
+		name = "GFX_goals_KUZ_jinjinwozhushouzhongqiang"
+		texturefile = "gfx/interface/goals/KUZ/jinjinwozhushouzhongqiang.png"
+	}
+	SpriteType = {
+		name = "GFX_goals_KUZ_sergey"
+		texturefile = "gfx/interface/goals/KUZ/who_is_sergey.png"
+	}
+	SpriteType = {
+		name = "GFX_goals_KUZ_gongqingtuan"
+		texturefile = "gfx/interface/goals/KUZ/gongqingtuan.png"
+	}
+	SpriteType = {
+		name = "GFX_goals_KUZ_will_for_victory"
+		texturefile = "gfx/interface/goals/KUZ/will_of_victory.png"
+	}
+	SpriteType = {
+		name = "GFX_focus_generic_separate_them_out"
+		texturefile = "gfx/interface/goals/KUZ/focus_generic_separate_them_out.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_RUS_for_our_families"
+		texturefile = "gfx/interface/goals/KUZ/focus_RUS_for_our_families.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_RUS_ussr"
+		texturefile = "gfx/interface/goals/KUZ/focus_RUS_ussr.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_generic_arms_factory_red"
+		texturefile = "gfx/interface/goals/KUZ/focus_generic_arms_factory_red.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_generic_artillery_warfare"
+		texturefile = "gfx/interface/goals/KUZ/focus_generic_artillery_warfare.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_generic_authoritarian_socialism"
+		texturefile = "gfx/interface/goals/KUZ/focus_generic_authoritarian_socialism.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_generic_balancing_the_council"
+		texturefile = "gfx/interface/goals/KUZ/focus_generic_balancing_the_council.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_generic_bring_those_to_the_front"
+		texturefile = "gfx/interface/goals/KUZ/focus_generic_bring_those_to_the_front.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_generic_great_popular_triumph"
+		texturefile = "gfx/interface/goals/KUZ/focus_generic_great_popular_triumph.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_generic_helicopter_2"
+		texturefile = "gfx/interface/goals/KUZ/focus_generic_helicopter_2.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_generic_helicopter_assault"
+		texturefile = "gfx/interface/goals/KUZ/focus_generic_helicopter_assault.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_generic_higher_education"
+		texturefile = "gfx/interface/goals/KUZ/focus_generic_higher_education.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_generic_honor_in_a_humble_life"
+		texturefile = "gfx/interface/goals/KUZ/focus_generic_honor_in_a_humble_life.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_generic_infrastructure_expansion"
+		texturefile = "gfx/interface/goals/KUZ/focus_generic_infrastructure_expansion.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_generic_pacific_blitz_1"
+		texturefile = "gfx/interface/goals/KUZ/focus_generic_pacific_blitz_1.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_generic_red_army"
+		texturefile = "gfx/interface/goals/KUZ/focus_generic_red_army.dds"
+	}
+	SpriteType = {
+		name = gfx_focus_generic_arms_facotry_red
+		texturefile = "gfx/interface/goals/KUZ/focus_generic_factories_red.dds"
+	}
+	SpriteType = {
+		name = gfx_goals_kuz_sanbaisanshisan
+		texturefile = "gfx/interface/goals/KUZ/sanbaisanshisan.png"
+	}
+	SpriteType = {
+		name = gfx_goals_kuz_fadianzhan
+		texturefile = "gfx/interface/goals/KUZ/fadianzhan.png"
+	}
+	SpriteType = {
+		name = gfx_goals_kuz_kids
+		texturefile = "gfx/interface/goals/KUZ/kids.png"
+	}
+	SpriteType = {
+		name = gfx_goals_kuz_a_simple_hope
+		texturefile = "gfx/interface/goals/KUZ/a_simple_hope.png"
+	}
+	SpriteType = {
+		name = gfx_goals_kuz_iron
+		texturefile = "gfx/interface/goals/KUZ/iron.png"
+	}
+	SpriteType = {
+		name = gfx_goals_kuz_xgsw
+		texturefile = "gfx/interface/goals/KUZ/xiangguanshiwu.png"
+	}
+	SpriteType = {
+		name = gfx_goals_kuz_wnzj
+		texturefile = "gfx/interface/goals/KUZ/wunaizhiju.png"
+	}
+	SpriteType = {
+		name = gfx_idea_RUS_the_union_forever
+		texturefile = "gfx/interface/idea_RUS_the_union_forever.dds"
+	}
+	SpriteType = {
+		name = gfx_kuz_soviet_autonomy
+		texturefile = "gfx/interface/goals/KUZ/soviet_autonomy_republics.dds"
+	}
+	SpriteType = {
+		name = gfx_improve_workers_lives
+		texturefile = "gfx/interface/goals/KUZ/improve_lives.dds"
+	}
+	SpriteType = {
+		name = gfx_prepare_the_war
+		texturefile = "gfx/interface/goals/KUZ/prepare_the_war.dds"
+	}
+	SpriteType = {
+		name = gfx_navy
+		texturefile = "gfx/interface/goals/KUZ/red_navy.png"
+	}
+	SpriteType = {
+		name = gfx_air_force
+		texturefile = "gfx/interface/goals/KUZ/red_air_force.dds"
+	}
+	SpriteType = {
+		name = gfx_casmonster
+		texturefile = "gfx/interface/goals/KUZ/casmonster.dds"
+	}
+	SpriteType = {
+		name = gfx_focus_for_the_bounty_of_the_land
+		texturefile = "gfx/interface/goals/TYM/focus_TYM_for_the_bounty_of_the_land.dds"
+	}
+	SpriteType = {
+		name = gfx_asian_comerade
+		texturefile = "gfx/interface/goals/KUZ/focus_generic_communist_diplomacy_asia.dds"
+	}
+	SpriteType = {
+		name = gfx_communist_navy
+		texturefile = "gfx/interface/goals/KUZ/focus_generic_communist_navy.dds"
+	}
+	SpriteType = {
+		name = gfx_communist_navy_blue
+		texturefile = "gfx/interface/goals/KUZ/blue_water.png"
+	}
+	SpriteType = {
+		name = gfx_electrical_infrastructure
+		texturefile = "gfx/interface/goals/KUZ/focus_generic_electrical_infrastructure.dds"
+	}
+	SpriteType = {
+		name = GFX_focus_infanstructure_expansion
+		texturefile = "gfx/interface/goals/KUZ/focus_generic_infrastructure_expansion.dds"
+	}
+	SpriteType = {
+		name = gfx_focus_generic_elections_socialist
+		texturefile = "gfx/interface/goals/KUZ/focus_generic_elections_socialist.dds"
+	}
+	SpriteType = {
+		name= gfx_focus_generic_global_anti_fascism
+		texturefile = "gfx/interface/goals/KUZ/focus_generic_global_anti_fascism.dds"
+	}
+	SpriteType = {
+		name= gfx_focus_generic_global_range
+		texturefile = "gfx/interface/goals/KUZ/focus_generic_global_range.dds"
+	}
+	SpriteType = {
+		name= gfx_focus_generic_hammer_sickle
+		texturefile = "gfx/interface/goals/KUZ/focus_generic_hammer_sickle.dds"
+	}
+	SpriteType = {
+		name = gfx_time_forward
+		texturefile = "gfx/interface/goals/KUZ/time_forward.dds"
+	}
+	SpriteType = {
+		name = gfx_kanglian
+		texturefile = "gfx/interface/goals/KUZ/kanglian.dds"
+	}
+	SpriteType = {
+		name = gfx_focus_heal_the_wound
+		texturefile = "gfx/interface/goals/KUZ/heal_the_wound.png"
+	}
+	SpriteType = {
+		name = gfx_focus_qilai_weidadeguojia
+		texturefile = "gfx/interface/goals/KUZ/qilai_weidadeguojia.dds"
+	}
+	SpriteType = {
+		name = gfx_focus_finish_stalin_leftoff
+		texturefile = "gfx/interface/goals/KUZ/finish_stalin_leftoff.png"
+	}
+	SpriteType = {
+		name = GFX_goal_stable_alliance
+		texturefile = "gfx/interface/goals/KUZ/GFX_goal_stable_alliance.dds"
+	}
+	SpriteType = {
+		name = GFX_focus_prepare_the_war
+		texturefile = "gfx/interface/goals/KUZ/A_strong_border_line.dds"
+	}
+	SpriteType = {
+		name = GFX_focus_operation_bagration
+		texturefile = "gfx/interface/goals/KUZ/operation.png"
+	}
+	SpriteType = {
+		name = GFX_idea_Tide_of_migrant_workers
+		texturefile = "gfx/interface/goals/KUZ/GFX_idea_Tide_of_migrant_workers.dds"
+	}
+	SpriteType = {
+		name = GFX_focus_RUS_rely_on_the_commissars
+		texturefile = "gfx/interface/goals/KUZ/focus_RUS_rely_on_the_commissarss.dds"
+	}
+	SpriteType = {
+		name = GFX_KUZ_red_army
+		texturefile = "gfx/interface/goals/KUZ/red_army.png"
+	}
+	SpriteType = {
+		name = GFX_KUZ_zuiyouzhidezhanshi
+		texturefile = "gfx/interface/goals/KUZ/zuiyouzhidezhanshi .png"
+	}
+	SpriteType = {
+		name = GFX_KUZ_air_fist
+		texturefile = "gfx/interface/goals/KUZ/air_fist.png"
+	}
+	SpriteType = {
+		name = GFX_KUZ_help_aviation_industry
+		texturefile = "gfx/interface/goals/KUZ/help_avi_ind.png"
+	}
+	SpriteType = {
+		name = GFX_fly_high
+		texturefile = "gfx/interface/goals/KUZ/fly_high.png"
+	}
+	SpriteType = {
+		name = GFX_come_to_red_fleet
+		texturefile = "gfx/interface/goals/KUZ/come_to_red_fleet.png"
+	}
+	SpriteType = {
+		name = GFX_blue_water
+		texturefile = "gfx/interface/goals/KUZ/blue_water.png"
+	}
+	SpriteType = {
+		name = GFX_if_you_are
+		texturefile = "gfx/interface/goals/KUZ/if_you_are.png"
+	}
+	SpriteType = {
+		name = GFX_suweiai
+		texturefile = "gfx/interface/goals/KUZ/soviet_patriate.png"
+	}
+	SpriteType = {
+		name = GFX_against_corruption
+		texturefile = "gfx/interface/goals/KUZ/war_agianst_corruption.png"
+	}
+	SpriteType = {
+		name = GFX_kuo_bin
+		texturefile = "gfx/interface/goals/KUZ/zhao_bin.png"
+	}
+	SpriteType = {
+		name = GFX_xin_di
+		texturefile = "gfx/interface/goals/KUZ/attack_xindidao.png"
+	}
+	SpriteType = {
+		name = GFX_zhukov
+		texturefile = "gfx/interface/goals/KUZ/zhukov.png"
+	}
+	SpriteType = {
+		name = GFX_tukha
+		texturefile = "gfx/interface/goals/KUZ/tukha.png"
+	}
+	spriteType = {
+		name = GFX_banner_of_lening
+		textureFile = "gfx/interface/goals/KUZ/banner_of_lenin.png"
+	}
+	spriteType = {
+		name = GFX_rebuild_vkpb
+		textureFile =  "gfx/interface/goals/KUZ/chongjian.png"
+	}
+}

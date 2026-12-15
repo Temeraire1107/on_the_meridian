@@ -1,0 +1,340 @@
+news_event = { #WRRF unifies West Russia - Kuznetsov
+	id = RUS_news.190
+	immediate = { log = "[GetDateText]: [Root.GetName]: event RUS_news.190" }
+	title = RUS_news.190.t
+	desc = RUS_news.190.desc
+	picture = GFX_news_event_russia_wrrf_2
+
+	is_triggered_only = yes
+
+	option = { #
+		name = RUS_news.190.a
+		ai_chance = { factor = 1 }
+		hidden_effect = {
+			load_focus_tree = WRS_Kuznetsov_Regional
+		}
+	}
+}
+news_event = { #WRRF unites Russia - Kuznetsov
+	id = RUS_news.94
+	title = RUS_news.94.t
+	desc = RUS_news.94.desc
+	picture = GFX_news_event_russia_wrrf_2
+
+	is_triggered_only = yes
+	option = { #
+		name = RUS_news.94.a
+		ai_chance = { factor = 1 }
+		trigger = {
+			NOT = {
+				tag = WRS
+				tag = GER
+			}
+		}
+		if = {
+			limit = {
+				is_ai = no
+			}
+			set_temp_variable = { TNO_temp_super_event = token:SE_RUSSIAN_REUNIFICATION_WRRF_KUZ }
+			TNO_fire_super_event = yes
+		}
+	}
+	option = { #
+		name = RUS_news.94.b
+		ai_chance = { factor = 1 }
+		trigger = {
+			tag = WRS
+		}
+		if = {
+			limit = {
+				is_ai = no
+			}
+			set_temp_variable = { TNO_temp_super_event = token:SE_RUSSIAN_REUNIFICATION_WRRF_KUZ }
+			TNO_fire_super_event = yes
+		}
+	}
+	option = { #
+		name = RUS_news.94.c
+		ai_chance = { factor = 1 }
+		trigger = {
+			tag = GER
+		}
+		if = {
+			limit = {
+				is_ai = no
+			}
+			set_temp_variable = { TNO_temp_super_event = token:SE_RUSSIAN_REUNIFICATION_WRRF_KUZ }
+			TNO_fire_super_event = yes
+		}
+	}
+	
+}
+news_event = { #WRRF unites Russia - Kuznetsov-idealist
+	id = RUS_news.95
+	title = RUS_news.95.t
+	desc = RUS_news.95.desc
+	picture = GFX_news_event_russia_wrrf_2
+
+	is_triggered_only = yes
+
+	option = { 
+		name = RUS_news.95.a
+		ai_chance = { factor = 1 }
+		trigger = {
+			NOT = {
+				tag = GER
+			}
+		}
+		if = {
+			limit = {
+				is_ai = no
+			}
+			set_temp_variable = { TNO_temp_super_event = token:SE_RUSSIAN_REUNIFICATION_WRRF_IDEAL }
+			TNO_fire_super_event = yes
+		}
+	}
+	option = { #
+		name = RUS_news.95.c
+		ai_chance = { factor = 1 }
+		trigger = {
+			tag = GER
+		}
+		if = {
+			limit = {
+				is_ai = no
+			}
+			set_temp_variable = { TNO_temp_super_event = token:SE_RUSSIAN_REUNIFICATION_WRRF_IDEAL }
+			TNO_fire_super_event = yes
+		}
+	}
+	
+}
+news_event = {
+	id = RUS_news.96
+	title = RUS_news.96.t
+	desc = RUS_news.96.desc
+	picture = GFX_news_event_russia_wrrf_2
+
+	is_triggered_only = yes
+	option = {
+		trigger = {
+			original_tag = WRS
+		}
+		name = RUS_news.96.a
+		if = {
+			limit = {
+				is_ai = no
+			}
+			set_temp_variable = { TNO_temp_super_event = token:SE_RUSSIAN_SECOND_WRW_VICTORY_KUZ }
+			TNO_fire_super_event = yes
+		}
+	}
+	option = {
+		trigger = {
+			OR = {
+                tag = POL
+				tag = DEN
+				tag = ROM
+				tag = HUN
+				original_tag = GER
+            }
+			
+		}
+		name = RUS_news.96.b
+		if = {
+			limit = {
+				is_ai = no
+			}
+			set_temp_variable = { TNO_temp_super_event = token:SE_RUSSIAN_SECOND_WRW_VICTORY_KUZ }
+			TNO_fire_super_event = yes
+		}
+	}
+	option = {
+		trigger = {
+			original_tag = USA
+		}
+		name = RUS_news.96.c
+		if = {
+			limit = {
+				is_ai = no
+			}
+			set_temp_variable = { TNO_temp_super_event = token:SE_RUSSIAN_SECOND_WRW_VICTORY_KUZ }
+			TNO_fire_super_event = yes
+		}
+	}
+	option = {
+		trigger = {
+            NOT = { original_tag = GER }
+            NOT = { original_tag = JAP }
+            NOT = { tag = CHI }
+            NOT = { tag = CHN }
+            NOT = { original_tag = WRS }
+            NOT = {
+                OR = {
+                    tag = POL
+					tag = DEN
+					tag = ROM
+					tag = HUN
+                }
+            }
+        }
+		name = RUS_news.96.d
+		if = {
+			limit = {
+				is_ai = no
+			}
+			set_temp_variable = { TNO_temp_super_event = token:SE_RUSSIAN_SECOND_WRW_VICTORY_KUZ }
+			TNO_fire_super_event = yes
+		}
+	}
+	option = {
+		trigger = {
+			original_tag = JAP
+		}
+		name = RUS_news.96.e
+		if = {
+			limit = {
+				is_ai = no
+			}
+			set_temp_variable = { TNO_temp_super_event = token:SE_RUSSIAN_SECOND_WRW_VICTORY_KUZ }
+			TNO_fire_super_event = yes
+		}
+	}
+	option = {
+		trigger = {
+			original_tag = CHI
+		}
+		name = RUS_news.96.f
+		if = {
+			limit = {
+				is_ai = no
+			}
+			set_temp_variable = { TNO_temp_super_event = token:SE_RUSSIAN_SECOND_WRW_VICTORY_KUZ }
+			TNO_fire_super_event = yes
+		}
+	}
+}
+news_event = {
+    id = RUS_news.97
+    title = RUS_news.97.t
+    desc = RUS_news.97.desc
+    picture = GFX_news_event_russia_wrrf_2
+
+    is_triggered_only = yes
+
+    option = {
+        name = RUS_news.97.a
+        trigger = {
+            original_tag = GER
+        }
+        if = {
+            limit = { is_ai = no }
+            set_temp_variable = { TNO_temp_super_event = token:SE_RUSSIAN_SECOND_WRW_KUZ }
+            TNO_fire_super_event = yes
+        }
+    }
+
+    option = {
+        name = RUS_news.97.b
+        trigger = {
+            original_tag = JAP
+        }
+        if = {
+            limit = { is_ai = no }
+            set_temp_variable = { TNO_temp_super_event = token:SE_RUSSIAN_SECOND_WRW_KUZ }
+            TNO_fire_super_event = yes
+        }
+    }
+
+
+    option = {
+        name = RUS_news.97.c
+        trigger = {
+            tag = CHI
+        }
+        if = {
+            limit = { is_ai = no }
+            set_temp_variable = { TNO_temp_super_event = token:SE_RUSSIAN_SECOND_WRW_KUZ }
+            TNO_fire_super_event = yes
+        }
+    }
+
+    option = {
+        name = RUS_news.97.d
+        trigger = {
+            OR = {
+                tag = MCW tag = UKR tag = OST tag = CAU
+                tag = POL tag = DEN tag = ROM tag = HUN
+            }
+        }
+        if = {
+            limit = { is_ai = no }
+            set_temp_variable = { TNO_temp_super_event = token:SE_RUSSIAN_SECOND_WRW_KUZ }
+            TNO_fire_super_event = yes
+        }
+    }
+
+    option = {
+        name = RUS_news.97.e
+        trigger = {
+            tag = CHN
+        }
+        if = {
+            limit = { is_ai = no }
+            set_temp_variable = { TNO_temp_super_event = token:SE_RUSSIAN_SECOND_WRW_KUZ }
+            TNO_fire_super_event = yes
+        }
+    }
+
+    option = {
+        name = RUS_news.97.g
+        trigger = {
+            original_tag = WRS
+        }
+        if = {
+            limit = { is_ai = no }
+            set_temp_variable = { TNO_temp_super_event = token:SE_RUSSIAN_SECOND_WRW_KUZ }
+            TNO_fire_super_event = yes
+        }
+		complete_national_focus = KUZ_araise_great_country
+    }
+
+    option = {
+        name = RUS_news.97.f
+        trigger = {
+            NOT = { original_tag = GER }
+            NOT = { original_tag = JAP }
+            NOT = { tag = CHI }
+            NOT = { tag = CHN }
+            NOT = { original_tag = WRS }
+            NOT = {
+                OR = {
+                    tag = MCW tag = UKR tag = OST tag = CAU
+                    tag = POL tag = DEN tag = ROM tag = HUN
+                }
+            }
+        }
+        if = {
+            limit = { is_ai = no }
+            set_temp_variable = { TNO_temp_super_event = token:SE_RUSSIAN_SECOND_WRW_KUZ }
+            TNO_fire_super_event = yes
+        }
+    }
+}
+add_namespace = CHN_world
+news_event = {
+	id = CHN_world.1
+	title = CHN_world.1.t
+	desc = CHN_world.1.d
+	picture = GFX_news_event_russia_organ
+	is_triggered_only = yes
+	option = {
+		name = CHN_world.1.a
+		if = {
+            limit = { is_ai = no }
+            set_temp_variable = { TNO_temp_super_event = token:SE_CHINESE_REUNIFICATION }
+            TNO_fire_super_event = yes
+			play_sound = TNO_SE_CHINESE_REUNIFICATION
+        }
+	}
+}

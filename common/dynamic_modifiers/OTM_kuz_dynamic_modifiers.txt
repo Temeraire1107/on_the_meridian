@@ -1,0 +1,116 @@
+KUZ_red_army = {
+	enable = { always = yes }
+	icon = "GFX_idea_RUS_red_army"
+	###陆军###
+	army_core_defence_factor = kuz_army_core_defence_factor
+	army_attack_speed_factor = kuz_army_attack_speed_factor
+	conscription_factor = kuz_conscription_factor 	
+	breakthrough_factor = kuz_breakthrough_factor
+	army_attack_factor = kuz_modifier_army_attack
+	army_org_factor = kuz_army_org
+	army_morale_factor = kuz_modifier_army_morale
+	training_time_factor = kuz_training_time_factor
+	experience_gain_army_unit_factor = kuz_exp
+	org_loss_when_moving = kuz_modifer_loss
+	army_armor_defence_factor = kuz_armor_defence
+	army_armor_speed_factor = kuz_armor_speed
+	army_armor_attack_factor = kuz_armor_attack
+	army_attack_factor = kuz_general_attack
+	army_defence_factor = kuz_defence
+	army_infantry_attack_factor = kuz_infantry_attack
+	army_infantry_defence_factor = kuz_infantry_defense
+	modifier_army_sub_unit_air_assault_attack_factor = kuz_air_assault_attack
+	army_artillery_attack_factor = kuz_sanbaisanshisan
+	mechanized_attack_factor = kuz_jixiehua
+	mechanized_defence_factor = kuz_jixiehua
+	motorized_attack_factor = kuz_motuohua
+	motorized_defence_factor = kuz_motuohua
+	combat_width_factor = kuz_combat_width_factor
+	###海军###
+	experience_gain_navy = kuz_experience_gain_navy
+	navy_submarine_attack_factor = kuz_navy_submarine_attack_factor #潜艇攻击
+	navy_submarine_defence_factor = kuz_navy_submarine_defence_factor #潜艇防御
+	navy_capital_ship_attack_factor = kuz_navy_capital_ship_attack_factor #主力舰攻击
+	navy_capital_ship_defence_factor = kuz_navy_capital_ship_defence_factor #主力舰防御
+	navy_screen_attack_factor = kuz_navy_screen_attack_factor #屏卫舰攻击
+	navy_screen_defence_factor = kuz_navy_screen_defence_factor #屏卫舰防御
+	navy_org_factor = kuz_navy_org_factor #海军组织度 百分比
+	naval_morale_factor = kuz_naval_morale_factor #海军组织度恢复
+	convoy_raiding_efficiency_factor = kuz_convoy_raiding_efficiency_factor #袭击运输船任务效率
+	sortie_efficiency = kuz_sortie_efficiency #出击效率
+	naval_damage_factor = kuz_naval_damage_factor
+	naval_critical_score_chance_factor = kuz_naval_critical_score_chance_factor
+	naval_torpedo_hit_chance_factor = kuz_naval_torpedo_hit_chance_factor
+	###空军###
+	experience_gain_air_factor = kuz_experience_gain_air_factor #空军经验增长 百分比
+	experience_gain_air = kuz_experience_gain_air #空军经验增长
+	air_attack_factor = kuz_air_attack_factor #对空攻击
+	air_defence_factor = kuz_air_defence_factor #空中防御
+	air_agility_factor = kuz_air_agility_factor #空中机动
+	air_mission_efficiency = kuz_air_mission_efficiency #空军任务效率
+	air_superiority_efficiency = kuz_air_superiority_efficiency #夺取制空权任务效率
+	air_intercept_efficiency = kuz_air_intercept_efficiency #拦截任务效率
+	air_cas_efficiency = kuz_air_cas_efficiency #密接支援任务效率
+	air_escort_efficiency = kuz_air_escort_efficiency #空军护航效率
+	air_nav_efficiency = kuz_air_nav_efficiency #对海任务效率
+	air_cas_present_factor = kuz_air_cas_present_factor #近地支援
+	ground_attack_factor = kuz_ground_attack_factor #对地攻击系数
+	air_strategic_bomber_bombing_factor = kuz_air_strategic_bomber_bombing_factor #战略轰炸
+	air_bombing_targetting = kuz_air_bombing_targetting #战略轰炸瞄准
+	strategic_bomb_visibility = kuz_strategic_bomb_visibility #战略轰炸能见度
+}
+kuz_a_red_dream = {
+	enable = {always = yes}
+	icon = gfx_idea_RUS_the_union_forever
+	stability_weekly = kuz_stab
+	consumer_goods_factor = kuz_consumer_goods
+	war_support_factor = kuz_war_support
+	line_change_production_efficiency_factor = kuz_line_change_production
+	production_factory_max_efficiency_factor = kuz_factory_efficiency
+	gdp_growth_temp = kuz_gdp
+	free_production_units_modifier = kuz_daliwan
+	production_speed_buildings_factor = kuz_jianzao
+	industrial_capacity_factory = kuz_gongchangchanliang
+	monthly_population = kuz_weekly_manpower
+	misc_income_modifier = kuz_misc_income_modifier
+	communist_acceptance = kuz_communist_acceptance
+	research_speed_factor = kuz_research_speed_factor
+	political_power_factor = kuz_political_power_factor
+}
+KUZ_wartime_buffs = {
+	enable = { always = yes } 
+	icon = GFX_idea_generic_war_preparation
+	###战时陆军###
+	army_attack_factor = kuz_wartime_army_attack
+	army_defence_factor = kuz_wartime_army_defence
+	breakthrough_factor = kuz_wartime_breakthrough
+	army_org_factor = kuz_wartime_army_org
+	army_morale_factor = kuz_wartime_army_morale
+	army_speed_factor = kuz_wartime_army_speed
+	army_armor_attack_factor = kuz_wartime_armor_attack
+	army_armor_defence_factor = kuz_wartime_armor_defence
+	army_infantry_attack_factor = kuz_wartime_infantry_attack
+	army_infantry_defence_factor = kuz_wartime_infantry_defence
+	planning_speed = kuz_wartime_planning_speed
+	max_planning = kuz_wartime_max_planning
+	###战时工业###
+	industrial_capacity_factory = kuz_wartime_factory_output
+	industrial_capacity_dockyard = kuz_wartime_dockyard_output
+	production_speed_buildings_factor = kuz_wartime_building_speed
+	production_factory_efficiency_gain_factor = kuz_wartime_efficiency_gain
+	line_change_production_efficiency_factor = kuz_wartime_line_change
+	conversion_cost_civ_to_mil_factor = kuz_wartime_conversion_cost
+	###战时国民###
+	stability_weekly = kuz_wartime_stability_weekly
+	war_support_weekly = kuz_wartime_war_support_weekly
+	consumer_goods_factor = kuz_wartime_consumer_goods
+	monthly_population = kuz_wartime_monthly_population
+	conscription_factor = kuz_wartime_conscription
+	training_time_factor = kuz_wartime_training_time
+	experience_gain_army_unit_factor = kuz_wartime_army_exp
+	###战时空军###
+	air_attack_factor = kuz_wartime_air_attack
+	air_defence_factor = kuz_wartime_air_defence
+	air_mission_efficiency = kuz_wartime_air_mission_efficiency
+	ground_attack_factor = kuz_wartime_air_ground_attack
+}

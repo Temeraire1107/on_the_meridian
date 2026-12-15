@@ -1,0 +1,66 @@
+OTM_CHN_add_plan_pu = {
+    add_to_variable = { OTM_CHN_plan_pus = 1 }
+    if = {
+        limit = { NOT = { has_dynamic_modifier = { modifier = OTM_CHN_plan_industry } } }
+        add_dynamic_modifier = { modifier = OTM_CHN_plan_industry }
+    }
+    force_update_dynamic_modifier = yes
+    recalculate_PUs_on_demand = yes
+    update_economy_tab = yes
+}
+
+OTM_CHN_begin_project = {
+    add_political_power = -40
+    set_country_flag = OTM_CHN_busy
+    set_variable = { OTM_CHN_days = 180 }
+    clr_country_flag = OTM_CHN_refunded
+}
+
+# Recheck the site at delivery in case normal construction filled it.
+OTM_CHN_finish_project = {
+    if = {
+        limit = { has_country_flag = OTM_CHN_work_industry }
+        clr_country_flag = OTM_CHN_work_industry
+        OTM_CHN_add_plan_pu = yes
+    }
+    else_if = {
+        limit = { has_country_flag = OTM_CHN_work_roads }
+        clr_country_flag = OTM_CHN_work_roads
+        if = {
+            limit = { OTM_CHN_space_roads = yes }
+            617 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+            set_country_flag = OTM_CHN_done_roads
+        }
+        else = { set_country_flag = OTM_CHN_refunded }
+    }
+    else_if = {
+        limit = { has_country_flag = OTM_CHN_work_power }
+        clr_country_flag = OTM_CHN_work_power
+        if = {
+            limit = { OTM_CHN_space_power = yes }
+            617 = { add_building_construction = { type = thermoelectric_plant level = 1 instant_build = yes } }
+            set_country_flag = OTM_CHN_done_power
+        }
+        else = { set_country_flag = OTM_CHN_refunded }
+    }
+    else_if = {
+        limit = { has_country_flag = OTM_CHN_work_steel }
+        clr_country_flag = OTM_CHN_work_steel
+        617 = { add_resource = { type = steel amount = 2 } }
+        set_country_flag = OTM_CHN_done_steel
+    }
+    else_if = {
+        limit = { has_country_flag = OTM_CHN_work_oil }
+        clr_country_flag = OTM_CHN_work_oil
+        617 = { add_resource = { type = oil amount = 2 } }
+        set_country_flag = OTM_CHN_done_oil
+    }
+    else = { set_country_flag = OTM_CHN_refunded }
+    if = {
+        limit = { has_country_flag = OTM_CHN_refunded }
+        add_political_power = 40
+    }
+    else = { add_to_variable = { OTM_CHN_completed = 1 } }
+    clr_country_flag = OTM_CHN_busy
+    clear_variable = OTM_CHN_days
+}

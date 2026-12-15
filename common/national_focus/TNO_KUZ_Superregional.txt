@@ -1,0 +1,733 @@
+focus_tree = {
+	id = WRS_Kuznetsov_superregional
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = WRS
+		}
+	}
+	default = no
+	focus = {
+		id = KUZ_dissolve_the_front
+		icon = GFX_focus_generic_red_junta
+		cost = 2.3
+		x = 5
+		y = 0
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_political_power = 100
+			TNO_improve_admin_efficiency_high = yes
+			country_event = {id = KUZ.superregional.1 days = 1}
+		}
+	}
+	focus = {
+		id = KUZ_19th_vkpb_meeting
+		icon = GFX_focus_RUS_central_committee
+		cost = 5
+		x = 1
+		y = 1
+		relative_position_id = KUZ_dissolve_the_front
+		prerequisite = {
+			focus = KUZ_dissolve_the_front
+		}
+		completion_reward = {
+			country_event = {id = KUZ.superregional.2 days = 1}
+		}
+	}
+	focus = {
+		id = KUZ_old_admiral
+		icon = GFX_goals_KUZ_kuznetsov
+		cost = 2.3
+		x = -1
+		y = 1
+		relative_position_id = KUZ_dissolve_the_front
+		prerequisite = {
+			focus = KUZ_dissolve_the_front
+		}
+		completion_reward = {
+			country_event = { id= KUZ.superregional.8 days = 1}
+		}
+	}
+	focus = {
+		id = KUZ_generic_remote_steppe
+		icon = GFX_focus_RUS_kazakhstan_communist
+		cost = 3
+		prerequisite = {
+			focus = KUZ_old_admiral
+            focus = KUZ_19th_vkpb_meeting
+		}
+		x = 1
+		y = 1
+		relative_position_id = KUZ_old_admiral
+		completion_reward = {
+			custom_effect_tooltip = KUZ_generic_remote_steppe_puppet
+			hidden_effect = {
+				KZK = {
+					add_popularity = {
+						ideology = communist
+						popularity = 0.05
+					}
+				}
+				KYR = {
+					add_popularity = {
+						ideology = communist
+						popularity = 0.05
+					}
+				}
+				TAJ = {
+					add_popularity = {
+						ideology = communist
+						popularity = 0.05
+					}
+				}
+				XIN = {
+					add_popularity = {
+						ideology = communist
+						popularity = 0.05
+					}
+				}
+				UZB = {
+					add_popularity = {
+						ideology = communist
+						popularity = 0.05
+					}
+				}
+				TRK = {
+					add_popularity = {
+						ideology = communist
+						popularity = 0.05
+					}
+				}
+			}
+		}
+	}
+	focus = {
+		id = KUZ_pollinate_the_steppe
+		icon = GFX_focus_MCW_a_door_to_the_russian_hell
+		cost = 3
+		prerequisite = {
+			focus = KUZ_generic_remote_steppe
+		}
+		x = -1
+		y = 1
+		relative_position_id = KUZ_generic_remote_steppe
+		completion_reward = {
+			custom_effect_tooltip = KUZ_pollinate_the_steppe_puppet
+			hidden_effect = {
+				MCW = {
+					add_stability = -0.05
+				}
+				CAU = { add_stability = -0.05 }
+			}
+		}
+	}
+	focus = {
+		id = KUZ_clandestine_services
+		icon = GFX_focus_generic_unlimited_potential
+		cost = 3
+		x = 1
+		y = 1
+		relative_position_id = KUZ_generic_remote_steppe
+        prerequisite = {
+            focus = KUZ_generic_remote_steppe
+        }
+		completion_reward = {
+			add_ideas = KOM_clandestine_services_1
+			TNO_improve_trade_laws_policy_effectiveness_monthly_low = yes
+		}
+	}
+	focus = {
+		id = KUZ_ensure_a_liquid_border
+		icon = GFX_focus_YUN_fortify_the_border
+		cost = 3
+		prerequisite = {
+			focus = KUZ_pollinate_the_steppe
+		}
+        prerequisite = {
+            focus = KUZ_clandestine_services
+        }
+		x = -1
+		y = 1
+		relative_position_id = KUZ_clandestine_services
+		completion_reward = {
+			start_border_war = {
+				change_state_after_war = no
+				attacker = {
+					state = 250
+					num_provinces = 6
+					on_win = komi_natsoc.22
+					on_lose = komi_natsoc.23
+				}
+
+				defender = {
+					state = 263
+					num_provinces = 8
+				}
+			}
+		}
+	}
+	focus = {
+		id = KUZ_a_new_red_sun
+		icon = GFX_focus_KUZ_red_sun
+		cost = 3.6
+        prerequisite = {
+            focus = KUZ_ensure_a_liquid_border
+        }
+		x = 0
+		y = 1
+		relative_position_id = KUZ_ensure_a_liquid_border
+		completion_reward = {
+			custom_effect_tooltip = KUZ_a_new_red_sun_puppet
+			add_political_power = 50
+		}
+	}
+	focus = {
+		id = KUZ_revive_the_economy
+		icon = GFX_focus_RUS_industry_for_the_defence_of_socialism
+		cost = 2.3
+		x = 4
+		y = 1
+		relative_position_id = KUZ_19th_vkpb_meeting
+		prerequisite = {
+			focus = KUZ_19th_vkpb_meeting
+		}
+		prerequisite = {
+			focus = KUZ_old_admiral
+		}
+		completion_reward={ 
+			set_temp_variable = { gdp_growth_temp = 1 }
+			econ_gdp_growth_change = yes
+			set_temp_variable = { debt_temp = 0.5 }
+			econ_national_debt_change = yes
+			set_temp_variable = { TNO_economy_subtype_temp = token:Econ_Subtype_Worker_Directed }
+			econ_subtype_change = yes
+		}
+	}
+	focus = {
+		id = KUZ_sr_party_expand_the_gosplan
+		icon = GFX_focus_generic_ussr_Gosplan
+		x = -1
+		y = 1
+		cost = 2.3
+		ai_will_do = {
+			factor = 80
+		}
+		relative_position_id = KUZ_revive_the_economy
+		prerequisite = {
+			focus = KUZ_revive_the_economy
+		}
+		completion_reward = {
+			set_temp_variable = { gdp_growth_temp = 0.2 }
+			econ_gdp_growth_change = yes
+			TNO_improve_industrial_equipment_med = yes
+		}
+	}
+	focus = {
+		id = KUZ_project_reconstructions
+		icon = gfx_focus_generic_arms_facotry_red
+		cost = 2
+		x = 1
+		y = 1
+		relative_position_id = KUZ_revive_the_economy
+		prerequisite = {
+			focus = KUZ_revive_the_economy
+		}
+		completion_reward = {
+			add_timed_idea ={
+				idea = KUZ_project_reconstructions
+				days = 365
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = KUZ.superregional.3
+				days = 365
+			}
+		}
+	}
+	focus = {
+		id = KUZ_central_asia
+		icon = GFX_focus_generic_orthographic_russia
+		cost = 4
+		x = -1
+		y = 2
+		relative_position_id = KUZ_project_reconstructions
+		prerequisite = {
+			focus = KUZ_project_reconstructions
+		}
+        prerequisite ={
+            focus = KUZ_sr_party_expand_the_gosplan
+        }
+		completion_reward = {
+			country_event = { id = KUZ.superregional.4 days = 1}
+		}
+	}
+	#focus = {
+	#	id = KUZ_spread_the_revolution
+	#	icon = GFX_focus_IRK_propaganda
+	#	cost = 5
+	#	x = -1
+	#	y = 2
+	#	avaliable = {
+	#		always = no
+	#	}
+	#	relative_position_id = KUZ_project_reconstructions
+	#	prerequisite = {
+	#		focus = KUZ_central_asia
+	#	}
+	#	completion_reward = {
+	#		if = {
+	##			NOT = {
+	#				has_country_leader = WRS_Mao_Anying
+	#				ruling_only = yes
+	#			}
+	#			country_event = { id = KUZ.superregional.7 days = 1}
+	#		}
+	#		else = {
+	#			country_event = { id = Mao.eurasia.1 days = 1}
+	#		}
+	#	}
+	#}
+    focus = {
+	    id = KUZ_yankie_entrepeneurs
+	    icon = GFX_focus_BRA_yankee_entrepreneurs
+	    cost = 2
+	    relative_position_id = KUZ_a_new_red_sun
+	    prerequisite = {
+		    focus = KUZ_a_new_sun_in_the_east
+	    }
+        prerequisite = {
+            focus = kuz_mother_russia
+        }
+        prerequisite = {
+            focus = KUZ_central_asia
+        }
+	    x = -1
+	    y = 2
+	    completion_reward = {
+		    TNO_improve_poverty_low = yes
+		    set_temp_variable = { inflation_temp = 0.5 }
+		    econ_inflation_change = yes
+			country_event = {id = KUZ.superregional.13}
+	    }
+    }
+    focus = {
+	    id = KUZ_old_money_from_old_europe
+	    icon = GFX_focus_GER_the_eastern_pakt
+	    cost = 2
+	    relative_position_id = KUZ_a_new_red_sun
+        x = 1
+        y = 2
+	    prerequisite = {
+		    focus = KUZ_a_new_red_sun
+	    }
+        prerequisite = {
+            focus = kuz_mother_russia
+        }
+        prerequisite = {
+            focus = KUZ_spread_the_revolution
+        }
+	    completion_reward = {
+
+		}
+    }
+	focus = {
+		id = KUZ_mingtianhuigenghao
+		icon = GFX_focus_RUS_ussr
+		cost = 4
+		x = 0
+		y = 9
+		relative_position_id = KUZ_dissolve_the_front
+		prerequisite = {
+			focus = KUZ_yankie_entrepeneurs
+		}
+		prerequisite = {
+			focus = KUZ_old_money_from_old_europe
+		}
+		completion_reward= {
+			add_political_power = 50
+			RUS_integration_cost_days_decrease = yes
+			#country_event = { id = KUZ.superregional.10 days = 1}
+		}
+	}
+	focus = {
+		id = KUZ_remove_disloyals
+		icon = GFX_focus_generic_purge_the_officers
+		cost = 4
+		x = -6
+		y = 1
+		relative_position_id = KUZ_19th_vkpb_meeting
+		prerequisite = {
+			focus = KUZ_19th_vkpb_meeting
+		}
+		prerequisite = {
+			focus = KUZ_old_admiral
+		}
+		completion_reward = {
+			country_event = {id = KUZ.superregional.6 days = 1}
+		}
+	}
+	focus = {
+		id = KUZ_expunge_the_secret_societies
+		icon = GFX_focus_OMS_a_quiet_war
+		x = 1
+		y = 1
+		cost = 2.3
+		prerequisite = { focus = KUZ_remove_disloyals }
+		relative_position_id = KUZ_remove_disloyals
+		completion_reward = {
+			country_event = {
+				id = suslov.20
+				days = 1
+			}
+			gain_random_agency_upgrade = yes
+			gain_random_agency_upgrade = yes
+			gain_random_agency_upgrade = yes
+		}
+	}
+	focus = {
+		id = KUZ_unite_the_party
+		icon = GFX_focus_generic_communal_representation
+		cost = 4.5
+		x = 0
+		y = 1
+		relative_position_id = KUZ_controlled_opposers
+		prerequisite = {
+			focus = KUZ_controlled_opposers
+			focus = KOM_expunge_the_secret_societies
+		}
+		mutually_exclusive = { focus = KUZ_accept_the_young_planners }
+		completion_reward = {
+			add_political_power = 10
+		}
+	}
+	focus = {
+		id = KUZ_accept_the_young_planners
+		icon = GFX_focus_TYM_amnesty_for_redeemable
+		x = 2
+		y = 0
+		cost = 2.3
+		relative_position_id = KUZ_unite_the_party
+		prerequisite = { focus = KUZ_expunge_the_secret_societies }
+		prerequisite = { focus = KUZ_controlled_opposers }
+		mutually_exclusive = { focus = KUZ_unite_the_party }
+		completion_reward = {
+			add_ideas = KOM_accepted_young_planners
+			add_popularity = {
+				ideology = liberalism
+				popularity = 0.025
+			}
+			add_popularity = {
+				ideology = progressivism
+				popularity = 0.025
+			}
+			add_popularity = {
+				ideology = socialist
+				popularity = 0.025
+			}
+			TNO_improve_industrial_expertise_med = yes
+		}
+	}
+	focus = {
+		id = kuz_mother_russia
+		icon = GFX_focus_generic_minerals_red
+		cost = 4.5
+		x = 1
+		y = 2
+		relative_position_id = KUZ_controlled_opposers
+		prerequisite = {
+			focus = KUZ_unite_the_party
+			focus = KUZ_accept_the_young_planners
+		}
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_resource = {
+					type = steel
+					amount = 5
+				}
+			}
+			random_owned_controlled_state = {
+				add_resource = {
+					type = aluminium
+					amount = 5
+				}
+			}
+			random_owned_controlled_state = {
+				add_resource = {
+					type = oil
+					amount = 5
+				}
+			}
+			random_owned_controlled_state = {
+				add_resource = {
+					type = tungsten
+					amount = 5
+				}
+			}
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = synthetic_refinery
+					level = 2
+				}
+			}
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = thermoelectric_plant
+					level = 2
+				}
+			}
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = thermoelectric_plant
+					level = 2
+				}
+			}
+		}
+		hidden_effect = {
+			econ_gdp_growth_change = 0.15
+		}
+	}
+	focus = {
+		id = KUZ_controlled_opposers
+		icon = GFX_focus_generic_convene_the_party
+		cost = 4
+		x = -1
+		y = 1
+		relative_position_id = KUZ_remove_disloyals
+		prerequisite = {
+			focus = KUZ_remove_disloyals
+		}
+		completion_reward = {
+			tno_political_parties_improve
+			country_event = {id = KUZ.superregional.5 days = 1}
+		}
+	}
+	focus = {
+	id = KUZ_nukes_into_the_atomic_age
+	icon = GFX_focus_generic_radiation_warning_sign
+	cost = 4.0
+	x = 16
+	y = 0
+	ai_will_do = {
+		factor = 20
+	}
+	completion_reward = {
+		custom_effect_tooltip = RUS_RWS_nukes_into_the_atomic_age_tt
+		add_timed_idea = { idea = RUS_RWS_nukes_into_the_atomic_age_misc_costs days = 90 }
+		RUS_init_nuke_system = yes
+		TNO_unlock_nuclear_tech = yes
+		set_country_flag = KUZ_mukes_into_tje_atomic_age
+	}
+}
+focus = {
+	id = KUZ_nukes_establish_closed_facilities
+	icon = GFX_focus_generic_the_industrial_security_council
+	cost = 4.0
+	x = -2
+	y = 1
+	relative_position_id = KUZ_nukes_into_the_atomic_age
+	ai_will_do = {
+		factor = 20
+	}
+	prerequisite = {
+		focus = KUZ_nukes_into_the_atomic_age
+	}
+	completion_reward = {
+		set_temp_variable = { temp_econ_spending_amount = 0.35 }
+		econ_spend_money_once_effect_raw_money = yes
+		custom_effect_tooltip = RUS_RWS_nukes_establish_closed_facilities_tt
+		set_country_flag = KUZ_nukes_establish_closed_facilities
+		random_owned_controlled_state = {
+			limit = {
+				has_state_category = city
+			}
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = infrastructure
+				level = 1
+				instant_build = yes
+			}
+		}
+		if = {
+			limit = {
+				has_country_flag = RUS_nuclear_program_phase_1
+			}
+			add_to_variable = { RUSNukesTheoryProgress = 5 }
+		}
+		add_to_variable = { RUSNukesMonthlyProgress = 1 }
+	}
+}
+focus = {
+	id = KUZ_nukes_a_foundation_for_research
+	icon = GFX_focus_generic_teach_the_sciences
+	cost = 4.0
+	x = 0
+	y = 1
+	relative_position_id = KUZ_nukes_establish_closed_facilities
+	ai_will_do = {
+		factor = 20
+	}
+	prerequisite = {
+		focus = KUZ_nukes_establish_closed_facilities
+	}
+	completion_reward = {
+		set_temp_variable = { temp_econ_spending_amount = 0.3 }
+		econ_spend_money_once_effect_raw_money = yes
+		custom_effect_tooltip = RUS_RWS_nukes_a_foundation_for_research_tt
+		set_country_flag = KUZ_nukes_a_foundation_for_research
+		TNO_improve_research_facilities_med = yes
+		if = {
+			limit = {
+				has_country_flag = RUS_nuclear_program_phase_1
+			}
+			add_to_variable = { RUSNukesTheoryProgress = 15 }
+		}
+		add_to_variable = { RUSNukesMonthlyProgress = 3 }
+		hidden_effect = {
+			if = {
+				limit = {
+					tag = SAM
+					has_government = national_socialism
+				}
+				country_event = { id = SAM_artsezo.4 days = 7 random_hours = 48 }
+			}
+		}
+	}
+}
+focus = {
+	id = KUZ_nukes_address_the_uranium_problem
+	icon = GFX_focus_generic_obtain_uranium
+	cost = 4.0
+	x = 2
+	y = 1
+	relative_position_id = KUZ_nukes_into_the_atomic_age
+	ai_will_do = {
+		factor = 20
+	}
+	prerequisite = {
+		focus = KUZ_nukes_into_the_atomic_age
+	}
+	completion_reward = {
+		custom_effect_tooltip = RUS_RWS_nukes_address_the_uranium_problem_tt
+		set_country_flag = KUZ_nukes_address_the_uranium_problem
+		if = {
+			limit = {
+				OR = {
+					has_country_flag = RUS_nuclear_program_phase_2
+					has_country_flag = RUS_nuclear_program_phase_1
+				}
+			}
+			add_to_variable = { RUSNukesMatsProgress = 5 }
+		}
+		add_to_variable = { RUSNukesMonthlyProgress = 2 }
+		set_temp_variable = { debt_temp = 0.15 }
+		econ_national_debt_change = yes
+	}
+}
+focus = {
+	id = KUZ_nukes_expand_the_dalur_mines
+	icon = GFX_focus_generic_reopen_mines
+	cost = 4.0
+	x = -1
+	y = 1
+	relative_position_id = KUZ_nukes_address_the_uranium_problem
+	ai_will_do = {
+		factor = 20
+	}
+	prerequisite = {
+		focus = KUZ_nukes_address_the_uranium_problem
+	}
+	completion_reward = {
+		custom_effect_tooltip = RUS_RWS_nukes_expand_the_dalur_mines_tt
+		set_country_flag = KUZ_nukes_expand_the_dalur_mines
+		572 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = {
+				type = infrastructure
+				level = 2
+				instant_build = yes
+			}
+			add_resource = {
+				type = uranium
+				amount = 8
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					has_country_flag = RUS_nuclear_program_phase_2
+					has_country_flag = RUS_nuclear_program_phase_1
+				}
+			}
+			add_to_variable = { RUSNukesMatsProgress = 10 }
+		}
+		add_to_variable = { RUSNukesMonthlyProgress = 1 }
+		set_temp_variable = { debt_temp = 0.35 }
+		econ_national_debt_change = yes
+	}
+}
+focus = {
+	id = KUZ_nukes_source_foreign_materials
+	icon = GFX_focus_generic_invest_in_nuclear
+	cost = 4.0
+	x = 1
+	y = 1
+	relative_position_id = KUZ_nukes_address_the_uranium_problem
+	ai_will_do = {
+		factor = 20
+	}
+	prerequisite = {
+		focus = KUZ_nukes_address_the_uranium_problem
+	}
+	completion_reward = {
+		custom_effect_tooltip = RUS_RWS_nukes_source_foreign_materials_tt
+		set_country_flag = KUZ_nukes_source_foreign_materials
+		add_stability = -0.03
+		add_political_power = -25
+		if = {
+			limit = {
+				OR = {
+					has_country_flag = RUS_nuclear_program_phase_2
+					has_country_flag = RUS_nuclear_program_phase_1
+				}
+			}
+			add_to_variable = { RUSNukesMatsProgress = 10 }
+		}
+		set_temp_variable = { debt_temp = 0.1 }
+		econ_national_debt_change = yes
+	}
+}
+focus = {
+	id = KUZ_nukes_chasing_the_sun
+	icon = GFX_focus_generic_nuclear_power
+	cost = 4.0
+	x = -1
+	y = 1
+	relative_position_id = KUZ_nukes_expand_the_dalur_mines
+	ai_will_do = {
+		factor = 20
+	}
+	prerequisite = {
+		focus = KUZ_nukes_source_foreign_materials
+	}
+	prerequisite = {
+		focus = KUZ_nukes_expand_the_dalur_mines
+	}
+	prerequisite = {
+		focus = KUZ_nukes_a_foundation_for_research
+	}
+	completion_reward = {
+		custom_effect_tooltip = RUS_RWS_nukes_chasing_the_sun_tt
+		set_country_flag = KUZ_nukes_chasing_the_sun
+		add_timed_idea = { idea = RUS_RWS_nukes_chasing_the_sun_misc_costs days = 90 }
+		add_to_variable = { RUSNukesMonthlyProgress = 3 }
+		TNO_improve_industrial_expertise_low = yes
+	}
+}
+}

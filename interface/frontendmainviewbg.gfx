@@ -1,0 +1,17 @@
+spriteTypes = {
+	corneredTileSpriteType = {
+		name = "GFX_frontend_bg"
+		# 加载界面 / 主菜单的默认背景。
+		# 原来这里抄的是原版的 gfx/loadingscreens/load_5.dds，会把 TNO 的
+		# tnofrontendmainviewbg.gfx 覆盖掉，导致加载界面显示原版图片。
+		# 现在指回本 mod 自己的 mainmenu.dds。
+		texturefile = "gfx/loadingscreens/mainmenu.dds"
+		borderSize = { x=0 y=0 }
+		size = { x=1920 y=1440 }
+		tilingCenter = no
+		effectFile = "gfx/FX/buttonstate.shader"
+	}
+	# 主菜单右上角的 OTM logo 已经在 interface/OTM_frontend.gfx 里注册成
+	# GFX_frontend_tno_otm_logo（frontendmainview.gui 第 156 行引用的就是这个名字）。
+	# 这里不要再重复注册：普通 SpriteType 不接受 size 字段，写错纹理路径也不会生效。
+}

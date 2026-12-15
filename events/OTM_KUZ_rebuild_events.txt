@@ -1,0 +1,750 @@
+add_namespace = KUZ.rebuild
+add_namespace = KUZ.xibixibi
+add_namespace = KUZ.united
+add_namespace = Mao.eurasia
+country_event = {
+	id = KUZ.xibixibi.0#哇还有蟠桃
+	title = KUZ.xibixibi.0.t
+	trigger = {
+		AND={
+			check_variable = { KUZtukhacoup > 75 }
+			has_country_flag = KUZ_found_you_cyka
+			check_variable = { KUZtukhacoup < 100 }
+		}
+	}
+	fire_only_once = yes
+	desc = KUZ.xibixibi.0.d
+	option = {
+		name = KUZ.xibixibi.0.a
+		remove_mission = tukhacoup_mission
+		#set_country_flag = KUZ_tukha_dead
+	}
+}
+country_event = {
+	id = KUZ.xibixibi.1#逼宫
+	title = KUZ.xibixibi.1.t
+	trigger = {
+		AND={
+			NOT = {
+				has_country_flag = zhukov_supports_us
+			}
+			NOT = {
+				has_country_flag = KUZ_found_you_cyka
+			}
+			check_variable = { KUZtukhacoup > 100 }
+		}
+	}
+	fire_only_once = yes
+	desc = KUZ.xibixibi.1.d
+	option = {
+		name = KUZ.xibixibi.1.a#图图暂时成功了
+		country_event = {id = KUZ.xibixibi.11 days= 1}
+	}
+	option = {
+		name = KUZ.xibixibi.1.b#岸英反政变
+		country_event = {id = KUZ.xibixibi.3 days= 1}
+	}
+}
+country_event = {
+    id = KUZ.xibixibi.2 # 崔可夫反政变
+    title = KUZ.xibixibi.2.t
+    desc = KUZ.xibixibi.2.d
+    is_triggered_only = yes
+    fire_only_once = yes
+
+    option = { # 空输 7-ya Gvardeyskaya Desantno-Shturmovaya Brigada
+        name = KUZ.xibixibi.2.a
+
+        country_event = { id = KUZ.xibixibi.9 days = 0 }
+
+        division_template = {
+            name = "Desantno-Shturmovaya Brigada"
+            division_names_group = WRS_Tanks
+
+            regiments = {
+                air_assault_old = { x = 0 y = 0 }
+                air_assault_old = { x = 0 y = 1 }
+                air_assault_old = { x = 0 y = 2 }
+                air_assault_old = { x = 1 y = 0 }
+                air_assault_old = { x = 1 y = 1 }
+                air_assault_old = { x = 1 y = 2 }
+            }
+
+            support = {
+                maintenance_company = { x = 0 y = 0 }
+            }
+        }
+
+        869 = {
+            create_unit = {
+                division = {
+                    name = "7-ya Gvardeyskaya Desantno-Shturmovaya Brigada"
+                    division_template = "Desantno-Shturmovaya Brigada"
+                    start_experience_factor = 0.95
+                    start_equipment_factor = 1.0
+                    start_manpower_factor = 1
+                }
+                owner = ROOT
+            }
+
+            set_demilitarized_zone = yes
+        }
+    }
+
+    option = {
+        name = KUZ.xibixibi.2.b
+        custom_effect_tooltip = air_chuikov
+
+        country_event = { id = KUZ.xibixibi.8 days = 0 }
+
+        division_template = {
+            name = "Tankovaya Kantemirovskaya Diviziya"
+            division_names_group = WRS_Tanks
+
+            regiments = {
+                MBT = { x = 0 y = 0 }
+                IFV = { x = 0 y = 1 }
+                IFV = { x = 0 y = 2 }
+                MBT = { x = 0 y = 3 }
+                MBT = { x = 1 y = 0 }
+                IFV = { x = 1 y = 1 }
+                SPAA = { x = 1 y = 2 }
+                MBT_art = { x = 1 y = 3 }
+                motorized = { x = 2 y = 0 }
+                motorized = { x = 2 y = 1 }
+            }
+
+            support = {
+                recon = { x = 0 y = 0 }
+                maintenance_company = { x = 0 y = 1 }
+                engineer = { x = 0 y = 2 }
+            }
+        }
+
+        869 = {
+            create_unit = {
+                division = {
+                    name = "4-ya Tamanskaya Tankovaya Brigada"
+                    division_template = "Tankovaya Kantemirovskaya Diviziya"
+                    start_experience_factor = 0.75
+                    start_equipment_factor = 1.0
+                    start_manpower_factor = 1
+                }
+                owner = ROOT
+            }
+
+            set_demilitarized_zone = yes
+        }
+    }
+}
+country_event = {
+	id = KUZ.xibixibi.3#岸英反政变
+	title = KUZ.xibixibi.3.t
+	is_triggered_only = yes
+	fire_only_once = yes
+	desc = KUZ.xibixibi.3.d
+	option = {
+		name = KUZ.xibixibi.3.a
+		remove_mission = tukhacoup_mission
+		country_event = {id = KUZ.xibixibi.5 days= 7}
+		set_country_flag = KUZ_mao
+		set_country_flag = KUZ_tukha_caught
+	}
+}
+country_event = {
+	id = KUZ.xibixibi.4 #彩蛋-没做
+	title = KUZ.xibixibi.4.t
+	is_triggered_only = yes
+	fire_only_once = yes
+	desc = KUZ.xibixibi.4.desc
+	option = {
+		name = KUZ.xibixibi.4.a#靛蓝天际线
+	}
+	option = {
+		name = KUZ.xibixibi.4.b#纳尔逊
+	}
+	option = {
+		name = KUZ.xibixibi.4.c#雨泽
+	}
+	option = {
+		name = KUZ.xibixibi.4.d#雨邑
+	}
+	option = {
+		name = KUZ.xibixibi.4.e#计划ccp
+	}
+	option = {
+		name = KUZ.xibixibi.4.f#maga
+	}
+
+}
+country_event = {
+	id = KUZ.xibixibi.5 #图图你咋没牙齿了
+	title = KUZ.xibixibi.5.t
+	is_triggered_only = yes
+	fire_only_once = yes
+	desc = KUZ.xibixibi.5.d
+	option = {
+		name = KUZ.xibixibi.5.a
+		remove_mission = tukhacoup_mission
+		country_event = {id=KUZ.xibixibi.6 days = 1}
+	}
+}
+country_event = {
+	id = KUZ.xibixibi.6
+	title = KUZ.xibixibi.6.t
+	is_triggered_only = yes
+	fire_only_once = yes
+	desc = KUZ.xibixibi.6.d
+	option = {
+		name = KUZ.xibixibi.6.a
+	}
+	option = {
+		name = KUZ.xibixibi.6.b
+		country_event = {id=KUZ.xibixibi.7 days = 5}
+	}
+}
+country_event = {#毛主席\o/\o/\o/\o/\o/\o/\o/\o/\o/\o/\o/\o/\o/\o/\o/\o/\o/\o/\o/\o/\o/\o/\o/\o/\o/\o/\o/\o/\o/\o/\o/\o/\o/\o/\o/\o/\o/\o/\o/\o/\o/
+	id = KUZ.xibixibi.7
+	title = KUZ.xibixibi.7.t
+	is_triggered_only = yes
+	fire_only_once = yes
+	desc = KUZ.xibixibi.7.d
+	option = {
+		name = KUZ.xibixibi.7.a
+		remove_all_ministers = yes
+		if = {
+			limit = { NOT = { has_character = WRS_Mao_Anying } }
+			recruit_character = WRS_Mao_Anying
+		}
+		promote_character = WRS_Mao_Anying
+		hidden_effect = {
+			add_ideas = {
+				WRS_cuikefu_sec
+				WRS_Nikolay_Ryzhkov_eco
+				WRS_Andrey_Grechko_for
+				WRS_kuz_hog
+			}
+			set_country_flag = Mao_in_power
+			set_country_flag = Mao_eurasia
+			load_focus_tree = Mao_eurasia
+			if = {
+			limit = { has_country_flag = KUZ_mukes_into_tje_atomic_age }
+			complete_national_focus = KUZ_nukes_into_the_atomic_age_1
+		}
+		if = {
+			limit = { has_country_flag = KUZ_nukes_establish_closed_facilities }
+			complete_national_focus = KUZ_nukes_establish_closed_facilities_1
+		}
+		if = {
+			limit = { has_country_flag = KUZ_nukes_a_foundation_for_research }
+			complete_national_focus = KUZ_nukes_a_foundation_for_research_1
+		}
+		if = {
+			limit = { has_country_flag = KUZ_nukes_address_the_uranium_problem }
+			complete_national_focus = KUZ_nukes_address_the_uranium_problem_1
+		}
+		if = {
+			limit = { has_country_flag = KUZ_nukes_expand_the_dalur_mines }
+			complete_national_focus = KUZ_nukes_expand_the_dalur_mines_1
+		}
+		if = {
+			limit = { has_country_flag = KUZ_nukes_source_foreign_materials }
+			complete_national_focus = KUZ_nukes_source_foreign_materials_1
+		}
+		if = {
+			limit = { has_country_flag = KUZ_nukes_chasing_the_sun }
+			complete_national_focus = KUZ_nukes_chasing_the_sun_1
+		}
+			# 1小时后触发隐藏事件，把原国策树已点完的核弹国策在新国策树里补完
+			#country_event = { id = KUZ.xibixibi.15 days = 0 }
+		}
+	}
+}
+country_event = {#核弹国策继承（隐藏）
+	id = KUZ.xibixibi.15
+	title = KUZ.xibixibi.15.t
+	desc = KUZ.xibixibi.15.d
+	is_triggered_only = yes
+	immediate = {
+		# 检测原国策树（TNO_KUZ_Superregional）已点完的核弹国策，在新国策树（Mao_eurasia）中完成同名（_1）国策
+	}
+	option = {
+		name = KUZ.xibixibi.15.a
+		if = {
+			limit = { has_country_flag = KUZ_mukes_into_tje_atomic_age }
+			complete_national_focus = KUZ_nukes_into_the_atomic_age_1
+		}
+		if = {
+			limit = { has_country_flag = KUZ_nukes_establish_closed_facilities }
+			complete_national_focus = KUZ_nukes_establish_closed_facilities_1
+		}
+		if = {
+			limit = { has_country_flag = KUZ_nukes_a_foundation_for_research }
+			complete_national_focus = KUZ_nukes_a_foundation_for_research_1
+		}
+		if = {
+			limit = { has_country_flag = KUZ_nukes_address_the_uranium_problem }
+			complete_national_focus = KUZ_nukes_address_the_uranium_problem_1
+		}
+		if = {
+			limit = { has_country_flag = KUZ_nukes_expand_the_dalur_mines }
+			complete_national_focus = KUZ_nukes_expand_the_dalur_mines_1
+		}
+		if = {
+			limit = { has_country_flag = KUZ_nukes_source_foreign_materials }
+			complete_national_focus = KUZ_nukes_source_foreign_materials_1
+		}
+		if = {
+			limit = { has_country_flag = KUZ_nukes_chasing_the_sun }
+			complete_national_focus = KUZ_nukes_chasing_the_sun_1
+		}
+	}
+}
+country_event = {#坦克
+	id = KUZ.xibixibi.8
+	title = KUZ.xibixibi.8.t
+	is_triggered_only = yes
+	fire_only_once = yes
+	desc = KUZ.xibixibi.8.d
+	option = {
+		name = KUZ.xibixibi.8.a
+		remove_mission = tukhacoup_mission
+		869 = {
+			set_demilitarized_zone = no
+		}
+		set_country_flag = TukhaCaptured
+	}
+}
+country_event = {#空输pt1
+	id = KUZ.xibixibi.9
+	title = KUZ.xibixibi.9.t
+	is_triggered_only = yes
+	fire_only_once = yes
+	desc = KUZ.xibixibi.9.d
+	option = {
+		name = KUZ.xibixibi.9.a
+		country_event = {id = KUZ.xibixibi.10 days = 0.1}
+	}
+}
+country_event = {#空输pt2
+	id = KUZ.xibixibi.10
+	title = KUZ.xibixibi.10.t
+	is_triggered_only = yes
+	fire_only_once = yes
+	desc = KUZ.xibixibi.10.d
+	option = {
+		name = KUZ.xibixibi.10.a
+		remove_mission = tukhacoup_mission
+		869 = {
+			set_demilitarized_zone = no
+		}
+		set_country_flag = TukhaCaptured
+	}
+}
+country_event = {#坏(并非）结局开端
+	id = KUZ.xibixibi.11
+	title = KUZ.xibixibi.11.t
+	is_triggered_only = yes
+	fire_only_once = yes
+	desc = KUZ.xibixibi.11.d
+	option = {
+		name = KUZ.xibixibi.11.a
+		country_event = {id = KUZ.xibixibi.2 days = 0.2}
+	}
+}
+country_event = {#直接抓
+	id = KUZ.xibixibi.12
+	title = KUZ.xibixibi.12.t
+	is_triggered_only = yes
+	desc = KUZ.xibixibi.12.d
+	option = {
+		name = KUZ.xibixibi.12.a
+	}
+}
+country_event = {#发现是图图
+	id = KUZ.xibixibi.13
+	title = KUZ.xibixibi.13.t
+	is_triggered_only = yes
+	desc = KUZ.xibixibi.13.d
+	option = {
+		name = KUZ.xibixibi.13.a
+		activate_mission = KUZ_contact_zhukov
+	}
+}
+country_event = {#触发
+	id = KUZ.xibixibi.14
+	title = KUZ.xibixibi.14.t
+	is_triggered_only = yes
+	desc = KUZ.xibixibi.14.d
+	option = {
+		name = KUZ.xibixibi.14.a
+		remove_mission = tukhacoup_mission#先清掉可能残留的旧任务，避免重复计时
+		activate_mission = tukhacoup_mission
+		custom_effect_tooltip = KUZ.xibixibi.14.tooltip
+		set_country_flag = KUZ_finding
+	}
+}
+country_event = {
+	id = Mao.eurasia.1
+	title = Mao.eurasia.1.t
+	is_triggered_only = yes
+	desc = Mao.eurasia.1.d
+	option = {
+		name = Mao.eurasia.1.a
+		set_country_flag = Mao_eurasia
+	}
+}
+country_event = {
+	id = Mao.eurasia.2#欧亚线
+	title = Mao.eurasia.2.t
+	is_triggered_only = yes
+	desc = Mao.eurasia.2.d
+	option = {
+		name = Mao.eurasia.2.a
+		set_country_flag = Mao_eurasia
+	}
+}
+
+country_event = {
+	id = Mao.eurasia.3#二国线，空置
+	title = Mao.eurasia.3.t
+	is_triggered_only = yes
+	desc = Mao.eurasia.3.d
+	option = {
+		name = Mao.eurasia.3.a
+		custom_effect_tooltip = work_in_progress_kuz
+		promote_character = WRS_Nikolai_Kuznetsov
+
+	}
+	option = {
+		name = Mao.eurasia.3.b
+		custom_effect_tooltip = work_in_progress
+		set_country_flag = MAO_EURASIA
+	}
+}
+
+country_event = {#彻底统一后触发
+	id = Mao.eurasia.4
+	title = Mao.eurasia.4.t
+	is_triggered_only = yes
+	fire_only_once = yes
+	desc = Mao.eurasia.4.d
+	option = {
+		name = Mao.eurasia.4.a
+		set_cosmetic_tag = SOV_e
+	}
+}
+
+country_event = {
+	id = Mao.eurasia.5
+	title = Mao.eurasia.5.t
+	is_triggered_only = yes
+	desc = Mao.eurasia.5.d
+	option = {
+		name = Mao.eurasia.5.a
+	}
+}
+
+country_event = {
+	id = Mao.eurasia.6
+	title = Mao.eurasia.6.t
+	is_triggered_only = yes
+	desc = Mao.eurasia.6.d
+	option = {
+		name = Mao.eurasia.6.a
+	}
+}
+
+country_event = {
+	id = Mao.eurasia.7
+	title = Mao.eurasia.7.t
+	is_triggered_only = yes
+	desc = Mao.eurasia.7.d
+	option = {
+		name = Mao.eurasia.7.a
+	}
+}
+
+country_event = {
+	id = Mao.eurasia.8
+	title = Mao.eurasia.8.t
+	is_triggered_only = yes
+	desc = Mao.eurasia.8.d
+	option = {
+		name = Mao.eurasia.8.a
+	}
+}
+
+country_event = {
+	id = Mao.eurasia.9
+	title = Mao.eurasia.9.t
+	is_triggered_only = yes
+	desc = Mao.eurasia.9.d
+	option = {
+		name = Mao.eurasia.9.a
+	}
+}
+
+country_event = {
+	id = Mao.eurasia.10
+	title = Mao.eurasia.10.t
+	is_triggered_only = yes
+	desc = Mao.eurasia.10.d
+	option = {
+		name = Mao.eurasia.10.a
+		load_focus_tree = Mao_wrw
+	}
+}
+
+country_event = {#开战
+	id = Mao.eurasia.11
+	title = Mao.eurasia.11.t
+	is_triggered_only = yes
+	desc = Mao.eurasia.11.d
+	option = {
+		name = Mao.eurasia.11.a
+	}
+}
+
+country_event = {#欧亚线
+	id = Mao.eurasia.12
+	title = Mao.eurasia.12.t
+	is_triggered_only = yes
+	desc = Mao.eurasia.12.d
+	option = {
+		name = Mao.eurasia.12.a
+	}
+}
+
+country_event = {#二国线
+	id = Mao.eurasia.13
+	title = Mao.eurasia.13.t
+	is_triggered_only = yes
+	desc = Mao.eurasia.13.d
+	option = {
+		name = Mao.eurasia.13.a
+	}
+}
+
+country_event = {
+	id = Mao.eurasia.14
+	title = Mao.eurasia.14.t
+	is_triggered_only = yes
+	desc = Mao.eurasia.14.d
+	option = {
+		name = Mao.eurasia.14.a
+	}
+}
+
+country_event = {
+	id = Mao.eurasia.15
+	title = Mao.eurasia.15.t
+	is_triggered_only = yes
+	desc = Mao.eurasia.15.d
+	option = {
+		name = Mao.eurasia.15.a
+	}
+}
+add_namespace = Mao.superregional
+country_event = {
+	id = Mao.superregional.1
+	title = Mao.superregional.1.t
+	is_triggered_only = yes
+	desc = Mao.superregional.1.d
+	option = {
+		name = Mao.superregional.1.a
+		set_cosmetic_tag = WRS_e
+		load_focus_tree = Mao_united
+	}
+}
+country_event = {
+	id = Mao.superregional.2
+	title = Mao.superregional.2.t
+	is_triggered_only = yes
+	desc = Mao.superregional.2.d
+	option = {
+		name = Mao.superregional.2.a
+	}
+}
+###统一后###
+country_event = {
+    id = KUZ.united.1
+    title = KUZ.united.1.t
+    is_triggered_only = yes
+    fire_only_once = yes
+    desc = KUZ.united.1.d
+    option = {
+        name = KUZ.united.1.a
+    }
+}
+
+country_event = {# 	反腐
+    id = KUZ.united.2
+    title = KUZ.united.2.t
+    is_triggered_only = yes
+    fire_only_once = yes
+    desc = KUZ.united.2.d
+    option = {
+        name = KUZ.united.2.a
+		add_to_variable = {kuz_misc_income_modifier = 1.0}
+		add_to_variable = {kuz_political_power_factor = 0.15}
+		custom_effect_tooltip = KUZ_united_2_puppet
+    }
+}
+
+country_event = {#统一后国策树开局事件
+    id = KUZ.united.3
+    title = KUZ.united.3.t
+    is_triggered_only = yes
+    fire_only_once = yes
+    desc = KUZ.united.3.d
+    option = {
+        name = KUZ.united.3.a
+    }
+}
+
+country_event = {#联共（布）代表大会（决定开始筹备二次西俄）
+    id = KUZ.united.4
+    title = KUZ.united.4.t
+    is_triggered_only = yes
+    fire_only_once = yes
+    desc = KUZ.united.4.d
+    option = {
+        name = KUZ.united.4.a
+		load_focus_tree = KUZ_start_second_wrw
+    }
+}
+
+country_event = {#访问美国
+    id = KUZ.united.5
+    title = KUZ.united.5.t
+    is_triggered_only = yes
+    fire_only_once = yes
+    desc = KUZ.united.5.d
+    option = {
+        name = KUZ.united.5.a
+    }
+}
+country_event = {#去看看本地化
+    id = KUZ.united.7
+    title = KUZ.united.7.t
+    is_triggered_only = yes
+    fire_only_once = yes
+    desc = KUZ.united.7.d
+    option = {
+        name = KUZ.united.7.a
+    }
+}
+
+country_event = {#援助cpc
+    id = KUZ.united.8
+    title = KUZ.united.8.t
+    is_triggered_only = yes
+    fire_only_once = yes
+    desc = KUZ.united.8.d
+    option = {
+        name = KUZ.united.8.a
+		CHN = {
+			add_equipment_to_stockpile = {
+				type = mechanized
+				producer = WRS
+				amount = 200
+			}
+			add_equipment_to_stockpile = {
+				type = MBT
+				producer = WRS
+				amount=200
+			}
+			add_equipment_to_stockpile = {
+				type = infantry_weapons
+				producer = WRS
+				amount = 5000
+			}
+		}
+    }
+}
+
+country_event = {#人民民主-理想线
+    id = KUZ.united.9
+    title = KUZ.united.9.t
+    is_triggered_only = yes
+    fire_only_once = yes
+    desc = KUZ.united.9.d
+    option = {
+        name = KUZ.united.9.a
+    }
+}
+
+country_event = {#时代，前进！
+    id = KUZ.united.10
+    title = KUZ.united.10.t
+    is_triggered_only = yes
+    fire_only_once = yes
+    desc = KUZ.united.10.d
+    option = {
+        name = KUZ.united.10.a
+    }
+}
+country_event = {#抗联
+	id = KUZ.united.6
+	title = KUZ.united.6.t
+	is_triggered_only = yes
+	fire_only_once = yes
+	desc = KUZ.united.6.d
+	option = {
+		name = KUZ.united.6.a
+		SOR = {
+			transfer_state = 1364
+			transfer_state = 657
+			transfer_state = 1646
+			transfer_state = 1644
+			transfer_state = 408
+			transfer_state = 409
+			add_core = 409
+		}
+	}
+}
+
+country_event = {##人民民主-普通线
+    id = KUZ.united.11
+    title = KUZ.united.11.t
+    is_triggered_only = yes
+    fire_only_once = yes
+    desc = KUZ.united.11.d
+    option = {
+        name = KUZ.united.11.a
+    }
+}
+
+country_event = {#
+    id = KUZ.united.12
+    title = KUZ.united.12.t
+    is_triggered_only = yes
+    fire_only_once = yes
+    desc = KUZ.united.12.d
+    option = {
+        name = KUZ.united.12.a
+    }
+}
+
+country_event = {#
+    id = KUZ.united.13
+    title = KUZ.united.13.t
+    is_triggered_only = yes
+    fire_only_once = yes
+    desc = KUZ.united.13.d
+    option = {
+        name = KUZ.united.13.a
+    }
+}
+
+country_event = {#
+    id = KUZ.united.14
+    title = KUZ.united.14.t
+    is_triggered_only = yes
+    fire_only_once = yes
+    desc = KUZ.united.14.d
+    option = {
+        name = KUZ.united.14.a
+    }
+}

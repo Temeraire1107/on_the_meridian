@@ -1,0 +1,262 @@
+on_actions = {
+    on_state_control_changed = {
+        effect = {
+            #if = {
+                #limit = {
+                #    FROM.FROM = {state = 1442}
+            #     FROM = {tag = WRS}
+            #      GER = {has_war_with = WRS}
+            #   }
+            #}
+            if = {
+                limit = {
+                    ROOT = { tag = WRS }#莫斯科
+                    FROM = { tag = MCW }
+                    FROM.FROM = {
+                        state = 1442
+                    }
+                }
+                news_event = {id = KUZ_wrw.0 hours = 5}
+                WRS= {
+                    country_event = {id = KUZ.wrw.2 days = 1}
+                }
+                WRS = {
+                    country_event = {id = KUZ.wrw.5 days = 2}
+                }
+            }
+            if = {
+                limit = {
+                    ROOT = { tag = WRS }#列宁格勒
+                    FROM = { tag = MCW }
+                    FROM.FROM = {
+                        state = 195
+                    }
+                }
+                news_event = {id = KUZ_wrw.2 hours = 5}
+            }
+            if = {
+                limit = {
+                    ROOT = { tag = WRS }#斯大林格勒/伏尔加格勒
+                    FROM = { tag = MCW }
+                    FROM.FROM = {
+                        state = 243
+                    }
+                }
+                news_event = {id = KUZ_wrw.3 hours = 5}
+                WRS = {
+                    243 = {
+                        set_state_name = STATE_243_stalin
+                    }
+                    set_province_name = { id = 3529 name = VICTORY_POINTS_3529_stalin }
+                }
+            }
+            if = {
+                limit = {
+                    ROOT = { original_tag = WRS }#布列斯特
+                    FROM = { tag = UKR }
+                    FROM.FROM = {
+                        state = 1431
+                    }
+                }
+                WRS = {
+                    country_event = { id = KUZ.wrw.8 days = 1}
+                }
+            }
+            #大和平（wrw.12）：MCW+UKR+东方之一投降，或者已经推进到德国边境州
+            if = {
+                limit = {
+                    ROOT = { tag = WRS }
+                    GER = { has_war_with = WRS }
+                    OR = {
+                        AND = {
+                            MCW = { has_capitulated = yes }
+                            UKR = { has_capitulated = yes }
+                            OR = {
+                                OST = { has_capitulated = yes }
+                                JST = { has_capitulated = yes }
+                                DST = { has_capitulated = yes }
+                                MST = { has_capitulated = yes }
+                                BLR = { has_capitulated = yes }
+                                UPO = { has_capitulated = yes }
+                            }
+                        }
+                        WRS = {
+                            OR = {
+                                controls_state = 97    #东普鲁士南部
+                                controls_state = 5     #东普鲁士
+                                controls_state = 75    #摩拉维亚
+                                controls_state = 67    #上西里西亚
+                                controls_state = 87    #瓦尔特兰
+                                controls_state = 1025  #维也纳
+                                controls_state = 770   #下施蒂利亚
+                                controls_state = 1772  #施蒂利亚
+                            }
+                        }
+                    }
+                }
+                WRS = { country_event = { id = KUZ.wrw.12 days = 1 } }#拿回莫斯科，高加索，白俄罗斯和乌克兰
+            }
+            #小和平（wrw.11）：莫斯科专员辖区投降即提出和谈
+            else_if = {
+                limit = {
+                    ROOT = { tag = WRS }
+                    GER = { has_war_with = WRS }
+                    MCW = { has_capitulated = yes }
+                }
+                WRS = { country_event = { id = KUZ.wrw.11 days = 1 } }#拿回莫斯科和高加索
+            }
+            #if = {
+            #    limit = {
+            #        ROOT = { original_tag = WRS }
+            #        FROM = { tag = GER }
+            #    }
+            #    WRS = {
+            #        event = {id = KUZ.wrw.1 days = 1}
+            #    }
+            #}
+            if = {
+                limit = {
+                    AND = {
+                        CHN = {has_war_with = JAP}
+                        CHI = {has_capitulated  = yes}
+                        MAN = {has_capitulated = yes }
+                    }
+                    CHN = {country_event = {id = CHN.gaw.1 days = 1}}#胜利
+                }
+            }
+            #轴心仆从国倒戈：这里只设标记+发延迟事件，实际效果放在 KUZ.wrw.20~24 里执行。
+            #set_cosmetic_tag / econ_leave_sphere(内含 force_update_map_mode) / puppet
+            #注意：不要在 KUZ.wrw.20~26 里写 white_peace，否则会让整场西俄战争提前结束。
+            #不能在 on_state_control_changed 回调内部跑，会在领土数据半途被改写时访问失效指针而崩溃。
+            if = {
+                limit = {
+                    GER = {
+                            has_war_with = WRS
+                    }
+                    HUN = {has_capitulated = yes}
+                    NOT = { has_global_flag = OTM_HUN_ra_done }
+                }
+                set_global_flag = OTM_HUN_ra_done
+                WRS = {country_event = {id = KUZ.wrw.20 hours = 1}}
+            }
+            if = {
+                limit = {
+                    GER = {
+                        has_war_with = WRS
+                    }
+                    ROM = {has_capitulated = yes}
+                    NOT = { has_global_flag = OTM_ROM_ra_done }
+                }
+                set_global_flag = OTM_ROM_ra_done
+                WRS = {country_event = {id = KUZ.wrw.21 hours = 1}}
+            }
+            if = {
+                limit = {
+                    AND = {
+                        GER = {has_war_with = WRS}
+                        GGN = {
+                            exists = yes#GGN 可能已转变成 POL，先确认其仍存在
+                            any_owned_state = { always = yes }#确保 GGN 仍拥有至少一个州
+                            has_capitulated = yes
+                        }
+                    }
+                    NOT = { has_global_flag = OTM_GGN_ra_done }
+                }
+                set_global_flag = OTM_GGN_ra_done
+                WRS = {country_event = {id = KUZ.wrw.22 hours = 1}}
+            }
+            if = {
+                limit = {
+                    AND = {
+                        GER = {has_war_with = WRS}
+                        POL = {
+                            exists = yes#波兰，可能已取代 GGN
+                            any_owned_state = { always = yes }
+                            has_capitulated = yes
+                        }
+                    }
+                    NOT = { has_global_flag = OTM_POL_ra_done }
+                }
+                set_global_flag = OTM_POL_ra_done
+                WRS = {country_event = {id = KUZ.wrw.26 hours = 1}}
+            }
+            if = {
+                limit = {
+                    AND = {
+                        GER = {has_war_with = WRS}
+                        OR = {#东方专员辖区内战可能的胜者（OST 含波罗的海联邦、BLR 白俄罗斯共和国）
+                            OST = { exists = yes any_owned_state = { always = yes } has_capitulated = yes }
+                            JST = { exists = yes any_owned_state = { always = yes } has_capitulated = yes }
+                            DST = { exists = yes any_owned_state = { always = yes } has_capitulated = yes }
+                            MST = { exists = yes any_owned_state = { always = yes } has_capitulated = yes }
+                            BLR = { exists = yes any_owned_state = { always = yes } has_capitulated = yes }
+                            UPO = { exists = yes any_owned_state = { always = yes } has_capitulated = yes }
+                        }
+                    }
+                    NOT = { has_global_flag = OTM_OST_annex_done }
+                }
+                set_global_flag = OTM_OST_annex_done
+                WRS = {country_event = {id = KUZ.wrw.25 hours = 1}}
+            }
+            if = {
+                limit = {
+                    AND = {
+                        GER = {
+                            has_war_with = WRS
+                        }
+                        BUL = {has_capitulated = yes}
+                    }
+                    NOT = { has_global_flag = OTM_BUL_ra_done }
+                }
+                set_global_flag = OTM_BUL_ra_done
+                WRS = {country_event = {id = KUZ.wrw.23 hours = 1}}
+            }
+            if = {
+                limit = {
+                    AND = {
+                        GER = {
+                            has_war_with = WRS
+                        }
+                        SLO = {has_capitulated = yes}
+                    }
+                    NOT = { has_global_flag = OTM_SLO_ra_done }
+                }
+                set_global_flag = OTM_SLO_ra_done
+                WRS = {country_event = {id = KUZ.wrw.24 hours = 1}}
+            }
+            #迁都回莫斯科：set_capital 同样不能在 on_state_control_changed 里直接跑，只发延迟事件。
+            #不设全局标记：KUZ.wrw.13 自带 trigger + fire_only_once，条件不满足时空转，莫斯科反复易手也能重新问。
+            if = {
+                limit = {
+                    ROOT = { original_tag = WRS }
+                    FROM.FROM = { state = 1442 }
+                    WRS = { owns_state = 1442 }
+                }
+                WRS = {country_event = {id = KUZ.wrw.13 hours = 6}}
+            }
+        }
+    }
+    #检测 WRS 与 GER 是否开战：on_declare_war 中 ROOT = 宣战国，FROM = 被宣战国
+    on_declare_war = {
+        effect = {
+            if = {
+                limit = {
+                    OR = {
+                        AND = {#WRS 向 GER 宣战
+                            ROOT = { tag = WRS }
+                            FROM = { tag = GER }
+                        }
+                        AND = {#GER 向 WRS 宣战
+                            ROOT = { tag = GER }
+                            FROM = { tag = WRS }
+                        }
+                    }
+                }
+                set_global_flag = OTM_WRS_GER_war_started#设置全局标记，供其他地方检测
+                #在此处添加开战时需要触发的事件，例如：
+                #news_event = { id = OTM_wrs_ger_war.1 hours = 0 }
+                #WRS = { country_event = { id = OTM_wrs_ger_war.2 days = 1 } }
+            }
+        }
+    }
+}#台湾：524 1850 1851 1852 1855 1853 1854

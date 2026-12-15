@@ -1,0 +1,26 @@
+state_control_effect_MOSCOW = {#试试看将WRS放到if外边
+	WRS = {
+		if = {
+			limit = {
+				OR = {
+					controls_state = 1442
+					owns_state = 1442
+				}
+			}
+			country_event = {id = KUZ.wrw.1 days = 0}
+		}
+	}
+}
+on_state_control_changed = {
+    effect = {
+        if = {
+            limit = {
+                state = 1442
+                controller = WRS
+            }
+            WRS = {
+                country_event = { id = KUZ.wrw.1 days = 0 }
+            }
+        }
+    }
+}

@@ -1,0 +1,19 @@
+on_actions = {
+    on_startup = {
+        effect = {
+            # Only recover an empty starting army. Never replenish losses during play.
+            SHE = {
+                if = {
+                    limit = {
+                        owns_state = 957
+                        controls_state = 957
+                        num_divisions < 1
+                        NOT = { has_country_flag = OTM_SHE_start_checked }
+                    }
+                    load_oob = "SHE_1962"
+                }
+                set_country_flag = OTM_SHE_start_checked
+            }
+        }
+    }
+}

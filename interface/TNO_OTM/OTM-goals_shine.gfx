@@ -1,0 +1,7 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_kuz_signing"
+		texturefile = "gfx/texticons/Sign_of_Nikolai_Kuznetsov_.png"
+		legacy_lazy_load = no
+	}
+}

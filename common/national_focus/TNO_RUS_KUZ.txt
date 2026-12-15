@@ -1,0 +1,1640 @@
+focus_tree = {
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = WRS
+		}
+	}
+	default = no
+	id = WRS_Kuznetsov_Regional
+	focus = {
+		id= WRS_A_Simple_Hope
+		icon = gfx_goals_kuz_a_simple_hope
+		x = 11
+		y = 0
+		cost = 4
+		completion_reward = {
+			add_dynamic_modifier = { modifier =kuz_a_red_dream}
+		}
+	}
+	focus = {
+		id = WRS_rebuild_the_komsomol
+		icon = GFX_goals_KUZ_gongqingtuan
+		cost = 4
+		x = 0
+		y = 1
+		relative_position_id = WRS_A_Simple_Hope
+		prerequisite = {
+			focus = WRS_A_Simple_Hope
+		}
+		completion_reward = {
+			add_war_support = 0.1
+			add_manpower = 200
+			add_popularity = {
+				ideology = socialist
+				popularity = 0.04
+			}
+			add_popularity = {
+				ideology = communist
+				popularity = 0.06
+			}
+			TNO_improve_agriculture_low = yes
+			TNO_improve_industrial_expertise_low = yes
+			TNO_improve_education_policy_effectiveness_med = yes
+			country_event = {id = KUZ.regional.1 days = 1}
+		}
+	}
+	focus = {
+		id = WRS_rebuild_the_industry
+		icon = GFX_focus_generic_houses_to_factories
+		cost = 4
+		x = 6
+		y = 1
+		relative_position_id = WRS_rebuild_the_komsomol
+		prerequisite = {
+			focus = WRS_rebuild_the_komsomol
+		}
+		completion_reward={
+			add_tech_bonus = {
+				name = industry
+				bonus = 0.75
+				uses = 2
+				category = industry
+			}
+
+		}
+	}
+	focus = {
+		id = WRS_the_Proposal_of_Kuznetsov
+		icon = GFX_goals_KUZ_kuznetsov
+		cost = 1
+		x = 0 
+		y = 1
+		relative_position_id = WRS_rebuild_the_industry
+		prerequisite = {
+			focus = WRS_rebuild_the_industry
+		}
+		completion_reward = {
+			add_to_variable={kuz_factory_efficiency=0.1}
+			custom_effect_tooltip = WRS_the_Proposal_of_Kuznetsov_puppet
+			hidden_effect = {
+				country_event = {id = KUZ.xibixibi.14 days = 5}
+			}
+		}
+	}
+	focus = {
+		id = WRS_kuz_heavy
+		icon = gfx_focus_generic_arms_facotry_red
+		cost = 2
+		x = 2
+		y = 1
+		relative_position_id = WRS_the_Proposal_of_Kuznetsov
+		prerequisite = {
+			focus = WRS_the_Proposal_of_Kuznetsov
+		}
+		completion_reward={
+			set_temp_variable = { pus_temp = 2 }
+			econ_pus_change = yes
+			update_economy_tab = yes
+		}
+	}
+	focus = {
+		id = WRS_KUZ_repair_the_railways_and_infanstructure
+		icon = GFX_focus_infanstructure_expansion
+		cost = 2
+		x = 0
+		y = 1
+		relative_position_id = WRS_kuz_heavy
+		prerequisite = {
+			focus = WRS_kuz_heavy
+		}
+		completion_reward = {
+			random_owned_controlled_state  = {
+				add_building_construction = {
+					type = infrastructure
+						level = 2
+						instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 2
+			}
+			random_owned_controlled_state  = {
+				add_building_construction = {
+					type = infrastructure
+						level = 2
+						instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 2
+			}
+			random_owned_controlled_state  = {
+				add_building_construction = {
+					type = infrastructure
+						level = 2
+						instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 2
+			}
+			random_owned_controlled_state  = {
+				add_building_construction = {
+					type = infrastructure
+						level = 2
+						instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 2
+			}
+			random_owned_controlled_state  = {
+				add_building_construction = {
+					type = infrastructure
+						level = 2
+						instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 2
+			}
+			build_railway = {
+				level = 2
+				fallback = yes
+				path = { 214 11171 3065 9130 6166 9202 9110 174 3164 9222 6199 6158 9200 9136 11027 9159 9358 9291 9368 11375}
+				start_province = 214
+				target_province = 11375
+			}
+		}
+	}
+	focus = {
+		id = WRS_KUZ_increase_iron_production
+		icon = gfx_goals_kuz_iron
+		cost = 3.5
+		x = -1
+		y = 1
+		relative_position_id = WRS_KUZ_repair_the_railways_and_infanstructure
+		prerequisite = {
+			focus = WRS_KUZ_repair_the_railways_and_infanstructure
+		}
+		completion_reward={
+			214 = {
+				add_resource = {
+					type = steel
+					amount = 3
+				}
+				add_building_construction = {
+					type = school
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_controlled_state = {
+				add_resource = {
+					type = steel
+					amount = 2
+				}
+			}
+			random_controlled_state = {
+				add_resource = {
+					type = steel
+					amount = 4
+				}
+			}
+			country_event = {id = KUZ.regional.13 days = 1}
+		}
+	}
+	focus = {
+		id = WRS_KUZ_incerase_electric_accessiblity
+		icon = gfx_goals_kuz_fadianzhan
+		cost = 4
+		x = 1
+		y = 1
+		relative_position_id = WRS_KUZ_repair_the_railways_and_infanstructure
+		prerequisite = {
+			focus = WRS_KUZ_repair_the_railways_and_infanstructure
+		}
+		completion_reward={
+			random_owned_controlled_state = {
+			add_extra_state_shared_building_slots=1
+				add_building_construction = {
+						type = thermoelectric_plant
+						level = 1
+						instant_build = yes
+				}
+			}
+			custom_effect_tooltip = WRS_KUZ_incerase_electric_accessiblity_puppet
+		}
+	}
+	focus = {#劳动竞赛
+		id = WRS_KUZ_labour_emulation
+		icon = GFX_focus_YUN_every_woman_a_worker
+		cost = 2
+		x = 0
+		y = 2
+		relative_position_id = WRS_KUZ_repair_the_railways_and_infanstructure
+		prerequisite = {
+			focus = WRS_KUZ_increase_iron_production
+		}
+		prerequisite = {
+			focus = WRS_KUZ_incerase_electric_accessiblity
+		}
+		completion_reward = {
+			add_timed_idea = {
+				idea = KUZ_labor_emulation
+				days = 365
+			}
+		}
+	}
+	focus = {
+		id = WRS_KUZ_military
+		icon = GFX_focus_RUS_russian_soldier_industry
+		cost = 2
+		x = -2
+		y = 1
+		relative_position_id = WRS_the_Proposal_of_Kuznetsov
+		prerequisite = {
+			focus = WRS_the_Proposal_of_Kuznetsov
+		}
+		completion_reward = {
+			set_temp_variable = { pus_temp = 2 }
+			econ_pus_change = yes
+			update_economy_tab = yes
+		}
+	}
+	focus = {
+		id = WRS_KUZ_repair_old_factories
+		icon = GFX_focus_generic_rural_production_nodes
+		cost = 2.5
+		x = 0
+		y = 1
+		relative_position_id = WRS_KUZ_military
+		prerequisite = {
+			focus = WRS_KUZ_military
+		}
+		completion_reward = {
+			set_temp_variable = { pus_temp = 5 }
+			econ_pus_change = yes
+			update_economy_tab = yes
+			custom_effect_tooltip = WRS_KUZ_repair_old_factories_puppet
+		}
+	}
+	focus = {
+		id = WRS_KUZ_the_quality_matters
+		icon = GFX_focus_generic_advanced_weapons
+		cost = 2
+		x = 1
+		y = 1
+		relative_position_id = WRS_KUZ_repair_old_factories
+		prerequisite = {
+			focus = WRS_KUZ_repair_old_factories
+		}
+		mutually_exclusive = {
+			focus = WRS_KUZ_the_more_the_better
+		}
+		completion_reward = {
+			add_ideas = KUZ_the_quality_matters
+		}
+	}
+	focus = {
+		id = WRS_KUZ_the_more_the_better
+		icon = GFX_focus_generic_gun_production
+		cost = 2
+		x = -1
+		y = 1
+		relative_position_id = WRS_KUZ_repair_old_factories
+		prerequisite = {
+			focus = WRS_KUZ_repair_old_factories
+		}
+		mutually_exclusive = {
+			focus = WRS_KUZ_the_quality_matters
+		}
+		completion_reward = {add_idea=KUZ_the_more_the_better}
+	}
+	focus = {
+		id = WRS_KUZ_mordernize_assembly_line
+		icon = GFX_focus_RUS_soviet_arms
+		cost = 2
+		x = 0
+		y = 2
+		relative_position_id = WRS_KUZ_repair_old_factories
+		prerequisite = {
+			focus = WRS_KUZ_the_more_the_better
+			focus = WRS_KUZ_the_quality_matters
+		}
+		completion_reward = {
+			add_to_variable={kuz_factory_efficiency=0.25}
+			add_to_variable={kuz_line_change_production=0.25}
+			add_to_variable = {kuz_gongchangchanliang=0.15}
+			custom_effect_tooltip = WRS_KUZ_mordernize_assembly_line_puppet
+		}
+	}
+	focus = {
+		id = WRS_kuz_the_grand_blueprint_II
+		icon = GFX_focus_RUS_industry_for_the_defence_of_socialism
+		cost = 2
+		x = 0
+		y = 5
+		relative_position_id = WRS_the_Proposal_of_Kuznetsov
+		prerequisite = {
+			focus = WRS_KUZ_mordernize_assembly_line
+		}
+		prerequisite = {
+			focus = WRS_KUZ_labour_emulation
+		}
+		completion_reward = {
+			add_to_variable = {kuz_research_speed_factor=0.25}
+			add_to_variable = {kuz_jianzao=0.25}
+			add_to_variable = {kuz_gongchangchanliang=0.15}
+			custom_effect_tooltip = WRS_kuz_the_grand_blueprint_II_puppet
+			set_temp_variable = { pus_temp = 1 }
+			econ_pus_change = yes
+			update_economy_tab = yes
+		}
+	}
+	focus = {
+		id = WRS_Our_People
+		icon = GFX_focus_CHI_man_the_factories
+		cost = 2
+		x = -6
+		y = 1
+		relative_position_id = WRS_rebuild_the_komsomol
+		prerequisite = {
+			focus = WRS_rebuild_the_komsomol
+		}
+		completion_reward={
+			add_stability = 0.1
+		}
+		hidden_effect = {
+			country_event = { id = KUZ.regional.2 days = 3}
+		}
+	}
+	focus = {
+		id = WRS_kuz_the_next_generation
+		icon = gfx_goals_kuz_kids
+		cost = 2
+		x = -2
+		Y = 1
+		relative_position_id = WRS_Our_People
+		prerequisite = {
+			focus = WRS_Our_People
+		}
+		completion_reward={
+			add_to_variable={kuz_weekly_manpower=0.1}
+			custom_effect_tooltip = WRS_kuz_the_next_generation_puppet
+		}
+	}
+	focus = {
+		id = WRS_kuz_for_those_who_had_been_forgotten
+		icon = GFX_focus_RUS_for_our_families
+		cost = 2
+		x = 0
+		y = 1
+		relative_position_id = WRS_kuz_the_next_generation
+		prerequisite = {
+			focus = WRS_kuz_the_next_generation
+		}
+		completion_reward={
+			country_event = {id = KUZ.regional.7 days = 1}
+		}
+	}
+
+	focus = {
+		id = WRS_kuz_setup_compulsory_education
+		icon = GFX_focus_KOM_soviet_education_system
+		cost = 2
+		x = 0
+		y = 1
+		relative_position_id = WRS_kuz_for_those_who_had_been_forgotten
+		prerequisite = {
+			focus = WRS_kuz_for_those_who_had_been_forgotten
+		}
+		completion_reward = {
+			TNO_improve_academic_base_med = yes
+			TNO_improve_industrial_expertise_low = yes	
+		}
+	}
+	focus = {
+		id = WRS_kuz_incorperate_labor_education
+		icon = GFX_focus_generic_honor_in_a_humble_life
+		cost = 2
+		x = -1
+		y = 1
+		relative_position_id = WRS_kuz_setup_compulsory_education
+		prerequisite = {
+			focus = WRS_kuz_setup_compulsory_education
+		}
+		mutually_exclusive = {
+			focus = WRS_kuz_focus_more_on_academics
+		}
+		completion_reward={
+			TNO_improve_agriculture_med = yes
+			TNO_worsen_academic_base_low = yes
+		}
+	}
+	focus = {
+		id = WRS_kuz_focus_more_on_academics
+		icon = GFX_focus_generic_higher_education
+		cost = 2
+		x = 1
+		y = 1
+		relative_position_id = WRS_kuz_setup_compulsory_education
+		prerequisite = {
+			focus = WRS_kuz_setup_compulsory_education
+		}
+		mutually_exclusive = {
+			focus = WRS_kuz_incorperate_labor_education
+		}
+		completion_reward = {
+			TNO_improve_education_policy_effectiveness_monthly_low = yes
+			add_to_variable={kuz_research_speed_factor=0.15}
+			custom_effect_tooltip = WRS_kuz_focus_more_on_academics_puppet
+		}
+	}
+	focus = {
+		id = WRS_kuz_pass_down_the_story
+		icon = GFX_focus_RUS_the_union_forever
+		cost = 2
+		x = 1
+		y = 1
+		relative_position_id = WRS_kuz_incorperate_labor_education
+		prerequisite = {
+			focus = WRS_kuz_incorperate_labor_education
+			focus = WRS_kuz_focus_more_on_academics
+		}
+		completion_reward = {
+			country_event = {id = KUZ.regional.8 days = 1}
+		}
+	}
+	##focus = {
+	##	id = WRS_kuz_pass_down_the_spirit
+	##	icon = GFX_focus_RUS_ussr
+	##	cost = 2
+	##	x = 2
+	##	y = 1
+	##	relative_position_id = WRS_kuz_incorperate_labor_education
+	##	prerequisite = {
+	##		focus = WRS_kuz_incorperate_labor_education
+	##		focus = WRS_kuz_focus_more_on_academics
+	##	}
+	##	completion_reward = {
+	##		#精神
+	##	}
+	##}
+	focus = {
+		id = WRS_kuz_jicengduanlian
+		icon = GFX_focus_generic_hammer_sickle
+		cost = 2
+		x = 0
+		y = 3
+		relative_position_id = WRS_kuz_setup_compulsory_education
+		##prerequisite = {
+		##	focus = WRS_kuz_pass_down_the_spirit
+		##}
+		prerequisite = {
+			focus = WRS_kuz_pass_down_the_story
+		}
+		completion_reward = {
+			country_event = {id = KUZ.regional.9 days = 2}
+		}
+	}
+	
+	focus = {
+		id = WRS_kuz_this_generation
+		icon = GFX_focus_generic_socialism_of_the_people
+		cost = 2
+		x = 2
+		y = 1
+		relative_position_id = WRS_Our_People
+		prerequisite = {
+			focus = WRS_Our_People
+		}
+		completion_reward={
+			add_to_variable={kuz_stab=0.1}
+			add_to_variable={kuz_war_support=0.1}
+			custom_effect_tooltip = WRS_kuz_this_generation_puppet
+		}
+	}
+	focus = {
+		id = WRS_kuz_for_those_who_had_fallen
+		icon = GFX_focus_generic_for_those_lost
+		cost = 2
+		x = 0
+		y = 1
+		relative_position_id = WRS_kuz_this_generation
+		prerequisite = {
+			focus = WRS_kuz_this_generation
+		}
+		#available = {
+		#	has_completed_focus = WRS_kuz_the_next_generation
+		#}
+		completion_reward={
+			add_timed_idea = { idea = BRY_for_the_forsaken days = 180 }
+			TNO_improve_minorities_policy_effectiveness_med = yes
+		}
+	}
+	focus = {
+		id = WRS_kuz_Reserve_forces_into_production
+		icon = GFX_focus_RUS_a_productive_union
+		cost = 2
+		x = 0
+		y = 1
+		relative_position_id = WRS_kuz_for_those_who_had_fallen
+		prerequisite = {
+			focus = WRS_kuz_for_those_who_had_fallen
+		}
+		completion_reward = {
+			add_ideas = {
+				KUZ_reserve_into_production
+			}
+		}
+	}
+	focus = {#法律平权
+		id = WRS_kuz_gender_equality
+		icon = gfx_focus_TYM_equal_in_all_regard
+		cost = 2
+		x = 1
+		y = 1
+		relative_position_id = WRS_kuz_Reserve_forces_into_production
+		prerequisite = {
+			focus = WRS_kuz_Reserve_forces_into_production
+		}
+		mutually_exclusive = {
+			focus = WRS_kuz_women_into_work
+		}
+		completion_reward = {
+			TNO_improve_gender_rights_policy_effectiveness_high = yes
+			TNO_improve_gender_rights_policy_effectiveness_monthly_med = yes
+		}
+	}
+	focus = {#更进一步
+		id = WRS_kuz_women_into_work
+		icon = GFX_focus_RUS_inspiration
+		cost = 2
+		x = -1
+		y = 1
+		relative_position_id = WRS_kuz_Reserve_forces_into_production
+		prerequisite = {
+			focus = WRS_kuz_Reserve_forces_into_production
+		}
+		mutually_exclusive = {
+			focus = WRS_kuz_gender_equality
+		}
+		completion_reward = {
+			add_to_variable ={kuz_factory_efficiency=-0.05}
+			add_to_variable = {kuz_line_change_production=0.1}
+			custom_effect_tooltip = WRS_kuz_women_into_work_puppet
+		}
+	}
+	focus = {
+		id = WRS_kuz_equalize_work_space
+		icon = GFX_focus_generic_socialist_progressive_values
+		cost = 2
+		x = 1
+		y = 1
+		relative_position_id = WRS_kuz_women_into_work
+		prerequisite = {
+			focus = WRS_kuz_gender_equality
+			focus = WRS_kuz_women_into_work
+		}
+		mutually_exclusive = {
+			focus = WRS_kuz_leave_that_alone
+		}
+		completion_reward ={
+			add_to_variable ={kuz_gongchangchanliang = 0.15}
+			custom_effect_tooltip = WRS_kuz_equalize_work_space_puppet
+		}
+		hidden_effect = {
+			#country_event = {id = KUZ.regional.14 days = 11}
+		}
+	}
+	focus = {
+		id = WRS_worker_night_schools
+		icon = GFX_focus_generic_great_popular_triumph
+		cost = 2
+		x = 0
+		y = 1
+		relative_position_id = WRS_kuz_equalize_work_space
+		prerequisite = {
+			focus = WRS_kuz_equalize_work_space
+		}
+		completion_reward={
+			TNO_improve_industrial_expertise_med = yes
+		}
+	}
+	##focus = {
+	##	id = WRS_kuz_leave_that_alone
+	##	icon = GFX_focus_generic_seperate_them_out
+	##	cost = 2
+	##	x = 0
+	##	y = 1
+	##	relative_position_id = WRS_kuz_gender_equality
+	##	prerequisite = {
+	##		focus = WRS_kuz_gender_equality
+	##		focus = WRS_kuz_women_into_work
+	##	}
+	##	mutually_exclusive = {
+	##		focus = WRS_kuz_equalize_work_space
+	##	}
+	##	completion_reward = {
+	##		add_stability = 0.05
+	##	}
+	##}
+	focus = {
+		id = WRS_kuznetsov_red_army
+		icon = gfx_red_army_1
+		cost = 2
+		x = 28
+		y = 0
+		cost = 4
+		completion_reward = {
+			add_to_variable = {kuz_conscription_factor=0.15}
+			add_to_variable={kuz_army_core_defence_factor=0.15}
+			add_dynamic_modifier = { modifier = KUZ_red_army }
+			recruit_character = WRS_Vasily_Stalin
+			add_ideas = {zhukov_adv}
+			add_ideas = {xiao_sdl}
+		}
+	}
+	focus = {
+		id = WRS_kuz_the_new_way
+		cost = 2
+		icon = GFX_focus_generic_industry_tanks_green
+		x = 2
+		y = 1
+		cost = 2
+		relative_position_id = WRS_kuznetsov_red_army
+		prerequisite = {
+			focus = WRS_kuznetsov_red_army
+		}
+		mutually_exclusive = {
+			focus = WRS_kuz_the_old_way
+		}
+		completion_reward = {
+			set_variable = {kuz_armor_speed = 0.1}
+			custom_effect_tooltip = kuz_the_new_way_puppet
+		}
+	}
+	focus = {
+		id = WRS_kuz_armored_spearhead
+		cost = 2
+		icon = GFX_focus_generic_socialist_tank_1
+		x = -1
+		y = 1
+		cost = 2
+		relative_position_id = WRS_kuz_the_new_way
+		prerequisite = {
+			focus = WRS_kuz_the_new_way
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = MBT
+				bonus = 0.50
+				uses = 2
+				category = MBT
+			}
+			add_to_variable = {kuz_breakthrough_factor=0.2}
+			custom_effect_tooltip = WRS_kuz_armored_spearhead_puppet_2
+		}
+	}
+	focus = {
+		id = WRS_KUZ_kazan_tank_school
+		icon = GFX_focus_generic_pacific_blitz_1
+		x = 0
+		y = 1
+		cost = 2
+		relative_position_id = WRS_kuz_armored_spearhead
+		prerequisite = {
+			focus = WRS_kuz_armored_spearhead
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					has_country_leader = GOR_Mikhail_Efimovich_Katukov
+				}
+				country_event = {id = KUZ.regional.4 days = 1}
+			}
+			else = {
+				country_event = {id = KUZ.regional.5 days = 1}
+			}
+			every_unit_leader = {add_attack = 1}
+			every_unit_leader = {limit={has_trait = armor_officer}add_attack = 1}	
+		}
+	}
+	focus = {#可能修好了？
+		id = WRS_KUZ_troiscent_trente_trois
+		icon = gfx_goals_kuz_sanbaisanshisan
+		x = 0
+		y = 1
+		cost = 4
+		relative_position_id = WRS_KUZ_kazan_tank_school
+		prerequisite = {
+			focus = WRS_KUZ_kazan_tank_school
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = MBT_art
+				bonus = 0.75
+				uses = 2
+				category = MBT_art
+			}
+			add_to_variable = {kuz_sanbaisanshisan = 0.5}
+			custom_effect_tooltip = WRS_KUZ_troiscent_trente_trois_puppet
+		}
+	}
+	focus = {
+		id = WRS_KUZ_Mechanized_infantry
+		icon = GFX_focus_WRS_unions_finest
+		x = 1
+		y = 1
+		relative_position_id = WRS_kuz_the_new_way
+		prerequisite = {
+			focus = WRS_kuz_the_new_way
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = IFV
+				bonus = 0.75
+				uses = 2
+				category = IFV
+			}
+			add_tech_bonus = {
+				name = MBT_art
+				bonus = 0.75
+				uses = 2
+				category = MBT_art
+			}
+			add_to_variable = {kuz_jixiehua=0.25}
+			custom_effect_tooltip = WRS_KUZ_Mechanized_infantry_puppet
+		}
+	}
+	focus = {
+		id = WRS_KUZ_new_doctrine
+		icon = GFX_focus_IRK_supplemental_labor_battalions
+		x = 0
+		y = 1
+		cost = 2
+		relative_position_id = WRS_KUZ_Mechanized_infantry
+		prerequisite = {
+			focus = WRS_KUZ_Mechanized_infantry
+		}
+		completion_reward = {
+			add_doctrine_cost_reduction = {
+				name = land_doc_bonus
+				cost_reduction = 0.5
+				uses = 1
+				category = land_doctrine
+			}
+			add_to_variable = {kuz_combat_width_factor=-0.3}
+			custom_effect_tooltip = WRS_KUZ_new_doctrine_puppet
+		}
+	}
+	##focus = {
+	##	id = WRS_KUZ_Infantry_Armor_Cooperation
+	##	icon = GFX_focus_generic_columns_of_tanks
+	##	x = 0
+	##	y = 1
+	##	cost = 2
+	##	relative_position_id = WRS_KUZ_new_doctrine
+	##	prerequisite = {
+	##		focus = WRS_KUZ_new_doctrine
+	##	}
+	##	completion_reward = {
+	##		add_doctrine_cost_reduction = {
+	##			name = land_doc_bonus
+	##			cost_reduction = 0.5
+	##			uses = 1
+	##			category = land_doctrine
+	##		}
+	##	}
+	##}
+	focus = {
+		id = WRS_KUZ_steel_torrent
+		icon = GFX_focus_generic_army_for_the_world
+		x = 1
+		y = 1
+		cost = 2
+		relative_position_id = WRS_KUZ_troiscent_trente_trois
+		prerequisite = {
+			focus = WRS_KUZ_new_doctrine
+		}
+		prerequisite = {
+			focus = WRS_KUZ_troiscent_trente_trois
+		}
+		completion_reward = {
+			add_to_variable = {kuz_armor_attack = 0.4}
+			add_to_variable = {kuz_armor_defence = 0.4}
+			custom_effect_tooltip = KUZ_armored_spearhead_puppet
+		}
+	}
+	focus = {
+		id = WRS_kuz_the_old_way
+		icon = GFX_focus_RUS_soviet_men_marching
+		cost = 4
+		x = -2
+		y = 1
+		relative_position_id = WRS_kuznetsov_red_army
+		prerequisite = {
+			focus = WRS_kuznetsov_red_army
+		}
+		mutually_exclusive = {
+			focus = WRS_kuz_the_new_way
+		}
+		completion_reward = {
+			add_to_variable = {kuz_army_speed=0.15}
+			custom_effect_tooltip = WRS_kuz_the_old_way_puppet
+		}
+	}
+	focus = {
+		id = WRS_KUZ_hearts_of_iron
+		icon = GFX_focus_WRS_hearts_of_steel
+		cost = 3
+		x = -1
+		y = 1
+		relative_position_id = WRS_kuz_the_old_way
+		prerequisite = {
+			focus = WRS_kuz_the_old_way
+		}
+		completion_reward = {
+			add_to_variable = {kuz_army_org = 0.2}
+			custom_effect_tooltip = WRS_KUZ_hearts_of_iron_puppet
+		}
+	}
+	focus = {
+		id = WRS_KUZ_motorized_infantry
+		icon = GFX_focus_WRS_an_invincible_union
+		cost = 2
+		x = 1
+		y = 1
+		relative_position_id = WRS_kuz_the_old_way
+		prerequisite = {
+			focus = WRS_kuz_the_old_way
+		}
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = motorized_equipment
+				amount = 100
+			}
+			country_event = {id = KUZ.regional.3 days = 1}
+			add_to_variable = {kuz_motuohua=0.25}
+			custom_effect_tooltip = WRS_KUZ_motorized_infantry_puppet
+		}
+	}
+	focus = {
+		id = WRS_KUZ_judakongshu
+		icon = GFX_focus_generic_helicopter_2
+		cost = 3
+		x = 0
+		y = 1
+		relative_position_id = WRS_KUZ_motorized_infantry
+		prerequisite = {
+			focus = WRS_KUZ_motorized_infantry
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = air_assault_tech
+				bonus = 0.5
+				uses = 1
+				category = air_assault_tech
+			}
+			set_variable = {kuz_air_assault_attack = 0.2}
+			custom_effect_tooltip = WRS_KUZ_judakongshu_puppet
+		}
+	}
+	focus = {
+		id = WRS_KUZ_zuzhizhishang
+		icon = GFX_focus_RUS_soldiers_marching
+		cost = 3
+		x = 0
+		y = 1
+		relative_position_id = WRS_KUZ_hearts_of_iron
+		prerequisite = {
+			focus = WRS_KUZ_hearts_of_iron
+		}
+		completion_reward = {
+			add_to_variable = {kuz_modifier_army_morale = 0.3}
+			custom_effect_tooltip = WRS_KUZ_zuzhizhishang_puppet
+		}
+	}
+	#focus = {
+	#	id = WRS_KUZ_keep_comissars
+	##	icon = GFX_focus_generic_red_army
+	##	cost = 3
+	##	x = 0
+	##	y = 1
+	##	relative_position_id = WRS_KUZ_zuzhizhishang
+	##	prerequisite = {
+	##
+	##	focus = WRS_KUZ_zuzhizhishang
+	##	}
+	##	completion_reward = {
+	##		add_ideas = {
+	##			KUZ_zuzhizhishang
+	##		}
+	##	}
+	##}
+	focus = {
+		id = WRS_KUZ_enhence_helicopters
+		icon = GFX_focus_generic_helicopter_assault
+		cost = 3
+		x = 0
+		y = 1
+		relative_position_id = WRS_KUZ_judakongshu
+		prerequisite = {
+			focus = WRS_KUZ_judakongshu
+		}
+		completion_reward ={
+			add_tech_bonus = {
+				name = helicopter
+				bonus = 0.5
+				uses = 2
+				category = helicopter
+			}
+		}
+	}
+	focus = {
+		id = WRS_KUZ_crimson_wall
+		#icon = GFX_focus_generic_victory_parade_communist
+		icon = GFX_KUZ_zuiyouzhidezhanshi
+		cost = 2
+		x = -1
+		y = 1
+		relative_position_id = WRS_KUZ_enhence_helicopters
+		prerequisite = {
+			focus = WRS_KUZ_enhence_helicopters
+		}
+		prerequisite = {
+			focus = WRS_KUZ_zuzhizhishang
+		}
+		completion_reward = {
+			add_to_variable = {kuz_defence=0.25}
+			custom_effect_tooltip = WRS_KUZ_crimson_wall_puppet
+			every_unit_leader = {add_defense=1}
+		}
+	}
+	focus = {
+		id = WRS_KUZ_red_fleet
+		icon = gfx_navy
+		cost = 2
+		x = -5
+		y = 1
+		relative_position_id = WRS_kuznetsov_red_army
+		prerequisite = {
+			focus = WRS_kuznetsov_red_army
+		}
+		completion_reward = {
+			add_to_variable = {kuz_experience_gain_navy=0.15}
+			add_to_variable = {kuz_navy_org_factor=0.15}
+			custom_effect_tooltip = KUZ_red_fleet_puppet
+		}
+	}
+	focus = {
+		id = KUZ_rebuild_fleet
+		icon = GFX_focus_generic_ship_trade
+		cost = 2
+		x = 0
+		y = 1
+		relative_position_id = WRS_KUZ_red_fleet
+		prerequisite = {
+			focus = WRS_KUZ_red_fleet
+		}
+		completion_reward = {
+			add_to_variable = {kuz_naval_damage_factor=0.15}
+			add_to_variable = {kuz_navy_org_factor=0.15}
+			custom_effect_tooltip = KUZ_rebuild_fleet_puppet
+		}
+	}
+	focus = {
+		id = KUZ_blue_water
+		icon = GFX_blue_water
+		cost = 2
+		x=0
+		y=1
+		relative_position_id = KUZ_rebuild_fleet
+		prerequisite = {
+			focus = KUZ_rebuild_fleet
+		}
+		mutually_exclusive = {
+			focus = KUZ_green_water
+		}
+		completion_reward = {
+			add_to_variable = {kuz_navy_capital_ship_attack_factor=0.15}
+			add_to_variable = {kuz_navy_capital_ship_defence_factor=0.15}
+			add_ideas = KUZ_brightest_future
+			custom_effect_tooltip = KUZ_blue_water_puppet
+		}
+	}
+	focus = {
+		id = KUZ_green_water
+		icon = GFX_focus_generic_new_naval_fleet
+		cost = 2
+		x = -2
+		y = 1
+		relative_position_id = KUZ_rebuild_fleet
+		prerequisite = {
+			focus = KUZ_rebuild_fleet
+		}
+		mutually_exclusive = {
+			focus = KUZ_blue_water
+		}
+		completion_reward = {
+			add_to_variable = {kuz_navy_screen_attack_factor=0.15}
+			add_to_variable = {kuz_navy_screen_defence_factor=0.15}
+			custom_effect_tooltip = KUZ_green_water_puppet
+		}
+	}
+	focus = {
+		id = KUZ_if_you_are_lucky
+		icon = GFX_if_you_are
+		cost = 2
+		x = -1
+		y = 1
+		relative_position_id = KUZ_blue_water
+		prerequisite = {
+			focus = KUZ_blue_water
+			focus = KUZ_green_water
+		}
+		completion_reward = {
+			add_to_variable = {kuz_naval_critical_score_chance_factor=0.15}
+			add_to_variable = {kuz_naval_torpedo_hit_chance_factor=0.15}
+			custom_effect_tooltip = KUZ_if_you_are_lucky_puppet
+		}
+	}
+	focus = {
+		id = KUZ_come_to_red_fleet
+		icon = GFX_come_to_red_fleet
+		cost = 2
+		x = 1
+		y = 1
+		relative_position_id = KUZ_if_you_are_lucky
+		prerequisite = {
+			focus = KUZ_if_you_are_lucky
+		}
+		completion_reward = {
+			add_to_variable = {kuz_conscription_factor = 0.15}
+			custom_effect_tooltip = KUZ_come_to_red_fleet_puppet
+		}
+	}
+	focus = {
+		id = WRS_KUZ_air_force
+		icon = gfx_air_force
+		cost = 2
+		x = 5
+		y = 1
+		relative_position_id = WRS_kuznetsov_red_army
+		prerequisite = {
+			focus = WRS_kuznetsov_red_army
+		}
+		completion_reward = {
+			add_to_variable = {kuz_experience_gain_air_factor = 0.15}
+			custom_effect_tooltip = WRS_KUZ_air_force_puppet
+		}
+	}
+	focus = {
+		id = KUZ_help_aviation_industry
+		icon = GFX_KUZ_help_aviation_industry
+		cost = 2
+		x = 0
+		y = 1
+		relative_position_id = WRS_KUZ_air_force
+		prerequisite = {
+			focus = WRS_KUZ_air_force
+		}
+		completion_reward = {
+			add_to_variable = {kuz_factory_efficiency = 0.15}
+			custom_effect_tooltip = KUZ_help_aviation_industry_puppet
+		}
+	}
+	focus = {
+		id = KUZ_cas_monster
+		icon = gfx_casmonster
+		cost = 3
+		x = 0
+		y = 1
+		relative_position_id = KUZ_help_aviation_industry
+		prerequisite = {
+			focus = KUZ_help_aviation_industry
+		}
+		completion_reward = {
+			add_to_variable = {kuz_air_cas_present_factor = 0.1}
+			add_to_variable = {kuz_air_cas_efficiency = 0.1}
+			add_to_variable = {kuz_ground_attack_factor = 0.1}
+			custom_effect_tooltip = KUZ_cas_monster_puppet
+		}
+	}
+	focus = {
+		id = KUZ_missle_truck
+		icon = GFX_focus_generic_socialist_plane
+		cost = 3
+		x = 2
+		y = 1
+		relative_position_id = KUZ_help_aviation_industry
+		prerequisite = {
+			focus = KUZ_help_aviation_industry
+		}
+		completion_reward = {
+			add_to_variable = {kuz_air_superiority_efficiency = 0.15}
+			add_to_variable = {kuz_air_intercept_efficiency = 0.15}
+			custom_effect_tooltip = KUZ_missle_truck_puppet
+			add_tech_bonus = {
+				name = missle_truck
+				bonus = 1.5
+				uses = 5
+				category = fighter
+				ahead_reduction = 10
+			}
+		}
+	}
+	focus = {
+		id = KUZ_fly_high
+		icon = GFX_fly_high
+		cost = 3
+		x = 1
+		y = 1
+		relative_position_id = KUZ_cas_monster
+		prerequisite = {
+			focus = KUZ_cas_monster
+		}
+		prerequisite = {
+			focus = KUZ_missle_truck
+		}
+		completion_reward = {
+			add_to_variable = {kuz_air_mission_efficiency = 0.25}
+			add_to_variable = {kuz_air_agility_factor  = 0.25}
+			custom_effect_tooltip = KUZ_fly_high_puppet
+		}
+	}
+	focus = {
+		id = KUZ_air_fist
+		icon = GFX_KUZ_air_fist
+		cost = 4
+		x = -1
+		y = 1
+		relative_position_id = KUZ_fly_high
+		prerequisite = {
+			focus = KUZ_fly_high
+		}
+		completion_reward = {
+			add_to_variable = {kuz_air_attack_factor = 0.15}
+			add_to_variable = {kuz_air_cas_efficiency = 0.15}
+			add_to_variable = {kuz_ground_attack_factor = 0.15}
+			add_to_variable = {kuz_air_superiority_efficiency = 0.15}
+			add_to_variable = {kuz_air_intercept_efficiency = 0.15}
+			custom_effect_tooltip = KUZ_air_fist_puppet
+		}
+	}
+	focus = {
+		id = WRS_KUZ_we_are_the_peoples_army
+		icon = GFX_focus_WRS_they_made_ready_for_war
+		cost = 3
+		x = -2
+		y = 1
+		relative_position_id = WRS_KUZ_steel_torrent
+		prerequisite = {
+			focus = WRS_KUZ_crimson_wall
+			focus = WRS_KUZ_steel_torrent
+		}
+		prerequisite = {
+			focus = KUZ_come_to_red_fleet
+		}
+		prerequisite = {
+			focus = KUZ_air_fist
+		}
+		completion_reward = {
+			add_to_variable = {kuz_army_core_defence_factor=0.15}
+			custom_effect_tooltip = WRS_KUZ_we_are_the_peoples_army_puppet
+		}
+	}
+	focus = {
+		id = WRS_kuznetsov_looking_outwards
+		icon = GFX_focus_generic_socialism_first
+		cost = 4
+		x = 0
+		y = 1.5
+		allowed ={
+			has_completed_focus = KUZ_banner_of_lening
+		}
+		relative_position_id = WRS_KUZ_we_are_the_peoples_army
+		completion_reward = {
+			add_political_power = 75
+		}
+	}
+	focus = {
+		id = WRS_kuznetsov_our_comrades
+		icon = GFX_focus_generic_meet_the_new_boss
+		cost = 4
+		x = 2
+		y = 1
+		relative_position_id = WRS_kuznetsov_looking_outwards
+		prerequisite = {
+			focus = WRS_kuznetsov_looking_outwards
+		}
+		mutually_exclusive = {focus = WRS_kuznetsov_the_west}
+		completion_reward = {
+			add_popularity = {
+				ideology = communist
+				popularity = 0.02
+			}
+			add_popularity = {
+				ideology = socialist
+				popularity = 0.02
+			}
+		}
+	}
+	focus = {
+		id = WRS_kuznetsov_an_invitation_to_all_of_russia
+		icon = GFX_focus_KOM_open_the_government
+		cost = 4
+		x = 0
+		y = 1
+		relative_position_id = WRS_kuznetsov_our_comrades
+		prerequisite = {
+			focus = WRS_kuznetsov_our_comrades
+		}
+		completion_reward = {
+			add_to_variable={kuz_communist_acceptance=10}
+			custom_effect_tooltip = WRS_kuznetsov_an_invitation_to_all_of_russia_puppet
+		}
+		hidden_effect = {
+				every_other_country = {
+					limit = {
+						OR = {
+							has_government = communist
+							has_government = socialist
+						}
+						comintern_disabled = no
+						NOT = {
+							has_idea = ZZZ_anarchy
+						}
+					}
+					add_opinion_modifier = { target = WRS modifier = SBA_socialist_solidarity }
+					PREV = { clear_embargo_PREV = yes }
+				}
+			}
+	}
+	focus = {
+		id = WRS_kuznetsov_greetings_to_the_giant
+		icon = GFX_focus_USA_america
+		cost = 4
+		x = 2
+		y = 1
+		relative_position_id = WRS_kuznetsov_our_comrades
+		prerequisite = {
+			focus = WRS_kuznetsov_our_comrades
+		}
+		completion_reward = {
+			add_opinion_modifier = {
+				target = USA
+				modifier = TNO_opened_diplomatic_relations
+			}
+		}
+	}
+	focus = {
+		id = WRS_kuznetsov_opposing_germany
+		icon = GFX_focus_generic_global_anti_fascism
+		cost = 4
+		x = -1
+		y = 1
+		relative_position_id = WRS_kuznetsov_greetings_to_the_giant
+		prerequisite = {
+			focus = WRS_kuznetsov_greetings_to_the_giant
+		}
+		prerequisite = {
+			focus = WRS_kuznetsov_an_invitation_to_all_of_russia
+		}
+		completion_reward = {
+			add_opinion_modifier = { target = GER modifier = RUS_Union_Reawakened }
+		}
+	}
+	focus = {
+		id = WRS_kuznetsov_meeting_in_rykov
+		icon = GFX_focus_generic_comintern
+		cost = 4
+		x = 0
+		y = 1
+		relative_position_id = WRS_kuznetsov_opposing_germany
+		prerequisite = {
+			focus = WRS_kuznetsov_opposing_germany
+		}
+		completion_reward = {
+			TNO_run_socintern_script = yes
+		}
+	}
+	focus = {
+		id = WRS_kuznetsov_the_west
+		icon = GFX_focus_generic_ofn_light
+		cost = 4
+		x = -2
+		y = 1
+		relative_position_id = WRS_kuznetsov_looking_outwards
+		prerequisite = {
+			focus = WRS_kuznetsov_looking_outwards
+		}
+		mutually_exclusive = { focus = WRS_kuznetsov_our_comrades }
+		completion_reward = {
+			add_popularity = {
+				ideology = progressivism
+				popularity = 0.03
+			}
+			add_popularity = {
+				ideology = liberialist
+				popularity = 0.01
+			}
+		}
+	}
+	focus = {
+		id = WRS_kuznetsov_find_acknowledgement
+		icon = GFX_focus_USA_a_city_on_a_hill
+		x = -2
+		y = 1
+		relative_position_id = WRS_kuznetsov_the_west
+		prerequisite = {
+			focus =  WRS_kuznetsov_the_west
+		}
+		hidden_effect={
+			custom_effect_tooltip = WRS_zhukov_regional_appeal_for_recognition_tt
+		}
+	}
+	focus = {
+		id = WRS_kuz_western_investments
+		icon = GFX_focus_generic_invest_in_the_future
+		cost = 4
+		x = -1
+		y = 2
+		relative_position_id = WRS_kuznetsov_common_enemy
+		prerequisite = {
+			focus = WRS_kuznetsov_trading_with_the_west
+		}
+		prerequisite = {
+			focus = WRS_kuznetsov_diplomatic_relationships
+		}
+		completion_reward = {
+			add_ideas = {
+				WRS_ofn_investment
+			}
+		}
+	}
+	focus = {
+		id = WRS_kuznetsov_trading_with_the_west
+		icon = GFX_focus_generic_protect_the_oil
+		cost = 4
+		x = -1
+		y = 1
+		relative_position_id = WRS_kuznetsov_common_enemy
+		prerequisite = {
+			focus = WRS_kuznetsov_common_enemy
+		}
+		prerequisite = {
+			focus = WRS_kuznetsov_find_acknowledgement
+		}
+		completion_reward = {
+			tno_trade_laws_worsen = yes
+			set_temp_variable = { gdp_growth_temp = 0.5 }
+			econ_gdp_growth_change = yes
+			TNO_improve_trade_laws_policy_effectiveness_high = yes
+			USA = {
+				PREV = { clear_embargo_PREV = yes }
+			}
+		}
+	}
+	focus = {
+		id = WRS_kuznetsov_common_enemy
+		icon = GFX_focus_UPO_death_to_all_nazis
+		cost = 4
+		x = 0
+		y = 1
+		relative_position_id = WRS_kuznetsov_the_west
+		prerequisite = {
+			focus = WRS_kuznetsov_the_west
+		}
+		completion_reward = {
+			add_war_support = 0.025
+			USA = { add_opinion_modifier = { target = ROOT modifier = WRS_Shared_Hatreds } }
+			WRS = { add_opinion_modifier = { target = USA modifier = WRS_Shared_Hatreds } }
+		}
+	}
+	focus = {
+		id = KUZ_banner_of_lening
+		icon = GFX_banner_of_lening
+		cost = 4
+		x = 0
+		y = 1
+		relative_position_id = WRS_rebuild_the_komsomol
+		prerequisite = {
+			focus = WRS_rebuild_the_komsomol
+		}
+		completion_reward = {
+			#country_event = {id = KUZ.regional.19 days = 1}
+			add_to_variable={kuz_communist_acceptance=0.1}
+			add_to_variable={kuz_stab=0.05} 
+			custom_effect_tooltip = KUZ_banner_of_lening_puppet
+		}
+	}
+	focus = {
+		id = KUZ_rebuild_the_vkpb
+		icon = GFX_rebuild_vkpb
+		cost = 4.5
+		x = 0
+		y = 1
+		relative_position_id = KUZ_banner_of_lening
+		prerequisite = {
+			focus = KUZ_banner_of_lening
+		}
+		completion_reward={
+			country_event = {id = KUZ.regional.18 days = 1}
+			set_country_flag = WRS_RESTORED_PARTY
+			tno_vote_franchise_improve = yes
+			set_party_name = {
+				ideology = communist
+				long_name = WRS_kuz_vkpb_communist_party_long
+				name = WRS_kuz_vkpb_communist_party
+			}
+			set_party_name = {
+				ideology = socialist
+				long_name = WRS_kuz_vkpb_socialist_party_long
+				name = WRS_kuz_vkpb_socialist_party
+			}
+			set_party_name = {
+				ideology = progressivism
+				long_name = WRS_kuz_vkpb_progressivism_party_long
+				name = WRS_kuz_vkpb_progressivism_party
+			}
+		}
+	}
+	focus = {
+		id = KUZ_agricultural_problems
+		icon = GFX_focus_generic_mechanization_of_agriculture
+		cost = 4.5
+		x= 0
+		y = 1
+		relative_position_id = KUZ_rebuild_the_vkpb
+		prerequisite = {
+			focus = KUZ_rebuild_the_vkpb
+		}
+		completion_reward={
+			country_event = {id = KUZ.regional.17 days = 1}
+			TNO_improve_agriculture_high = yes
+			TNO_improve_poverty_low = yes
+			set_temp_variable = { temp_econ_spending_amount = 0.325 }
+			econ_spend_money_once_effect_raw_money = yes
+		}
+	}
+	focus = {
+		id = KUZ_dispatch_officials
+		icon = GFX_focus_RUS_soviet_institutions
+		cost = 4
+		x = 0
+		y = 1
+		relative_position_id = KUZ_agricultural_problems
+		prerequisite = {
+			focus = KUZ_agricultural_problems
+		}
+		completion_reward = {
+			country_event = { id = KUZ.regional.14 days = 0}
+			set_temp_variable = { temp_econ_spending_amount = 0.075 }
+			econ_spend_money_once_effect_raw_money = yes
+			random_owned_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = offices
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = offices
+					level = 1
+					instant_build = yes
+				}
+			}
+			TNO_improve_income_taxation_policy_effectiveness_med = yes
+			RUS_decrease_administrative_strain = yes
+			remove_ideas = RUS_administrative_overload_1
+		}
+	}
+	focus = {
+		id = KUZ_easy_on_them
+		icon = GFX_focus_generic_liberal_constitution
+		cost = 4
+		x = -1
+		y = 1
+		relative_position_id = KUZ_dispatch_officials
+		prerequisite = {
+			focus = KUZ_dispatch_officials
+		}
+		mutually_exclusive = {
+			focus = KUZ_be_strict
+		}
+		completion_reward = {
+			TNO_improve_admin_efficiency_med = yes
+			TNO_improve_agriculture_low
+			set_country_flag = KUZ_easy_on_them
+			hidden_effect = {
+				remove_ideas = {RUS_administrative_overload_1}
+				remove_ideas = {RUS_administrative_overload_2}
+				remove_ideas = {RUS_administrative_overload_3}
+				remove_ideas = {RUS_administrative_overload_4}
+				remove_ideas = {RUS_administrative_overload_5}
+			}
+		}
+	}
+	focus = {
+		id = KUZ_be_strict
+		icon = GFX_focus_IRK_the_response
+		cost = 4
+		x = 1
+		y = 1
+		relative_position_id = KUZ_dispatch_officials
+		prerequisite = {
+			focus = KUZ_dispatch_officials
+		}
+		mutually_exclusive = {
+			focus = KUZ_easy_on_them
+		}
+		completion_reward = {
+			TNO_improve_admin_efficiency_really_low
+			TNO_improve_agriculture_med
+			TNO_improve_security_policy_effectiveness_low = yes
+			hidden_effect = {
+				remove_ideas = {RUS_administrative_overload_1}
+				remove_ideas = {RUS_administrative_overload_2}
+				remove_ideas = {RUS_administrative_overload_3}
+				remove_ideas = {RUS_administrative_overload_4}
+				remove_ideas = {RUS_administrative_overload_5}
+			}
+		}
+	}
+	focus = {
+		id = KUZ_spread_socialist_ideology
+		icon = GFX_focus_IRK_remember_the_revolution
+		cost = 4
+		x = 0
+		y = 2
+		relative_position_id = KUZ_dispatch_officials
+		prerequisite = {
+			focus = KUZ_easy_on_them
+			focus = KUZ_be_strict
+		}
+		completion_reward = {
+			add_ideas = WRS_egalitarian_values
+			add_to_variable = {kuz_communist_acceptance=10}
+		}
+	}
+	focus = {
+		id = KUZ_new_constitution
+		icon = GFX_focus_generic_socialist_constitution
+		cost = 4
+		x = 0
+		y = 1
+		relative_position_id = KUZ_spread_socialist_ideology
+		prerequisite = {
+			focus = KUZ_spread_socialist_ideology
+		}
+		completion_reward = {
+			country_event = {id = KUZ.regional.15 days = 1}
+			set_temp_variable = { TNO_economy_type_temp = token:Econ_Type_Planned }
+			econ_type_change = yes
+		}
+	}
+	focus = {
+		id = KUZ_first_vkpb_meeting
+		icon = GFX_focus_RUS_central_committee
+		cost = 8
+		x = 0
+		y = 1
+		relative_position_id = KUZ_new_constitution
+		prerequisite = {
+			focus = KUZ_new_constitution
+		}
+		prerequisite = {
+			focus = WRS_worker_night_schools
+		}
+		prerequisite = {
+			focus = WRS_kuz_jicengduanlian
+		}
+		prerequisite = {
+			focus = WRS_kuz_the_grand_blueprint_II
+		}
+		completion_reward = {
+			country_event = {id = KUZ.regional.16 days = 1}
+		}
+	}
+	focus = {
+		id = WRS_kuz_into_the_restless_future
+		icon = GFX_focus_RUS_ussr
+		cost = 2
+		x = 0
+		y = 9
+		relative_position_id = WRS_rebuild_the_komsomol
+		prerequisite = {
+			focus = KUZ_first_vkpb_meeting
+		}
+		completion_reward = {
+			set_country_flag = RUS_REGIONAL_POLITICAL_TREE_DONE
+			add_to_variable={kuz_stab=0.1}
+			add_to_variable={kuz_consumer_goods=0.05}
+			add_to_variable={kuz_line_change_production=0.15}
+			add_to_variable={kuz_factory_efficiency=0.1}
+			add_to_variable={kuz_jianzao=0.15}
+			add_to_variable={kuz_research_speed_factor=0.1}
+			custom_effect_tooltip = KUZ_into_the_restless_future_puppet
+			set_temp_variable = { gdp_growth_temp = 2 }
+			econ_gdp_growth_change = yes
+			update_economy_tab = yes
+		}
+	}
+}

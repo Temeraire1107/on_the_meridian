@@ -1,0 +1,66 @@
+### TNO: On the Meridian - CHN 专属科技图标
+### 说明：不新增美术资源，仅把 GFX_<科技ID>_medium 别名指向已有的
+### TNO / 原版科技贴图。以后要做专属美术时，只需改 texturefile。
+
+spriteTypes = {
+
+	spriteType = {
+		name = "GFX_CHN_type56_rifle_medium"
+		texturefile = "gfx/interface/technologies/infantry_equipment_2.dds"
+	}
+
+	spriteType = {
+		name = "GFX_CHN_type54_howitzer_medium"
+		texturefile = "gfx/interface/technologies/Artillery_50.dds"
+	}
+
+	spriteType = {
+		name = "GFX_CHN_type56_rpg_medium"
+		texturefile = "gfx/interface/technologies/infantry_at_2.dds"
+	}
+
+	spriteType = {
+		name = "GFX_CHN_type58_aa_medium"
+		texturefile = "gfx/interface/technologies/AntiAir_50.dds"
+	}
+
+	spriteType = {
+		name = "GFX_CHN_j6_fighter_medium"
+		texturefile = "gfx/interface/technologies/generic_air_fighter_3.dds"
+	}
+
+	spriteType = {
+		name = "GFX_CHN_peoples_war_medium"
+		texturefile = "gfx/interface/technologies/tech_special_forces.dds"
+	}
+
+	spriteType = {
+		name = "GFX_CHN_self_reliance_medium"
+		texturefile = "gfx/interface/technologies/improved_construction.dds"
+	}
+
+	spriteType = {
+		name = "GFX_CHN_third_front_medium"
+		texturefile = "gfx/interface/technologies/advanced_construction.dds"
+	}
+
+	spriteType = {
+		name = "GFX_CHN_daqing_oil_medium"
+		texturefile = "gfx/interface/technologies/excavation3.dds"
+	}
+
+	spriteType = {
+		name = "GFX_CHN_peoples_industry_medium"
+		texturefile = "gfx/interface/technologies/dispersed_industry3.dds"
+	}
+
+	spriteType = {
+		name = "GFX_CHN_transistor_medium"
+		texturefile = "gfx/interface/technologies/computing_machine_1960.dds"
+	}
+
+	spriteType = {
+		name = "GFX_CHN_lop_nur_medium"
+		texturefile = "gfx/interface/technologies/atomic_research.dds"
+	}
+}

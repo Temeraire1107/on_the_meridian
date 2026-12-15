@@ -1,0 +1,289 @@
+focus_tree = {
+	id = CHN_focus_tree
+	
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = CHN
+		}
+	}
+	default = no
+	reset_on_civilwar = no
+	# ========================================
+	# 节点 1：最后的收尾
+	# ========================================
+	focus = {
+		id = CHN_xue_man_gong#雪满弓
+		x = 5
+		y = 0
+		cost = 3
+		cancelable = no
+		completion_reward = {
+			add_political_power = 25
+			add_stability = 0.02
+			country_event = {
+				id = CHN_start.1
+				days = 1
+			}
+		}
+	}
+
+	# ========================================
+	# 节点 2：重组蒙古支部
+	# ========================================
+	focus = {
+		id = CHN_chongzu_menggu_zhibu
+		prerequisite = { focus = CHN_xue_man_gong }
+		relative_position_id = CHN_xue_man_gong
+		x = -3
+		y = 1
+		cost = 3
+		completion_reward = {
+			add_manpower = 500
+			add_war_support = 0.03
+			set_country_flag = CHN_mongol_bureau
+		}
+	}
+
+	# ========================================
+	# 节点 3：统一军队指挥
+	# ========================================
+	focus = {
+		id = CHN_tongyi_jundui_zhihui
+		prerequisite = { focus = CHN_xue_man_gong }
+		relative_position_id = CHN_xue_man_gong
+		x = 0
+		y = 1
+		cost = 3
+		
+		completion_reward = {
+			army_experience = 25
+			add_ideas = CHN_unified_command
+		}
+	}
+
+	# ========================================
+	# 节点 4：指定未来计划
+	# ========================================
+	focus = {
+		id = CHN_zhiding_weilai_jihua
+		prerequisite = { focus = CHN_xue_man_gong }
+		relative_position_id = CHN_xue_man_gong
+		x = 3
+		y = 1
+		cost = 3
+		completion_reward = {
+			add_political_power = 50
+			add_tech_bonus = {
+				name = CHN_plan
+				bonus = 0.5
+				uses = 1
+				category = industry
+			}
+		}
+	}
+
+	# ========================================
+	# 节点 5：开始行动 (需要完成以上三个)
+	# ========================================
+	focus = {
+		id = CHN_new_five_year_plan
+		prerequisite = { focus = CHN_chongzu_menggu_zhibu }
+		prerequisite = { focus = CHN_tongyi_jundui_zhihui }
+		prerequisite = { focus = CHN_zhiding_weilai_jihua }
+		relative_position_id = CHN_xue_man_gong
+		x = 0
+		y = 2
+		cost = 5
+		completion_reward = {
+			set_temp_variable = { gdp_growth_temp = 2 }
+			econ_gdp_growth_change = yes
+			add_ideas = CHN_five_year_plan
+			617 = {
+				add_extra_state_shared_building_slots = 2
+			}
+			every_owned_state = {
+				add_extra_state_shared_building_slots = 1
+			}
+			update_economy_tab = yes
+		}
+	}
+
+	# ========================================
+	# 节点 6：向西看
+	# ========================================
+	focus = {
+		id = CHN_junshi_kexueyuan
+		prerequisite = { focus = CHN_new_five_year_plan }
+		relative_position_id = CHN_new_five_year_plan
+		x = -2
+		y = 1
+		cost = 4
+		completion_reward = {
+			add_tech_bonus = {
+				name = CHN_academy
+				bonus = 0.75
+				uses = 2
+				category = land_doctrine
+			}
+			army_experience = 35
+			add_research_slot = 1
+		}
+	}
+
+	# ========================================
+	# 节点 7：向东看
+	# ========================================
+	focus = {
+		id = CHN_xiurong_gongchang
+		prerequisite = { focus = CHN_new_five_year_plan }
+		relative_position_id = CHN_new_five_year_plan
+		x = 2
+		y = 1
+		cost = 4
+		completion_reward = {
+			617 = {
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 1000
+			}
+			add_equipment_to_stockpile = {
+				type = artillery_equipment
+				amount = 200
+			}
+		}
+	}
+
+	focus = {
+		id = CHN_dongyuan_mingzhong
+		prerequisite = {
+			focus = CHN_junshi_kexueyuan
+		}
+		prerequisite = {
+			focus = CHN_xiurong_gongchang
+		}
+		relative_position_id = CHN_new_five_year_plan
+		x = 0
+		y = 2
+		cost = 4
+		completion_reward = {
+			add_manpower = 2000
+			add_war_support = 0.05
+			add_popularity = {
+				ideology = communist
+				popularity = 0.03
+			}
+			add_ideas = CHN_mass_mobilization
+		}
+	}
+	focus = {
+		id = CHN_qingxi_neijian
+		prerequisite = {
+			focus = CHN_junshi_kexueyuan
+		}
+		prerequisite = {
+			focus = CHN_xiurong_gongchang
+		}
+		relative_position_id = CHN_new_five_year_plan
+		x = -3
+		y = 2
+		cost = 3
+		completion_reward = {
+			add_manpower = -500
+			add_political_power = -50
+			add_stability = 0.08
+		}
+	}
+	focus = {
+		id = CHN_gongchang_xiaolv
+		prerequisite = {
+			focus = CHN_junshi_kexueyuan
+		}
+		prerequisite = {
+			focus = CHN_xiurong_gongchang
+		}
+		relative_position_id = CHN_new_five_year_plan
+		x = 3
+		y = 2
+		cost = 4
+		completion_reward = {
+			add_ideas = CHN_factory_efficiency
+		}
+	}
+	focus = {
+		id =CHN_kaishi_xingdong
+		prerequisite = {
+			focus = CHN_qingxi_neijian
+		}
+		prerequisite = {
+			focus = CHN_dongyuan_mingzhong
+		}
+		prerequisite = {
+			focus = CHN_gongchang_xiaolv
+		}
+		relative_position_id = CHN_new_five_year_plan
+		x = 0
+		y = 3
+		cost = 5
+		completion_reward = {
+			set_country_flag = CHN_campaign_ready
+			add_war_support = 0.1
+			country_event = {
+				id = CHN_start.5
+				days = 1
+			}
+		}
+	}
+	focus = {
+		id = CHN_nanjiang_feihuan
+		prerequisite = {
+			focus = CHN_kaishi_xingdong
+		}
+		relative_position_id = CHN_kaishi_xingdong
+		x = -2
+		y = 1
+		completion_reward = {
+		}
+	}
+	focus = {
+		id = CHN_daducaizhe
+		prerequisite = {
+			focus = CHN_kaishi_xingdong
+		}
+		relative_position_id = CHN_kaishi_xingdong
+		x = 2
+		y = 1
+		completion_reward = {}
+
+	}
+	focus = {
+		id = CHN_quanjiang_yitong
+		prerequisite = {
+			focus = CHN_nanjiang_feihuan
+		}
+		prerequisite = {
+			focus = CHN_daducaizhe
+		}
+		relative_position_id = CHN_kaishi_xingdong
+		x = 0
+		y = 2
+		cost = 5
+		completion_reward = {
+			every_owned_state = {
+				add_core_of = CHN
+			}
+			set_cosmetic_tag = CHN_unitied
+			country_event = {
+				id = CHN_start.10
+				days = 1
+			}
+		}
+	}
+}

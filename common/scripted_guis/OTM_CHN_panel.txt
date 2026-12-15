@@ -1,0 +1,71 @@
+scripted_gui = {
+    OTM_CHN_launcher = {
+        context_type = player_context
+        parent_window_token = top_bar
+        window_name = "OTM_CHN_launcher"
+        visible = { OTM_CHN_plan_unlocked = yes }
+        effects = {
+            otm_chn_toggle_click = {
+                if = {
+                    limit = { has_country_flag = OTM_CHN_panel_open }
+                    clr_country_flag = OTM_CHN_panel_open
+                }
+                else = { set_country_flag = OTM_CHN_panel_open }
+            }
+        }
+    }
+
+    OTM_CHN_panel = {
+        context_type = player_context
+        window_name = "OTM_CHN_panel"
+        visible = {
+            OTM_CHN_plan_unlocked = yes
+            has_country_flag = OTM_CHN_panel_open
+        }
+        triggers = {
+            otm_chn_industry_click_enabled = { OTM_CHN_can_industry = yes }
+            otm_chn_roads_click_enabled = { OTM_CHN_can_roads = yes }
+            otm_chn_power_click_enabled = { OTM_CHN_can_power = yes }
+            otm_chn_steel_click_enabled = { OTM_CHN_can_steel = yes }
+            otm_chn_oil_click_enabled = { OTM_CHN_can_oil = yes }
+        }
+        effects = {
+            otm_chn_close_click = { clr_country_flag = OTM_CHN_panel_open }
+            otm_chn_industry_click = {
+                if = {
+                    limit = { OTM_CHN_can_industry = yes }
+                    set_country_flag = OTM_CHN_work_industry
+                    OTM_CHN_begin_project = yes
+                }
+            }
+            otm_chn_roads_click = {
+                if = {
+                    limit = { OTM_CHN_can_roads = yes }
+                    set_country_flag = OTM_CHN_work_roads
+                    OTM_CHN_begin_project = yes
+                }
+            }
+            otm_chn_power_click = {
+                if = {
+                    limit = { OTM_CHN_can_power = yes }
+                    set_country_flag = OTM_CHN_work_power
+                    OTM_CHN_begin_project = yes
+                }
+            }
+            otm_chn_steel_click = {
+                if = {
+                    limit = { OTM_CHN_can_steel = yes }
+                    set_country_flag = OTM_CHN_work_steel
+                    OTM_CHN_begin_project = yes
+                }
+            }
+            otm_chn_oil_click = {
+                if = {
+                    limit = { OTM_CHN_can_oil = yes }
+                    set_country_flag = OTM_CHN_work_oil
+                    OTM_CHN_begin_project = yes
+                }
+            }
+        }
+    }
+}

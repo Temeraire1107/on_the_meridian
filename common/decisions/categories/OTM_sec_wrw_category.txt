@@ -1,0 +1,16 @@
+OTM_sec_wrw_decisions = {	
+	icon = GFX_decision_category_generic_military_operation
+	picture = GFX_decision_image_ITA_progetta_alfa
+	avaliable = {
+		original_tag = WRS
+	}
+	allowed = {
+		always = no
+	}
+	visible = {
+		is_ai = no
+	}
+	priority = {
+		base = 100005
+	}
+}

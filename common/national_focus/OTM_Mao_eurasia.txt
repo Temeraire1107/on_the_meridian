@@ -1,0 +1,441 @@
+###########################################
+# 毛泽东 - 欧亚国策树框架 (10 个国策)
+# 这是一个骨架, 部分 completion_reward 为占位, 请按需替换
+###########################################
+focus_tree = {
+	id = Mao_eurasia
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = WRS
+		}
+	}
+	default = no
+
+	# 1. 起始国策: 粉碎图哈切夫斯基 (树根)
+	focus = {
+		id = Mao_eu_crush_tukhachevsky
+		icon = GFX_focus_generic_separate_them_out
+		
+		x = 10
+		y = 0
+		cost = 5
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			# TODO: 触发你自己写的事件
+			if= {
+				limit = {
+					ROOT = {
+						has_character = WRS_Mikhail_Tukhachevsky
+					}
+				}
+				country_event = {id = Mao.eurasia.1 days = 1}
+			}
+			else = {
+				country_event = {id = Mao.eurasia.4 days = 1}
+			}
+		}
+	}
+
+	#----------------------------------------
+	# 左侧分支: 经济
+	#----------------------------------------
+	# 2.
+	focus = {
+		id = Mao_eu_economy
+		icon = GFX_focus_generic_arms_factory_red
+		
+		x = 8
+		y = 1
+		cost = 8
+		prerequisite = {
+			focus = Mao_eu_crush_tukhachevsky
+		}
+		completion_reward = {
+			# 保护我们的人民: 全国 GDP 增长率 +3% (用作"人均GDP"提升, TNO 无单独的人均修正符)
+			set_temp_variable = { gdp_growth_temp = 3 }
+			econ_gdp_growth_change = yes
+		}
+	}
+
+	# 3.
+	focus = {
+		id = Mao_eu_industry
+		icon = GFX_focus_generic_ussr_Gosplan
+		
+		cost = 10
+		prerequisite = {
+			focus = Mao_eu_economy
+		}
+		relative_position_id = Mao_eu_economy
+		x = 0
+		y = 1
+		completion_reward = {
+			# 改善他们的条件: 所有地区 GDP 增长系数 +3%
+			every_owned_state = {
+				add_state_modifier = {
+					modifier = {
+						state_GDP_growth_factor_modifier = 0.03
+					}
+				}
+			}
+		}
+	}
+
+	# 4.
+	focus = {
+		id = Mao_eu_infrastructure
+		icon = GFX_focus_generic_infrastructure_expansion
+		
+		cost = 10
+		prerequisite = {
+			focus = Mao_eu_industry
+		}
+		relative_position_id = Mao_eu_industry
+		x = 0
+		y = 1
+		completion_reward = {
+			# 打通地区的道路: 所有地区 +2 级基础设施
+			every_owned_state = {
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	#----------------------------------------
+	# 右侧分支: 援助中亚与中国共产党根据地
+	#----------------------------------------
+	# 5. 支援亚洲革命 (该分支入口)
+	focus = {
+		id = Mao_eu_support_asia
+		icon = GFX_focus_generic_pacific_blitz_1
+		
+		x = 12
+		y = 1
+		cost = 8
+		prerequisite = {
+			focus = Mao_eu_crush_tukhachevsky
+		}
+		completion_reward = {
+			add_political_power = 50
+			country_event = {id = Mao.eurasia.4 days = 3}
+		}
+	}
+
+	# 6. 帮助中亚
+	focus = {
+		id = Mao_eu_help_central_asia
+		icon = GFX_focus_generic_higher_education
+		
+		cost = 10
+		prerequisite = {
+			focus = Mao_eu_support_asia
+		}
+		relative_position_id = Mao_eu_support_asia
+		x = -1
+		y = 1
+		completion_reward = {
+			add_political_power = 50
+		}
+	}
+
+	# 7. 帮助中国共产党根据地
+	focus = {
+		id = Mao_eu_help_ccp_base
+		icon = GFX_focus_generic_authoritarian_socialism
+		
+		cost = 10
+		prerequisite = {
+			focus = Mao_eu_support_asia
+		}
+		relative_position_id = Mao_eu_support_asia
+		x = 1
+		y = 1
+		completion_reward = {
+			add_political_power = 50
+			country_event = {id = Mao.eurasia.5 days = 3}
+			country_event = {id = Mao.eurasia.6 days = 4}
+		}
+	}
+
+	# 8. 吞并中亚 (需要先完成 6 和 7)
+	focus = {
+		id = Mao_eu_annex_central_asia
+		icon = GFX_focus_generic_balancing_the_council
+		
+		cost = 10
+		prerequisite = {
+			focus = Mao_eu_help_central_asia
+		}
+		prerequisite = {
+			focus = Mao_eu_help_ccp_base
+		}
+		relative_position_id = Mao_eu_support_asia
+		x = 0
+		y = 2
+		completion_reward = {
+			# 效果已写好的事件
+			country_event = { id = KUZ.superregional.5 days = 0 }
+		}
+	}
+
+	#----------------------------------------
+	# 9. 汇合国策 (需要经济线与中亚线)
+	#----------------------------------------
+	focus = {
+		id = Mao_eu_eurasian_union
+		icon = GFX_focus_generic_great_popular_triumph
+		
+		x = 10
+		y = 4
+		cost = 12
+		prerequisite = {
+			focus = Mao_eu_infrastructure
+		}
+		prerequisite = {
+			focus = Mao_eu_annex_central_asia
+		}
+		completion_reward = {
+			add_political_power = 150
+		}
+	}
+
+	# 10. 最终国策
+	focus = {
+		id = Mao_a_red_dawn
+		icon = GFX_goal_generic_victory
+		cost = 15
+		prerequisite = {
+			focus = Mao_eu_eurasian_union
+		}
+		relative_position_id = Mao_eu_eurasian_union
+		x = 0
+		y = 1
+		completion_reward = {
+			country_event = { id = Mao.eurasia.10 days = 0 }
+		}
+	}
+
+focus = {
+	id = KUZ_nukes_into_the_atomic_age_1
+	icon = GFX_focus_generic_radiation_warning_sign
+	cost = 4.0
+	x = 18
+	y = 0
+	ai_will_do = {
+		factor = 20
+	}
+	completion_reward = {
+		custom_effect_tooltip = RUS_RWS_nukes_into_the_atomic_age_tt
+		add_timed_idea = { idea = RUS_RWS_nukes_into_the_atomic_age_misc_costs days = 90 }
+		RUS_init_nuke_system = yes
+		TNO_unlock_nuclear_tech = yes
+	}
+}
+focus = {
+	id = KUZ_nukes_establish_closed_facilities_1
+	icon = GFX_focus_generic_the_industrial_security_council
+	cost = 4.0
+	x = -2
+	y = 1
+	relative_position_id = KUZ_nukes_into_the_atomic_age_1
+	ai_will_do = {
+		factor = 20
+	}
+	prerequisite = {
+		focus = KUZ_nukes_into_the_atomic_age_1
+	}
+	completion_reward = {
+		set_temp_variable = { temp_econ_spending_amount = 0.35 }
+		econ_spend_money_once_effect_raw_money = yes
+		custom_effect_tooltip = RUS_RWS_nukes_establish_closed_facilities_tt
+		random_owned_controlled_state = {
+			limit = {
+				has_state_category = city
+			}
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = infrastructure
+				level = 1
+				instant_build = yes
+			}
+		}
+		if = {
+			limit = {
+				has_country_flag = RUS_nuclear_program_phase_1
+			}
+			add_to_variable = { RUSNukesTheoryProgress = 5 }
+		}
+		add_to_variable = { RUSNukesMonthlyProgress = 1 }
+	}
+}
+focus = {
+	id = KUZ_nukes_a_foundation_for_research_1
+	icon = GFX_focus_generic_teach_the_sciences
+	cost = 4.0
+	x = 0
+	y = 1
+	relative_position_id = KUZ_nukes_establish_closed_facilities_1
+	ai_will_do = {
+		factor = 20
+	}
+	prerequisite = {
+		focus = KUZ_nukes_establish_closed_facilities_1
+	}
+	completion_reward = {
+		set_temp_variable = { temp_econ_spending_amount = 0.3 }
+		econ_spend_money_once_effect_raw_money = yes
+		custom_effect_tooltip = RUS_RWS_nukes_a_foundation_for_research_tt
+		TNO_improve_research_facilities_med = yes
+		if = {
+			limit = {
+				has_country_flag = RUS_nuclear_program_phase_1
+			}
+			add_to_variable = { RUSNukesTheoryProgress = 15 }
+		}
+		add_to_variable = { RUSNukesMonthlyProgress = 3 }
+		hidden_effect = {
+			if = {
+				limit = {
+					tag = SAM
+					has_government = national_socialism
+				}
+				country_event = { id = SAM_artsezo.4 days = 7 random_hours = 48 }
+			}
+		}
+	}
+}
+focus = {
+	id = KUZ_nukes_address_the_uranium_problem_1
+	icon = GFX_focus_generic_obtain_uranium
+	cost = 4.0
+	x = 2
+	y = 1
+	relative_position_id = KUZ_nukes_into_the_atomic_age_1
+	ai_will_do = {
+		factor = 20
+	}
+	prerequisite = {
+		focus = KUZ_nukes_into_the_atomic_age_1
+	}
+	completion_reward = {
+		custom_effect_tooltip = RUS_RWS_nukes_address_the_uranium_problem_tt
+		if = {
+			limit = {
+				OR = {
+					has_country_flag = RUS_nuclear_program_phase_2
+					has_country_flag = RUS_nuclear_program_phase_1
+				}
+			}
+			add_to_variable = { RUSNukesMatsProgress = 5 }
+		}
+		add_to_variable = { RUSNukesMonthlyProgress = 2 }
+		set_temp_variable = { debt_temp = 0.15 }
+		econ_national_debt_change = yes
+	}
+}
+focus = {
+	id = KUZ_nukes_expand_the_dalur_mines_1
+	icon = GFX_focus_generic_reopen_mines
+	cost = 4.0
+	x = -1
+	y = 1
+	relative_position_id = KUZ_nukes_address_the_uranium_problem_1
+	ai_will_do = {
+		factor = 20
+	}
+	prerequisite = {
+		focus = KUZ_nukes_address_the_uranium_problem_1
+	}
+	completion_reward = {
+		custom_effect_tooltip = RUS_RWS_nukes_expand_the_dalur_mines_tt
+		572 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = {
+				type = infrastructure
+				level = 2
+				instant_build = yes
+			}
+			add_resource = {
+				type = uranium
+				amount = 8
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					has_country_flag = RUS_nuclear_program_phase_2
+					has_country_flag = RUS_nuclear_program_phase_1
+				}
+			}
+			add_to_variable = { RUSNukesMatsProgress = 10 }
+		}
+		add_to_variable = { RUSNukesMonthlyProgress = 1 }
+		set_temp_variable = { debt_temp = 0.35 }
+		econ_national_debt_change = yes
+	}
+}
+focus = {
+	id = KUZ_nukes_source_foreign_materials_1
+	icon = GFX_focus_generic_invest_in_nuclear
+	cost = 4.0
+	x = 1
+	y = 1
+	relative_position_id = KUZ_nukes_address_the_uranium_problem_1
+	ai_will_do = {
+		factor = 20
+	}
+	prerequisite = {
+		focus = KUZ_nukes_address_the_uranium_problem_1
+	}
+	completion_reward = {
+		custom_effect_tooltip = RUS_RWS_nukes_source_foreign_materials_tt
+		add_stability = -0.03
+		add_political_power = -25
+		if = {
+			limit = {
+				OR = {
+					has_country_flag = RUS_nuclear_program_phase_2
+					has_country_flag = RUS_nuclear_program_phase_1
+				}
+			}
+			add_to_variable = { RUSNukesMatsProgress = 10 }
+		}
+		set_temp_variable = { debt_temp = 0.1 }
+		econ_national_debt_change = yes
+	}
+}
+focus = {
+	id = KUZ_nukes_chasing_the_sun_1
+	icon = GFX_focus_generic_nuclear_power
+	cost = 4.0
+	x = -1
+	y = 1
+	relative_position_id = KUZ_nukes_expand_the_dalur_mines_1
+	ai_will_do = {
+		factor = 20
+	}
+	prerequisite = {
+		focus = KUZ_nukes_source_foreign_materials_1
+	}
+	prerequisite = {
+		focus = KUZ_nukes_expand_the_dalur_mines_1
+	}
+	prerequisite = {
+		focus = KUZ_nukes_a_foundation_for_research_1
+	}
+	completion_reward = {
+		custom_effect_tooltip = RUS_RWS_nukes_chasing_the_sun_tt
+		add_timed_idea = { idea = RUS_RWS_nukes_chasing_the_sun_misc_costs days = 90 }
+		add_to_variable = { RUSNukesMonthlyProgress = 3 }
+		TNO_improve_industrial_expertise_low = yes
+	}
+}
+}

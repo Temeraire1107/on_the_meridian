@@ -1,0 +1,2 @@
+# OTM uses the single 1962 start in the_new_order.txt.
+bookmarks = { }

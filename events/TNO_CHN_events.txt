@@ -1,0 +1,572 @@
+add_namespace = CHN
+add_namespace = PRC
+add_namespace = CHN_start
+country_event = {
+	id = CHN.1
+	desc = CHN.1.d
+	title = CHN.1.t
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = CHN.1.a
+		CHN={
+			transfer_state = 2432
+			add_state_core = 2432
+			transfer_state = 618
+			add_state_core = 618
+			transfer_state = 2399
+			add_state_core = 2399
+			transfer_state = 2430
+			add_state_core = 2430
+		}
+		annex_country = {
+				target = CHI
+				transfer_troops = yes
+		}
+		annex_country = {
+				target = TIB
+				transfer_troops = yes
+		}
+		annex_country = {
+				target = XIN
+				transfer_troops = yes
+		}
+		annex_country = {
+				target = MAN
+				transfer_troops = yes
+		}
+		annex_country = {
+				target = QIN
+				transfer_troops = yes
+		}
+		annex_country = {
+				target = YUN
+				transfer_troops = yes
+		}
+		annex_country = {
+				target = XIK
+				transfer_troops = yes
+		}
+		annex_country = {
+				target = GUX
+				transfer_troops = yes
+		}
+		annex_country = {
+				target = GUZ
+				transfer_troops = yes
+		}
+		annex_country = {
+				target = GNG
+				transfer_troops = yes
+		}
+		annex_country = {
+				target = SHK
+				transfer_troops = yes
+		}
+	}
+}
+country_event = {
+	id = CHN.0
+	is_triggered_only = yes
+	fire_only_once = yes
+	title = CHN.0.t
+	desc = CHN.0.d
+	option = {
+		name = CHN.0.a
+		ETR = {
+			transfer_state = 2433
+			add_state_core = 2433
+			transfer_state = 958
+			add_state_core = 958
+			transfer_state = 1964
+			add_state_core = 1964
+		}
+		CHN={
+			transfer_state = 619
+			add_state_core = 619
+			transfer_state = 2432
+			add_state_core = 2432
+			transfer_state = 618
+			add_state_core = 618
+			transfer_state = 2399
+			add_state_core = 2399
+			transfer_state = 2430
+			add_state_core = 2430
+			transfer_state = 2431
+			add_state_core = 2431
+			transfer_state = 2428
+			add_state_core = 2428
+			transfer_state = 957
+			add_state_core = 957
+			transfer_state = 617
+			add_state_core = 617
+			XIN = {
+				every_unit_leader = {
+					set_nationality = CHN
+				}
+			}
+			annex_country = {
+				target = XIN
+				transfer_troops = yes
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = CHN.2
+				DAYS = 180
+			}
+			CHN = {
+				add_ideas = CHN_red_army
+				division_template = {
+					name = "Bubing shi"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 1 y = 2 }
+						artillery_brigade = { x = 2 y = 0 }
+						artillery_brigade = { x = 2 y = 1 }
+					}
+					support = {
+						engineer = { x = 0 y = 0 }
+						field_hospital = { x = 0 y = 1 }
+					}
+				}
+				division_template = {
+					name = "Qibing shi"
+					regiments = {
+						cavalry = { x = 0 y = 0 }
+						cavalry = { x = 0 y = 1 }
+						cavalry = { x = 1 y = 0 }
+						cavalry = { x = 1 y = 1 }
+						cavalry = { x = 1 y = 2 }
+					}
+					support = {
+						recon = { x = 0 y = 0 }
+						field_hospital = { x = 0 y = 1 }
+					}
+				}
+				every_owned_state = {
+					create_unit = {
+						division = "name = \"CHN Infantry Division\" division_template = \"Bubing shi\""
+						owner = CHN
+						count = 1
+					}
+				}
+				create_unit = {
+						division = "name = \"CHN Cavalry Division\" division_template = \"Qibing shi\""
+						owner = CHN
+						count = 3
+				}
+			}
+			ETR = {
+				add_ideas = ETR_wuhezhizhong
+				division_template = {
+					name = "ETR Minbing shi"
+					regiments = {
+						light_infantry = { x = 0 y = 0 }
+						light_infantry = { x = 0 y = 1 }
+						light_infantry = { x = 0 y = 2 }
+						light_infantry = { x = 1 y = 0 }
+					}
+					support = {
+					}
+				}
+				every_owned_state = {
+					create_unit = {
+						division = "name = \"Islamic Volumnteer Division\" division_template = \"ETR Minbing shi\""
+						owner = ETR
+						count = 1
+					}
+				}
+			}
+			CHN = {
+				declare_war_on = {
+					target = ETR
+					type = annex_everything
+				}
+			}
+		}
+	}
+}
+country_event = {
+	id = CHN.2
+	title = CHN.2.t
+	desc = CHN.2.d
+	is_triggered_only = yes
+
+	option = {
+		name = CHN.2.a
+		declare_war_on = {
+			target = TIB
+			type = annex_everything
+		}
+		country_event = {
+			id = CHN.3
+			DAYS = 180
+		}
+	}
+}
+
+country_event = {
+	id = CHN.3
+	title = CHN.3.t
+	desc = CHN.3.d
+	is_triggered_only = yes
+	option = {
+		name = CHN.3.a
+		country_event = {
+				id = CHN.4
+				DAYS = 180
+		}
+		declare_war_on = {
+			target = QIN
+			type = annex_everything
+		}
+	}
+}
+
+country_event = {
+	id = CHN.4
+	title = CHN.4.t
+	desc = CHN.4.d
+	is_triggered_only = yes
+	option = {
+		name = CHN.4.a
+		CHN = {
+			country_event = {
+				id = CHN.5
+				DAYS = 180
+			}
+			annex_country = {
+				target = XIK
+				transfer_troops = yes
+			}
+		}
+	}
+}
+
+country_event = {
+	id = CHN.5
+	title = CHN.5.t
+	desc = CHN.5.d
+	is_triggered_only = yes
+	option = {
+		name = CHN.5.a
+		YUN = {
+			leave_faction = yes
+			annex_country = {
+				target = GUX
+				transfer_troops = yes
+			}
+			GUX = {
+				every_unit_leader = {
+					set_nationality = YUN
+				}
+			}
+			#retire_character = YUN_lu_han
+			remove_idea = Sphere_Chinese_Warlord 
+			add_popularity = {
+				ideology = communist
+				popularity = 0.6
+			}
+			#promote_character = YUN_ye_jianying
+			set_cosmetic_tag = YUN_CHN
+			set_politics = {
+				ruling_party = communist
+			}
+			remove_all_ministers = yes
+			add_ideas = {
+				YUN_Jiang_Jingguo_hog
+				YUN_Long_Zehui_for
+				YUN_Sun_Liren_sec
+				#YUN_Wang_Shaoyuan_eco
+			}
+		}
+		event = {
+			id = CHN.6
+			days = 3
+		}
+	}
+}
+
+country_event = {
+	id = CHN.6
+	title = CHN.6.t	
+	desc = CHN.6.d
+	is_triggered_only = yes
+	option = {
+		name = CHN.6.a
+		CHN = {
+			annex_country = {
+				target = YUN
+				transfer_troops = yes
+			}
+			hidden_effect = {YUN = {
+				recruit_character = YUN_lu_han
+				every_unit_leader = {
+					set_nationality = CHN
+				}
+			}}
+		}
+		country_event = {
+				id = CHN.7
+				DAYS = 180
+		}
+	}
+}
+
+country_event = {
+	id = CHN.7
+	title = CHN.7.t
+	desc = CHN.7.d
+	is_triggered_only = yes
+
+	option = {
+		name = CHN.7.a
+		GUZ = {
+			leave_faction = yes
+		}
+		declare_war_on = {
+			target = GUZ
+			type = annex_everything
+		}
+		country_event = {
+			id = CHN.100
+			DAYS = 1
+		}
+	}
+}
+
+country_event = {
+	id = CHN.8
+	title = CHN.8.t
+	desc = CHN.8.d
+	is_triggered_only = yes
+
+	option = {
+		name = CHN.8.a
+		country_event = {
+				id = CHN.9
+				DAYS = 180
+			}
+		CHN = {
+			MEN = {
+				leave_faction = yes
+			}
+			declare_war_on = {
+				target = MEN
+				type = annex_everything
+			}
+		}
+	}
+}
+
+country_event = {
+	id = CHN.9
+	title = CHN.9.t
+	desc = CHN.9.d
+	is_triggered_only = yes
+	option = {
+		name = CHN.9.a
+		GAN = {
+				leave_faction = yes
+		}
+		CHN = {
+			declare_war_on = {
+				target = GAN
+				type = annex_everything
+			}
+		}
+		country_event = {
+				id = CHN.10
+				DAYS = 180
+		}
+	}
+}
+
+country_event = {
+	id = CHN.10
+	title = CHN.10.t
+	desc = CHN.10.d
+	is_triggered_only = yes
+	
+	option = {
+		name = CHN.10.a
+		CHN = {
+			annex_country = {
+				target = SHX
+				transfer_troops = yes
+			}
+			SHX = {
+				every_unit_leader = {	
+					set_nationality = CHN	
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = CHN.11
+	title = CHN.11.t
+	desc = CHN.11.d
+	is_triggered_only = yes
+
+	option = {
+		name = CHN.11.a
+		MAN = {
+				leave_faction = yes
+		}
+		CHI = {
+				leave_faction = yes
+		}
+		CHN = {
+			declare_war_on = {
+				target = CHI
+				type = annex_everything
+			}
+		}
+		CHN = {
+			declare_war_on = {
+				target = MEN
+				type = annex_everything
+			}
+		}
+		SOR = {
+			declare_war_on = {
+				target = CHI
+				type = annex_everything
+			}
+		}
+	SOR = {
+			declare_war_on = {
+				target = MEN
+				type = annex_everything
+			}
+		}
+	}
+}
+country_event = {#休止符
+	id = CHN.100
+	title = CHN.100.t
+	is_triggered_only = yes
+	desc = CHN.11.d
+	option = {
+		name = CHN.11.a
+	}
+}
+
+# ========================================
+# CHN_start 事件 1-10（边区政府开局）
+# ========================================
+country_event = {
+	id = CHN_start.1
+	title = CHN_start.1.t
+	desc = CHN_start.1.d
+	is_triggered_only = yes
+
+	option = {
+		name = CHN_start.1.a
+	}
+}
+
+country_event = {
+	id = CHN_start.2
+	title = CHN_start.2.t
+	desc = CHN_start.2.d
+	is_triggered_only = yes
+
+	option = {
+		name = CHN_start.2.a
+	}
+}
+
+country_event = {
+	id = CHN_start.3
+	title = CHN_start.3.t
+	desc = CHN_start.3.d
+	is_triggered_only = yes
+
+	option = {
+		name = CHN_start.3.a
+	}
+}
+
+country_event = {
+	id = CHN_start.4
+	title = CHN_start.4.t
+	desc = CHN_start.4.d
+	is_triggered_only = yes
+
+	option = {
+		name = CHN_start.4.a
+	}
+}
+
+country_event = {
+	id = CHN_start.5
+	title = CHN_start.5.t
+	desc = CHN_start.5.d
+	is_triggered_only = yes
+
+	option = {
+		name = CHN_start.5.a
+	}
+}
+
+country_event = {
+	id = CHN_start.6
+	title = CHN_start.6.t
+	desc = CHN_start.6.d
+	is_triggered_only = yes
+
+	option = {
+		name = CHN_start.6.a
+	}
+}
+
+country_event = {
+	id = CHN_start.7
+	title = CHN_start.7.t
+	desc = CHN_start.7.d
+	is_triggered_only = yes
+
+	option = {
+		name = CHN_start.7.a
+	}
+}
+
+country_event = {
+	id = CHN_start.8
+	title = CHN_start.8.t
+	desc = CHN_start.8.d
+	is_triggered_only = yes
+
+	option = {
+		name = CHN_start.8.a
+	}
+}
+
+country_event = {
+	id = CHN_start.9
+	title = CHN_start.9.t
+	desc = CHN_start.9.d
+	is_triggered_only = yes
+
+	option = {
+		name = CHN_start.9.a
+	}
+}
+
+country_event = {
+	id = CHN_start.10
+	title = CHN_start.10.t
+	desc = CHN_start.10.d
+	is_triggered_only = yes
+
+	option = {
+		name = CHN_start.10.a
+	}
+}

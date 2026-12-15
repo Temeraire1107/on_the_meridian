@@ -1,0 +1,46 @@
+### OTM 加载界面 · 背景选择列表用的缩略图
+### 游戏要求每张背景都有一张 GFX_<文件名>_small 的 sprite，否则选择列表里
+### 的缩略图会缺失（回退成别的图）。这里直接把原图复用为缩略图，由 UI 缩放。
+
+spriteTypes = {
+
+	spriteType = {
+		name = "GFX_001_small"
+		texturefile = "gfx/loadingscreens/001.dds"
+	}
+
+	spriteType = {
+		name = "GFX_002_small"
+		texturefile = "gfx/loadingscreens/002.dds"
+	}
+
+	spriteType = {
+		name = "GFX_003_small"
+		texturefile = "gfx/loadingscreens/003.dds"
+	}
+
+	spriteType = {
+		name = "GFX_004_small"
+		texturefile = "gfx/loadingscreens/004.dds"
+	}
+
+	spriteType = {
+		name = "GFX_005_small"
+		texturefile = "gfx/loadingscreens/005.dds"
+	}
+
+	spriteType = {
+		name = "GFX_006_small"
+		texturefile = "gfx/loadingscreens/006.dds"
+	}
+
+	spriteType = {
+		name = "GFX_007_small"
+		texturefile = "gfx/loadingscreens/007.dds"
+	}
+
+	spriteType = {
+		name = "GFX_mainmenu_small"
+		texturefile = "gfx/loadingscreens/mainmenu.dds"
+	}
+}

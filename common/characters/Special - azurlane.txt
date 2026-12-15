@@ -1,0 +1,406 @@
+characters = {
+	AL_temeraire = {
+		name = AL_temeraire
+		portraits = {
+			army = {
+				large = "gfx/leaders/OTM/al_temeraire.png"
+			}
+		}
+		corps_commander = {
+			desc = "Military_Temeraire"
+			traits = {
+				trait_reckless
+				ship_girl
+				waife_of_the_being_of_higher_demension
+			}
+			skill = 1
+			attack_skill = 2
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 1
+		}
+	}
+	AL_soviesky_soyuz = {
+		name = AL_soviesky_soyuz
+		portraits = {
+			army = {
+				large = "gfx/leaders/OTM/al_soviesky_soyuz.png"
+			}
+		}
+		field_marshal = {
+			desc = "Military_soviesky_soyuz"
+			traits = {
+				born_leader
+				ship_girl
+			}
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 1
+			logistics_skill = 1
+		}
+	}
+	AL_nelson = {
+		name = AL_nelson
+		portraits = {
+			army = {
+				large = "gfx/leaders/OTM/al_nelson.png"
+			}
+		}
+		corps_commander = {
+			traits = {
+				ship_girl
+			}
+			skill = 1
+			attack_skill = 2
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 1
+		}
+		navy_leader = {
+			skill = 2
+			attack_skill = 2
+			defense_skill = 1
+			maneuvering_skill = 2
+			coordination_skill = 1
+		}
+	}
+	AL_hood = {
+		name = AL_hood
+		portraits = {
+			army = {
+				large = "gfx/leaders/OTM/al_hood.png"
+			}
+		}
+		field_marshal = {
+			traits = {
+				born_leader
+				ship_girl
+			}
+			skill = 3
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 1
+		}
+	}
+	CHN_Skyline = {
+		name = CHN_Skyline
+		portraits = {
+			civilian = {small="gfx/leaders/OTM/minister_skyline.png"}
+		}
+		advisor = {
+			slot = head_of_government
+			idea_token = CHN_Skyline_hog
+			traits = {
+				head_of_government
+				hog_dove
+				hog_sergy
+				hog_porject_leader
+			}
+			ledger = civilian
+			cost = -1
+			can_be_fired = no
+			ai_will_do = { factor = 0 }
+		}
+	}
+	CHN_yeuzter = {
+		name = CHN_yeuzter
+		portraits = {
+			civilian = {small="gfx/leaders/OTM/minister_yeuzter.png"}
+		}
+		advisor = {
+			slot = foreign_minister
+			idea_token = CHN_yeuzter_for
+			traits = {
+				foreign_minister
+				eco_huashi
+				hog_wt
+			}
+			ledger = civilian
+			cost = -1
+			can_be_fired = no
+			ai_will_do = { factor = 0 }
+		}
+	}
+	CHN_nelson = {
+		name = CHN_nelson
+		portraits = {
+			civilian = {small="gfx/leaders/OTM/minister_nelson.png"}
+		}
+		advisor = {
+			slot = economy_minister
+			idea_token = CHN_nelson_eco
+			traits = {
+				economy_minister
+				eco_nelson
+				eco_wws
+			}
+			ledger = civilian
+			cost = -1
+			can_be_fired = no
+			ai_will_do = { factor = 0 }
+		}
+	}
+	CHN_yuyi= {
+		name = CHN_yuyi
+		portraits = {
+			civilian={small="gfx/leaders/OTM/minister_yuyi.png"}
+		}
+		advisor = {
+			slot = security_minister
+			idea_token = CHN_yuyi_def
+			traits = {
+				def_yuyi
+				sepcial_sociallism
+				hog_wt
+			}
+			ledger = civilian
+			cost = -1
+			can_be_fired = no
+			ai_will_do = { factor = 0 }
+		}
+	}
+	CHN_jihuaccp = {
+		name = CHN_jihuaccp
+		portraits = {
+			army = {
+				large = "gfx/leaders/OTM/chn_jihuaccp.png"
+			}
+			civilian={small="gfx/leaders/OTM/minister_jihuaccp.png"}
+		}
+		advisor={
+			slot = navy_chief 
+			idea_token = CHN_jihuaccp
+			traits = {
+				navy_capital_ship_3
+				def_jiahuaccp
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		navy_leader = {
+			skill = 2
+			attack_skill = 2
+			defense_skill = 1
+			maneuvering_skill = 2
+			coordination_skill = 1
+		}
+	}
+	CHN_maga_boss = {
+			name = "Maga老大"
+			protraits = {
+				civilian={small="gfx/leaders/OTM/minister_maga.png"}
+			}
+		advisor={
+			slot = army_chief 
+			idea_token = CHN_maga
+			traits = {
+				MAGA_carm_armored_spearhead_doctrine
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+	AL_soviesky_soyuz = {
+		name = AL_soviesky_soyuz
+		portraits = {
+			army = {
+				large = "gfx/leaders/OTM/al_soviesky_soyuz.png"
+			}
+		}
+		field_marshal = {
+			traits = {
+				born_leader
+				ship_girl
+			}
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 1
+			logistics_skill = 1
+		}
+	}
+	AL_Avrora = {
+		name = AL_Avrora
+		portraits = {
+			
+			army = {
+				large = "gfx/leaders/OTM/al_avrora.png"
+			}
+		}
+		field_marshal = {
+			desc = "Military_avrora"
+			traits = {
+				waife_of_the_being_of_higher_demension
+				born_leader
+				ship_girl
+			}
+			skill = 1
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 1
+			logistics_skill = 1
+		}
+	}
+	AL_chapayev = {
+		name = AL_chapayev
+		portraits = {
+			army = {
+				large = "gfx/leaders/OTM/al_chapayev.png"
+			}
+		}
+		corps_commander = {
+			traits = {
+				ship_girl
+				cavalry_officer
+			}
+			skill = 2
+			attack_skill = 3
+			defense_skill = 1
+			planning_skill = 2
+			logistics_skill = 2
+		}
+		
+	}
+	AL_tashkent = {
+		name = AL_tashkent
+		portraits = {
+			army = {
+				large = "gfx/leaders/OTM/al_tashkent.png"
+			}
+		}
+		corps_commander = {
+			traits = {
+				ship_girl
+				war_hero
+			}
+			skill = 1
+			attack_skill = 2
+			defence_skill = 1
+			planning_skill = 2
+			logistics_skill = 1
+		}
+		
+	}
+	AL_yatsen={
+		name = AL_yatsen
+		portraits = {
+			army = {
+				large = "gfx/leaders/OTM/al_yatsen.png"
+			}
+		}
+		field_marshal = {
+			traits = {
+				waife_of_the_being_of_higher_demension
+				born_leader
+				ship_girl
+			}
+			skill = 1
+			attack_skill = 2
+			defence_skill = 1
+			planning_skill = 2
+			logistics_skill = 1
+		}
+	}
+	AL_changchun={
+		name = AL_changchun
+		portraits = {
+			army = {
+				large = "gfx/leaders/OTM/al_changchun.png"
+			}
+		}
+		corps_commander = {
+			traits = {
+				waife_of_the_being_of_higher_demension
+				ship_girl
+			}
+			skill = 1
+			attack_skill = 1
+			defence_skill = 1
+			planning_skill = 1
+			logistics_skill = 1
+		}
+	}
+	AL_anshan={
+		name = AL_anshan
+		portraits = {
+			army = {
+				large = "gfx/leaders/OTM/al_anshan.png"
+			}
+		}
+		corps_commander = {
+			traits = {
+				born_leader
+				ship_girl
+			}
+			skill = 3
+			attack_skill = 2
+			defence_skill = 2
+			planning_skill = 3
+			logistics_skill = 2
+		}
+	}
+	AL_fushun={
+		name = AL_fushun
+		portraits = {
+			army = {
+				large = "gfx/leaders/OTM/al_fushun.png"
+			}
+		}
+		corps_commander = {
+			traits = {
+				trait_reckless
+				ship_girl
+			}
+			skill = 1
+			attack_skill = 2
+			defence_skill = 1
+			planning_skill = 1
+			logistics_skill = 1
+		}
+	}
+	AL_taiyuan ={
+		name = AL_taiyuan
+		portraits = {
+			army = {
+				large = "gfx/leaders/OTM/al_taiyuan.png"
+			}
+		}
+		corps_commander = {
+			traits = {
+				brilliant_strategist
+				ship_girl
+			}
+			skill = 2
+			attack_skill = 1
+			defence_skill = 1
+			planning_skill = 3
+			logistics_skill = 2
+		}
+	}
+	AL_harbin={
+		name=AL_harbin
+		portraits = {
+			army = {
+				large = "gfx/leaders/OTM/al_harbin.png"
+			}
+		}
+		field_marshal = {
+			traits = {
+				brilliant_strategist
+				ship_girl
+				offensive_doctrine
+			}
+			skill = 2
+			attack_skill = 3
+			defence_skill = 2
+			planning_skill = 1
+			logistics_skill = 1
+		}
+	}
+}

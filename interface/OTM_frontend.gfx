@@ -1,0 +1,11 @@
+### OTM 前端 logo
+### frontendmainview.gui 里引用了 GFX_frontend_tno_otm_logo，之前全仓没有定义，
+### 这个文件把 gfx/interface/logo_tno_otm.png 注册成该 sprite。
+
+spriteTypes = {
+
+	spriteType = {
+		name = "GFX_frontend_tno_otm_logo"
+		texturefile = "gfx/interface/logo_tno_otm.png"
+	}
+}

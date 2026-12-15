@@ -1,0 +1,126 @@
+--- TNO
++++ MOD
+@@ -248,7 +248,7 @@
+ 			name ="frontend_tno_logo"
+-			spriteType = "GFX_frontend_tno_logo"
+-			position = { x = -360 y = 66 }
++			spriteType = "GFX_frontend_tno_otm_logo"
++			position = { x = -300 y = 66 }
+ 			#show_position = { x = 0 y = 0 }
+-			pdx_tooltip = TNO_ugly_american_icon_tt
+-			pdx_tooltip_delayed = TNO_ugly_american_icon_tt_delayed
++			pdx_tooltip = otm_weigh_anchor
++			pdx_tooltip_delayed = TNO_otm_weigh_anchor_delayed
+ 		}
+@@ -405,3 +405,5 @@
+ 		name ="mainmenu_panel_bottom"
+-		position = { x=0 y =-32}
++		# TNO 原值是 y=-32，整条底栏贴着屏幕最下沿，三个按钮会落在 y≈H-57..H-21，
++		# 正好被 Windows 任务栏（约 48px）压住导致点不到；这里整体上移 100px。
++		position = { x=0 y =-132}
+ 		size = { width = 1100 height = 800 }
+@@ -410,2 +412,20 @@
+ 
++		positionType = {
++			name = "subscription_size"
++			position = { x = 320 y = 575 }
++		}
++
++		positionType = {
++			name = "version_label_subscription_position"
++			position = { x = 0 y = 539 }
++		}
++
++		# DLC 缺失警告图标。TNO 原版把它放在面板左下（@warn_icon_x y=8），本 mod
++		# 挪到按钮行上方，所以下面 TNO 那块 @warn_icon_x 已删除，只保留这一份。
++		iconType = {
++			name = "single_player_button_warn"
++			position = { x = 596 y = 379 }
++			spriteType = "GFX_missing_dlc_warning_sign"
++		}
++
+ 		#Pretty, pretty pictures
+@@ -421,3 +441,3 @@
+ 			spriteType = "GFX_fronticons_tooltip"
+-			pdx_tooltip = TNO_menupic_tooltip_1
++			pdx_tooltip = OTM_menupic_tooltip_1
+ 		}
+@@ -428,3 +448,3 @@
+ 			spriteType = "GFX_fronticons_tooltip"
+-			pdx_tooltip = TNO_menupic_tooltip_2
++			pdx_tooltip = OTM_menupic_tooltip_2
+ 		}
+@@ -435,3 +455,3 @@
+ 			spriteType = "GFX_fronticons_tooltip"
+-			pdx_tooltip = TNO_menupic_tooltip_3
++			pdx_tooltip = OTM_menupic_tooltip_3
+ 		}
+@@ -440,3 +460,3 @@
+ 			name ="version_label"
+-			position = { x = 575 y = -28 }
++			position = { x = 585 y = -28 }
+ 			textureFile = ""
+@@ -444,5 +464,5 @@
+ 			borderSize = {x = 0 y = 0}
+-			text = "V1.0.3"
++			text = "V0.2.0 美好前途"
+ 			format = right
+-			maxWidth = 425
++			maxWidth = 415
+ 			maxHeight = 20
+@@ -458,3 +478,3 @@
+ 			format = left
+-			maxWidth = 475
++			maxWidth = 600
+ 			maxHeight = 20
+@@ -478,5 +498,7 @@
+ 		######################################### Buttons at the bottom
++		# 2026-11-17: 单人/多人/退出 三个按钮整体右移 96px（96/409/716 -> 192/505/812）。
++		# 要再调就三个 x 同时加/减同一个数，保持间距一致（按钮不随上面的三张图移动）。
+ 		ButtonType = {
+ 			name = "single_player_button"
+-			position = { x = 96 y = 375 }
++			position = { x = 192 y = 375 }
+ 			quadTextureSprite ="GFX_main_lobby_button"
+@@ -486,2 +508,3 @@
+ 			oversound = ui_menu_over
++			shortcut = "RETURN"
+ 		}
+@@ -490,3 +513,3 @@
+ 			name = "multi_player_button"
+-			position = { x = 409 y = 375}
++			position = { x = 505 y = 375}
+ 			quadTextureSprite ="GFX_main_lobby_button"
+@@ -498,8 +521,3 @@
+ 
+-		@warn_icon_x = 378
+-		iconType = {
+-			name = "single_player_button_warn"
+-			position = { x = @warn_icon_x y = 8 }
+-			spriteType = "GFX_missing_dlc_warning_sign"
+-		}
++		# （TNO 原版这里还有 @warn_icon_x = 378 + 一个警告图标块，已挪到面板头部。）
+ 
+@@ -546,3 +564,3 @@
+ 			name = "career_profile_button"
+-			position = { x = 43 y = 98 }
++			position = { x = 43 y = 94 }
+ 			quadTextureSprite = "GFX_career_profile_icon"
+@@ -555,3 +573,3 @@
+ 			name = "nudge_button"
+-			position = { x = 1020 y = 0 }
++			position = { x = 43 y = 138 }
+ 			quadTextureSprite = "GFX_nudge_icon"
+@@ -575,3 +593,3 @@
+ 			name = "exit_button"
+-			position = { x = 716 y = 375 }
++			position = { x = 812 y = 375 }
+ 			quadTextureSprite ="GFX_main_lobby_button"
+@@ -594,2 +612,7 @@
+ 			position = { x = 0 y = 155 }
++		}
++
++		positionType = {
++			name = "subscription_position_without_social_gui"
++			position = { x = 0 y = 239 }
+ 		}

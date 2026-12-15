@@ -1,0 +1,406 @@
+focus_tree = {
+	id = KUZ_start_second_wrw
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = WRS
+		}
+	}
+	focus = {
+		id = KUZ_mobilize_the_country
+		icon = GFX_focus_RUS_soviet_men_marching
+		x = 10
+		y = 0
+		cost = 1
+		completion_reward = {
+			add_manpower = 1000
+			add_to_variable = { kuz_weekly_manpower = 0.1 }
+			add_to_variable = {kuz_conscription_factor = 0.25}
+		}
+	}
+	focus = {
+		id = KUZ_isolate_germany
+		icon = gfx_focus_generic_global_anti_fascism
+		x = 10
+		y = 1
+		cost = 2
+		prerequisite = {
+			focus = KUZ_mobilize_the_country
+		}
+		completion_reward = {
+			#country_event = { id = KUZ.wrw.2 days = 1 }
+			add_political_power = 100
+			add_war_support = 5
+		}
+	}
+	focus = {
+		id = KUZ_expand_the_army
+		icon = GFX_kuo_bin
+		x = 8
+		y = 1
+		cost = 3.5
+		prerequisite = {
+			focus = KUZ_mobilize_the_country
+		}
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = motorized_equipment
+				amount = 250
+			}
+			add_equipment_to_stockpile = {
+				type = MBT
+				amount = 100
+			}
+			add_equipment_to_stockpile = {
+				type = MBT_art
+				amount = 100
+			}
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 500
+			}
+			add_equipment_to_stockpile = {
+				type = IFV
+				amount = 250
+			}
+		}
+	}
+	focus = {
+		id = KUZ_unite_the_country
+		icon = GFX_focus_TYM_new_soviet_spirit
+		x = 2
+		y = 1
+		relative_position_id = KUZ_mobilize_the_country
+		cost = 2.5
+		prerequisite = {
+			focus = KUZ_mobilize_the_country
+		}
+		completion_reward = {
+			add_war_support = 0.2
+		}
+	}
+	focus = {
+		id = KUZ_attack_xindidao
+		icon = GFX_xin_di
+		x = 0
+		y = 1
+		relative_position_id = KUZ_isolate_germany
+		cost = 4
+		prerequisite = {
+			focus = KUZ_unite_the_country
+		}
+		prerequisite = {
+			focus = KUZ_expand_the_army
+		}
+		prerequisite = {
+			focus = KUZ_isolate_germany
+		}
+		completion_reward = {
+			WRS={
+				transfer_state = 2099
+				add_state_core = 2099
+			}
+		}
+	}
+	focus = {
+		id = KUZ_finish_what_stalin_leftoff
+		icon = gfx_focus_finish_stalin_leftoff
+		x = 0
+		y = 3
+		relative_position_id = KUZ_mobilize_the_country
+		cost = 4
+		prerequisite = {
+			focus = KUZ_attack_xindidao
+		}
+		available = {
+			date > 1973.6.23
+		}
+		completion_reward = {
+			declare_war_on = {
+				target = GER
+				type = annex_everything
+        	}
+			news_event = {id = RUS_news.97 days = 0}
+			load_focus_tree = KUZ_WRW
+		}
+	}
+}
+focus_tree={
+    id = KUZ_WRW
+    country = {
+        factor = 0
+        modifier = {
+            add = 10
+            tag = WRS
+        }
+    }
+    default = no
+    focus = {
+        id = KUZ_araise_great_country
+		icon = gfx_focus_qilai_weidadeguojia
+        x = 5
+        y = 0
+        cost = 3
+        completion_reward = {
+            country_event = { id = KUZ.wrw.4 days = 1 }
+			add_dynamic_modifier = {modifier = KUZ_wartime_buffs}
+        }
+    }
+    focus = {
+        id = KUZ_youjidui
+		icon = GFX_focus_RUS_rely_on_the_commissars
+        x = 5
+        y = 1
+        cost = 2.5
+        prerequisite = {
+            focus = KUZ_araise_great_country
+        }
+        bypass = {
+            MCW = { has_capitulated = yes }
+        }
+        completion_reward = {
+            division_template = {
+                name = "KUZ_Light_Infantry_Template"
+                division_names_group = WRS_ANB
+                regiments = {
+                    light_infantry = { x = 0 y = 0 }
+                    light_infantry = { x = 0 y = 1 }
+                    light_infantry = { x = 1 y = 0 }
+                    light_infantry = { x = 1 y = 1 }
+                }
+            }
+            MCW = {
+                random_controlled_state = {
+                    limit = { NOT = { is_owned_by = WRS } }
+                    save_event_target_as = partisan_target_state
+                }
+            }
+            WRS = { transfer_state = event_target:partisan_target_state }
+            event_target:partisan_target_state = {
+                set_state_controller_to = WRS
+                create_unit = {
+                    division = "name = \"Partisan Division 1\" division_template = \"KUZ_Light_Infantry_Template\" start_experience_factor = 0.8 start_equipment_factor = 1.0"
+                    owner = WRS
+                }
+            }
+            WRS = { transfer_state = event_target:partisan_target_state }
+            event_target:partisan_target_state_1 = {
+                set_state_controller_to = WRS
+                create_unit = {
+                    division = "name = \"Partisan Division 2\" division_template = \"KUZ_Light_Infantry_Template\" start_experience_factor = 0.8 start_equipment_factor = 1.0"
+                    owner = WRS
+                }
+            }
+            WRS = { transfer_state = event_target:partisan_target_state }
+            event_target:partisan_target_state_2 = {
+                set_state_controller_to = WRS
+                create_unit = {
+                    division = "name = \"Partisan Division 3\" division_template = \"KUZ_Light_Infantry_Template\" start_experience_factor = 0.8 start_equipment_factor = 1.0"
+                    owner = WRS
+                }
+            }
+        }
+    }
+    focus = {
+        id = KUZ_operation_bagration
+		icon = GFX_focus_operation_bagration
+        x = 0
+        y = 1
+        relative_position_id = KUZ_youjidui
+        cost = 4
+        prerequisite = {
+            focus = KUZ_youjidui
+        }
+		bypass = {
+            MCW = { has_capitulated = yes }
+        }
+        completion_reward = {
+            add_to_variable = { kuz_wartime_army_attack = 0.1 }
+            add_to_variable = { kuz_wartime_breakthrough = 0.15 }
+            add_to_variable = { kuz_wartime_planning_speed = 0.2 }
+            add_to_variable = { kuz_wartime_max_planning = 0.15 }
+            custom_effect_tooltip = KUZ_operation_bagration_puppet
+        }
+    }
+    focus = {
+        id = KUZ_increase_production
+		icon = GFX_focus_RUS_a_productive_union
+        x = -1
+        y = 1
+        relative_position_id = KUZ_operation_bagration
+        cost = 3.5
+        prerequisite = {
+            focus = KUZ_operation_bagration
+        }
+        completion_reward = {
+            add_to_variable = { kuz_wartime_factory_output = 0.15 }
+            add_to_variable = { kuz_wartime_efficiency_gain = 0.1 }
+            add_to_variable = { kuz_wartime_line_change = 0.2 }
+            add_to_variable = { kuz_wartime_building_speed = 0.1 }
+            custom_effect_tooltip = KUZ_increase_production_puppet
+        }
+    }
+    focus = {
+        id = KUZ_heal_the_wound
+		icon = gfx_focus_heal_the_wound
+		x = 1
+		y = 1
+		relative_position_id = KUZ_operation_bagration
+		cost = 3
+		prerequisite = {
+			focus = KUZ_operation_bagration
+		}
+		completion_reward = {
+			add_to_variable = { kuz_wartime_monthly_population = 0.1 }
+			add_to_variable = { kuz_wartime_stability_weekly = 0.005 }
+			add_to_variable = { kuz_wartime_war_support_weekly = 0.005 }
+			add_to_variable = { kuz_wartime_consumer_goods = -0.05 }
+			custom_effect_tooltip = KUZ_heal_the_wound_puppet
+		}
+    }
+	focus = {
+		id = KUZ_victory_at_last
+		icon = GFX_goal_stable_alliance
+		x = 0
+		y = 2
+		relative_position_id = KUZ_operation_bagration
+		cost = 3
+		available = {
+			GER = { has_capitulated = yes }
+		}
+		prerequisite = {
+			focus = KUZ_increase_production
+		}
+		prerequisite = {
+			focus = KUZ_heal_the_wound
+		}
+		completion_reward = {
+			country_event = { id = KUZ.wrw.3 days = 1 }
+			if = {
+				limit = {
+					AND = {
+						check_variable = {KUZ_reconstruction>100}
+						NOT ={
+							has_country_flag = TukhaCaptured
+						}
+					}
+				}
+				country_event = {id = KUZ_ending.2 days = 3}
+			}
+			else = {
+				if = {
+					limit = {
+						OR = {
+							check_variable = {KUZ_reconstruction<100}
+							has_country_flag = TukhaCaptured
+						}
+					}
+					country_event = {
+						id = KUZ_ending.1
+						days = 3
+					}
+				}
+			}
+		}
+    }
+	focus = {
+		id = KUZ_to_east
+		allow_branch = {
+			has_country_flag = version_0_2_0
+		}
+		x = 0
+		y = 1
+		relative_position_id = KUZ_victory_at_last
+		cost = 3
+		prerequisite = {
+			focus = KUZ_victory_at_last
+		}
+		completion_reward = {
+			country_event = {id = KUZ.superregional.7 days = 1}
+			news_event = {id = KUZ_wrw.5 days = 10} 
+		}
+	}
+	focus = {
+		id = KUZ_down_with_the_japs
+		allow_branch = {
+			has_country_flag = version_0_2_0
+		}
+		x = 0
+		y = 1
+		relative_position_id = KUZ_to_east
+		cost = 4
+		prerequisite = {
+			focus = KUZ_to_east
+		}
+		available = {
+			is_in_faction_with = CHN
+		}
+		completion_reward = {
+			declare_war_on = {
+				target = JAP
+				type = annex_everything
+			}
+		}
+	}
+	focus = {
+		id = KUZ_expose_japanese_atrocities
+		allow_branch = {
+			has_country_flag = version_0_2_0
+		}
+		x = -1
+		y = 1
+		relative_position_id = KUZ_down_with_the_japs
+		cost = 3
+		prerequisite = {
+			focus = KUZ_down_with_the_japs	
+		}
+		available = {
+			JAP = { has_capitulated = yes }
+		}
+		completion_reward = {
+			country_event = {id = KUZ.wrw.9 days = 1}
+		}       
+	}
+	focus = {
+		id = KUZ_trail_the_criminals
+		allow_branch = {
+			has_country_flag = version_0_2_0
+		}
+		x = 1
+		y = 1
+		relative_position_id = KUZ_down_with_the_japs
+		cost = 3
+		prerequisite = {
+			focus = KUZ_down_with_the_japs
+		}
+		available = {
+			JAP = { has_capitulated = yes }
+			has_country_flag = has_criminals
+		}
+		completion_reward = {
+			country_event = { id = KUZ.wrw.7 days = 7}
+			country_event = { id = KUZ.wrw.8 days = 14}
+		}
+	}
+	focus = {
+		id = KUZ_a_red_dawn
+		allow_branch = {
+			has_country_flag = version_0_2_0
+		}
+		icon = GFX_focus_RUS_ussr
+		x = 1
+		y = 1
+		relative_position_id = KUZ_expose_japanese_atrocities
+		cost = 2.5
+		prerequisite = {
+			focus = KUZ_expose_japanese_atrocities
+		}
+		prerequisite = {
+			focus = KUZ_trail_the_criminals
+		}
+		completion_reward = {
+			country_ending_screen = yes
+		}
+	}
+}

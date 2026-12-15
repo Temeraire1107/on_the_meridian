@@ -1,0 +1,97 @@
+OTM_debug_decisions = {
+	WRS_set_leader_kuznetsov = {
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision WRS_set_leader_kuznetsov"
+			retire_character = WRS_Alexander_Yegorov
+			promote_character = WRS_Nikolai_Kuznetsov
+			recruit_character = WRS_Mao_Anying
+			remove_all_ministers = yes
+			load_focus_tree = WRS_kuznetsov_warlord
+			add_ideas = {
+				WRS_Mao_hog
+				WRS_Nikolay_Ryzhkov_eco
+				WRS_cuikefu_sec
+				WRS_Andrey_Grechko_for
+			}
+		}
+	}
+	WRS_load_kuz_warlord = {
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision WRS_load_WRS_kuznetsov_warlord"
+			load_focus_tree = WRS_kuznetsov_warlord
+		}
+	}
+	WRS_load_KUZ_regional = {
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision WRS_load_WRS_Kuznetsov_Regional"
+			load_focus_tree = WRS_Kuznetsov_Regional
+		}
+	}
+	WRS_load_KUZ_superregional = {
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision WRS_Kuznetsov_superregional"
+			load_focus_tree = WRS_Kuznetsov_superregional
+		}
+	}
+	WRS_load_KUZ_prepare_2wrw = {
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision KUZ_start_second_wrw"
+			load_focus_tree = KUZ_start_second_wrw
+		}
+	}
+	WRS_load_KUZ_WRW = {
+		complete_effect = {
+			load_focus_tree = KUZ_WRW
+		}
+	}
+	WRS_load_KUZ_united = {
+		complete_effect = {
+			load_focus_tree = KUZ_after_reunion
+		}
+	}
+	WRS_test1 = {
+		complete_effect = {
+			add_to_variable = {KUZ_reconstruction=20}
+			country_event = {id = KUZ.xibixibi.10}
+			country_event = {id = KUZ.superregional.12 days=5}
+		}
+	}
+	WRS_test2 = {
+		complete_effect = {
+			activate_mission = tukhacoup_mission
+		}
+	}
+	WRS_test3 = {
+		complete_effect = {
+			add_to_variable = {KUZ_reconstruction=120}
+			#country_event = {id = KUZ.xibixibi.10}
+			country_event = {id = KUZ.superregional.12 days=1}
+		}
+	}
+	WRS_test4 = {
+		complete_effect = {
+			news_event = { id = KUZ_wrw.1 hours = 5}
+		}
+	}
+	help_me_please_comrade_kuznetsov = {
+		fire_only_once = yes
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision help_me_please_comrade_kuznetsov"
+			add_ideas = WRS_will_for_victory
+		}
+	}
+	to_serve_bvvd = {
+		fire_only_once = yes
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision to_serve_bvvd"
+			add_ideas = WRS_gaijin_superman
+		}
+	}
+	kongjian_liexi = {
+		fire_only_once = yes
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision kongjian_liexi"
+			country_event = {id=KUZ.100 DAYS=0}
+		}
+	}
+}

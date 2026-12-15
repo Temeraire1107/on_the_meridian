@@ -1,0 +1,43 @@
+ideas = {
+	country = {
+		KUZ_smuta_vanguard = {
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea KUZ_smuta_vanguard" }
+			allowed = {
+				always = no
+			}
+			cancel = { has_country_flag = RUS_cancel_all_ideas }
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = generic_global_communism
+			modifier = {
+				army_org_factor = 0.05
+				army_attack_factor = 0.05
+				war_support = 0.05
+				stability = 0.03
+				command_power_gain = 0.1
+			}
+		}
+
+		KUZ_smuta_veterans = {
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea KUZ_smuta_veterans" }
+			allowed = {
+				always = no
+			}
+			cancel = { has_country_flag = RUS_cancel_all_ideas }
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = WRS_veterans_of_the_long_war
+			modifier = {
+				army_org_factor = 0.05
+				army_attack_factor = 0.05
+				war_support = 0.05
+				stability = 0.03
+				command_power_gain = 0.1
+			}
+		}
+	}
+}

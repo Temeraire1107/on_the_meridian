@@ -1,0 +1,7 @@
+### FILE C:\Users\hyfan\.dsh\sessions\--C-Users-hyfan-Documents-deepseek-harness-default-workspace--\session-1fbc4bc2-efeb-472a-a56c-35de64f51ee8\session.v4.jsonl.zstd lines=1
+### FILE C:\Users\hyfan\.dsh\sessions\--C-Users-hyfan-Documents-deepseek-harness-default-workspace--\session-301cf530-447b-44d7-bd2c-96304f6717e0\session.v4.jsonl.zstd lines=1
+### FILE C:\Users\hyfan\.dsh\sessions\--C-Users-hyfan-Documents-deepseek-harness-default-workspace--\session-3afd0136-7185-4207-871b-7c813b54d5ce\session.v4.jsonl.zstd lines=1
+### FILE C:\Users\hyfan\.dsh\sessions\--C-Users-hyfan-Documents-deepseek-harness-default-workspace--\session-439ef393-3153-4e99-983e-e73c3a6f1cd2\session.v4.jsonl.zstd lines=1
+### FILE C:\Users\hyfan\.dsh\sessions\--C-Users-hyfan-Documents-deepseek-harness-default-workspace--\session-b359a068-ccfb-45a9-a3ce-94cea9facafd\session.v4.jsonl.zstd lines=1
+### FILE C:\Users\hyfan\.dsh\sessions\--C-Users-hyfan-Documents-deepseek-harness-default-workspace--\session-e1be2975-a950-41e2-9307-1a887a9b8f58\session.v4.jsonl.zstd lines=1
+### FILE C:\Users\hyfan\.dsh\sessions\--C-Users-hyfan-Documents-deepseek-harness-default-workspace--\session-fa914eb6-ea31-4c80-b199-e3340af52979\session.v4.jsonl.zstd lines=1

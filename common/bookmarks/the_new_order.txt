@@ -1,0 +1,38 @@
+bookmarks = {
+	bookmark = {
+		name = "THENEWORDER_NAME"
+		desc = "THENEWORDER_DESC"
+		date = 1962.1.1.1
+		picture = "GFX_select_date_1939"
+		default_country = "CHN"
+		sort_unplayed_first = no
+		default = yes
+
+		effect = {
+			randomize_weather = 12345 # <- Obligatory in every bookmark !
+			#123 = { rain_light = yes }
+		}
+
+		#### MAJORS ####
+		# ROW 1 MAJOR ##改为只有一个
+		"CHN" = {
+			history = "CHN_THENEWORDER_DESC"
+			ideology = communist
+		}
+		"WRS" = {
+			history = "WRS_THENEWORDER_DESC"
+			ideology = communist
+			ideas = {
+				RUS_terror_bombing
+				WRS_veterans_of_the_long_war
+				WRS_agricultural_insecurity
+			}
+			focuses = {
+				WRS_the_father_of_red_fleet
+				WRS_initial_enduring
+				WRS_food_security
+			}
+		}
+		
+	}
+}

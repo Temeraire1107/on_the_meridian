@@ -1,0 +1,54 @@
+OTM_CHN_plan_unlocked = {
+    tag = CHN
+    has_completed_focus = CHN_new_five_year_plan
+}
+
+OTM_CHN_plan_site = {
+    owns_state = 617
+    controls_state = 617
+}
+
+OTM_CHN_plan_available = {
+    OTM_CHN_plan_unlocked = yes
+    OTM_CHN_plan_site = yes
+    has_political_power > 39.99
+    NOT = { has_country_flag = OTM_CHN_busy }
+    NOT = { check_variable = { OTM_CHN_completed > 2 } }
+}
+
+OTM_CHN_space_roads = {
+    617 = { infrastructure < 10 }
+}
+
+OTM_CHN_space_power = {
+    617 = {
+        thermoelectric_plant < 4
+        free_building_slots = { building = thermoelectric_plant size > 0 include_locked = no }
+    }
+}
+
+OTM_CHN_can_industry = {
+    OTM_CHN_plan_available = yes
+}
+
+OTM_CHN_can_roads = {
+    OTM_CHN_plan_available = yes
+    NOT = { has_country_flag = OTM_CHN_done_roads }
+    OTM_CHN_space_roads = yes
+}
+
+OTM_CHN_can_power = {
+    OTM_CHN_plan_available = yes
+    NOT = { has_country_flag = OTM_CHN_done_power }
+    OTM_CHN_space_power = yes
+}
+
+OTM_CHN_can_steel = {
+    OTM_CHN_plan_available = yes
+    NOT = { has_country_flag = OTM_CHN_done_steel }
+}
+
+OTM_CHN_can_oil = {
+    OTM_CHN_plan_available = yes
+    NOT = { has_country_flag = OTM_CHN_done_oil }
+}

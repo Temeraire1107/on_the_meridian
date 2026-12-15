@@ -1,0 +1,375 @@
+focus_tree = {
+	id = KUZ_after_reunion
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = WRS
+		}
+	}
+	default = no
+	focus = {
+		id = KUZ_united_and_strong
+		icon = GFX_focus_TYM_new_soviet_spirit
+		cost = 2
+		x = 8
+		y = 0
+		completion_reward={
+			add_to_variable = {kuz_stab = 0.05}
+			add_to_variable = {kuz_misc_income_modifier = 1.5}
+			add_to_variable = {kuz_research_speed_factor = 0.2}
+			custom_effect_tooltip = KUZ_united_and_strong_puppet
+		}
+	}
+	focus = {
+		id = KUZ_new_constitution_1
+		icon = GFX_focus_RUS_soviet_institutions
+		x = -2
+		y = 1
+		cost = 2
+		relative_position_id = KUZ_united_and_strong
+		prerequisite = {
+			focus = KUZ_united_and_strong
+		}
+		completion_reward = {
+			#country_event = {id=kuz.united.1 days=1}
+			#add_war_support = 0.1
+			custom_effect_tooltip = KUZ_new_constitution_puppet
+		}
+	}
+#	focus = {
+#		id = KUZ_peoples_democratic#得修一下这个的逻辑
+#		icon = gfx_focus_generic_elections_socialist
+#		x = 0
+#		y = 1
+#		cost = 3
+#		relative_position_id = KUZ_new_constitution_1
+#		prerequisite ={
+#			focus = KUZ_new_constitution_1
+#		}
+#		completion_reward = {
+#			#add_ideas = KUZ_vkpb_idea
+#			if = {
+#				limit = {
+#					AND = {
+#						check_variable = {KUZ_reconstruction>100}
+#						NOT ={
+#							has_country_flag = TukhaCaptured
+#						}
+#					}
+#				}
+#				set_country_flag = KUZ_ideal
+#				country_event = {id = KUZ.united.9 days = 2}
+#			}
+#			else = {
+#				country_event = {id = KUZ.united.11 days = 2}
+#			}
+#		}
+#	}
+	focus = {
+		id = KUZ_suweiai_aiguozhuyi
+		icon = GFX_suweiai
+		cost = 2
+		x = -2
+		y = 1
+		relative_position_id = KUZ_new_constitution_1
+		prerequisite={
+			focus = KUZ_new_constitution_1
+		}
+		completion_reward = {
+			add_to_variable = {kuz_war_support=0.15}
+			custom_effect_tooltip = KUZ_suweiai_aiguozhuyi_puppet
+		}
+	}
+	focus = {
+		id = KUZ_war_agianst_corruption
+		icon = GFX_against_corruption
+		cost = 1
+		x = 0
+		y = 1
+		relative_position_id = KUZ_suweiai_aiguozhuyi
+		prerequisite = {
+			focus = KUZ_suweiai_aiguozhuyi
+		}
+		completion_reward = {
+			add_timed_idea = {idea = KUZ_fanfu days = 365}
+		}
+		hidden_effect = {
+			country_event = {id = KUZ.united.2 days = 366}
+		}
+	}
+	focus = {
+		id = KUZ_land_reform
+		icon = gfx_focus_for_the_bounty_of_the_land
+		x = 0
+		y = 1
+		relative_position_id = KUZ_vkpb_meeting
+		cost = 4
+		prerequisite={
+			
+			focus=KUZ_vkpb_meeting
+		}
+		completion_reward = {
+			every_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+			}
+		}
+	}
+	focus = {
+		id = KUZ_look_outwards
+		icon = GFX_focus_generic_socialism_first
+		x = 2
+		y = 1
+		relative_position_id = KUZ_united_and_strong
+		cost = 1
+		prerequisite = {
+			focus = KUZ_united_and_strong
+		}
+		completion_reward = {
+			add_political_power = 100
+			country_event = {id=KUZ.united.3 days = 1}
+		}
+	}
+	focus = {
+		id = KUZ_comerades_of_asia
+		icon = gfx_asian_comerade
+		x = 0
+		y = 1
+		relative_position_id = KUZ_look_outwards
+		cost = 3
+		prerequisite={
+			focus = KUZ_look_outwards
+		}
+		completion_reward = {
+			#我草我真的不知道放什么效果
+			CHN = {
+				country_event = {id = KUZ.united.8 days = 1}
+			}
+		}
+	}
+	focus = {
+		id = KUZ_visit_the_US
+		icon = GFX_focus_USA_america
+		x = 2
+		y = 1
+		relative_position_id = KUZ_look_outwards
+		cost = 3
+		prerequisite={
+			focus = KUZ_look_outwards
+		}
+		completion_reward = {
+			country_event ={id=KUZ.united.5 days=1}
+		}
+	}
+	focus = {
+		id = KUZ_kanglian#抗联
+		icon = gfx_kanglian
+		x = 1
+		y = 2
+		relative_position_id = KUZ_look_outwards
+		cost = 3
+		prerequisite={
+			focus = KUZ_visit_the_US
+		}
+		prerequisite={
+			focus = KUZ_comerades_of_asia
+		}
+		
+		completion_reward = {
+			country_event = {id=KUZ.united.6 days=1}
+		}
+	}
+	focus = {
+		id = KUZ_prepare_the_war
+		icon = gfx_prepare_the_war
+		cost = 3
+		x = -2
+		y = 4
+		relative_position_id = KUZ_united_and_strong
+		prerequisite = {
+			focus = KUZ_kanglian
+		}
+		prerequisite = {
+			focus = KUZ_land_reform
+		}
+		prerequisite = {
+			focus = KUZ_war_agianst_corruption
+		}
+		completion_reward = {
+			add_ideas = {KUZ_prepare_the_war_idea}
+				add_equipment_to_stockpile = {
+					type = infantry_equipment
+					amount = 2000
+				}
+				add_equipment_to_stockpile = {
+					type = artillery_equipment
+					amount = 500
+				}
+				add_equipment_to_stockpile = {
+					type = support_equipment
+					amount = 500
+				}
+				add_equipment_to_stockpile = {
+					type = anti_tank_equipment
+					amount = 300
+				}
+				add_equipment_to_stockpile = {
+					type = anti_air_equipment
+					amount = 300
+				}
+				add_equipment_to_stockpile = {
+					type = motorized_equipment
+					amount = 500
+				}
+		}
+	}
+	focus = {
+		id = KUZ_nkvd
+		icon = GFX_focus_IRK_zero_tolerance
+		x = 2
+		y = 4
+		relative_position_id = KUZ_united_and_strong
+		cost = 3
+		prerequisite = {
+			focus = KUZ_kanglian
+		}
+		prerequisite = {
+			focus = KUZ_land_reform
+		}
+		prerequisite = {
+			focus = KUZ_war_agianst_corruption
+		}
+		completion_reward = {
+			gain_random_agency_upgrade = yes
+			gain_random_agency_upgrade = yes
+			gain_random_agency_upgrade = yes
+		}
+	}
+	focus = {
+		id = KUZ_improve_workers_lives
+		icon = gfx_improve_workers_lives
+		x = 0
+		y = 1
+		relative_position_id = KUZ_nkvd
+		cost = 3
+		prerequisite = {
+			focus = KUZ_nkvd
+		}
+		completion_reward = {
+			#可变国家精神，生产效率
+			TNO_improve_industrial_expertise_med = yes
+			add_to_variable ={kuz_factory_efficiency=0.05}
+			add_to_variable ={kuz_gongchangchanliang = 0.15}
+			add_to_variable = {kuz_line_change_production=0.1}
+			add_to_variable={kuz_consumer_goods=0.05}
+			custom_effect_tooltip = KUZ_improve_workers_lives_puppet
+		}
+	}
+	focus = {
+		id = KUZ_my_address_is_ussr
+		x = -4
+		y = 0
+		icon = GFX_focus_infanstructure_expansion
+		cost = 3
+		relative_position_id = KUZ_improve_workers_lives
+		prerequisite = {
+			focus = KUZ_prepare_the_war
+		}
+		completion_reward = {
+			build_railway = {
+				level = 2
+				fallback = yes
+				start_province = 6124
+				target_province = 12683
+			}
+			every_controlled_state = {
+				add_extra_state_shared_building_slots = 2
+			}
+			every_controlled_state = {
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+			build_railway = {
+				level = 2
+				fallback = yes
+				start_province = 3338
+				target_province = 6124
+			}
+			build_railway = {
+				level = 2
+				fallback = yes
+				start_province = 11225
+				target_province = 6124
+			}
+			build_railway = {
+				level = 2
+				fallback = yes
+				start_province = 11225
+				target_province = 1821
+			}
+			build_railway = {
+				level = 2
+				fallback = yes
+				start_province = 1387
+				target_province = 1821
+			}
+			build_railway = {#在哪儿？在卡拉干达！
+				level = 2
+				fallback = yes
+				start_province = 6124
+				target_province = 4333
+			}
+			build_railway = {
+				level = 2
+				fallback = yes
+				start_province = 4333
+				target_province = 4224
+			}
+			build_railway = {
+				level = 2
+				fallback = yes
+				start_province = 11225
+				target_province = 1384
+			}
+		}
+	}
+	focus = {
+		id = KUZ_time_foward
+		icon = gfx_time_forward
+		x = 0
+		y = 6
+		relative_position_id = KUZ_united_and_strong
+		cost = 3
+		prerequisite = {
+			focus = KUZ_my_address_is_ussr
+		}
+		prerequisite = {
+			focus = KUZ_improve_workers_lives
+		}
+		completion_reward = {
+			country_event = {id=KUZ.united.10 days=0}
+			country_event = {id=KUZ.united.4 days=1}
+		}
+	}
+	focus = {
+		id  = KUZ_vkpb_meeting  #联共（布）代表大会
+		icon = GFX_focus_RUS_central_committee
+		x = 0
+		y = 2
+		relative_position_id = KUZ_united_and_strong
+		cost = 3
+		prerequisite = {
+			focus= KUZ_new_constitution_1
+		}
+		completion_reward = {
+			add_political_power = 50
+		}
+	}
+
+
+	
+	
+}

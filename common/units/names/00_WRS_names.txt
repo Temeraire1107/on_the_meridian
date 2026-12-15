@@ -1,0 +1,13 @@
+WRS = {
+	air_wing_names_template = AIR_WING_NAME_GER_FALLBACK
+
+	fighter_equipment = {
+		prefix = ""
+		generic = { "Gv. IAP" }
+		generic_pattern = AIR_WING_NAME_GER_GENERIC
+		unique = {
+			"1-y Gv. Krasnoznam. IAP “Normandiya”"
+			"32-y Gv. IAP"
+		}
+	}
+}

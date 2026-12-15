@@ -1,0 +1,94 @@
+########################################################################
+### SHE（盛世才）开局陆军 · 1962
+###
+### 编制：骑兵师 = 6 骑兵；民兵师 = 4 民兵（light_infantry）；步兵师 = 5 步兵（模板备用）
+### 部署：3 个骑兵师 + 2 个民兵师，集中在哈密（957）
+### 装备 0.75；经验 0.2，但骑兵第一师（老底子）给 0.70
+########################################################################
+
+division_template = {
+	name = "骑兵师"
+	regiments = {
+		cavalry = { x = 0 y = 0 }
+		cavalry = { x = 0 y = 1 }
+		cavalry = { x = 0 y = 2 }
+		cavalry = { x = 1 y = 0 }
+		cavalry = { x = 1 y = 1 }
+		cavalry = { x = 1 y = 2 }
+	}
+	support = {
+	}
+}
+
+division_template = {
+	name = "民兵师"
+	regiments = {
+		light_infantry = { x = 0 y = 0 }
+		light_infantry = { x = 0 y = 1 }
+		light_infantry = { x = 1 y = 0 }
+		light_infantry = { x = 1 y = 1 }
+	}
+	support = {
+	}
+}
+
+division_template = {
+	name = "步兵师"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+	}
+	support = {
+	}
+}
+
+units = {
+
+	division = {
+		name = "骑兵第一师"
+		location = 19420
+		division_template = "骑兵师"
+		start_experience_factor = 0.70
+		start_equipment_factor = 0.75
+		start_manpower_factor = 1
+	}
+
+	division = {
+		name = "骑兵第二师"
+		location = 1781
+		division_template = "骑兵师"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.75
+		start_manpower_factor = 1
+	}
+
+	division = {
+		name = "骑兵第三师"
+		location = 1838
+		division_template = "骑兵师"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.75
+		start_manpower_factor = 1
+	}
+
+	division = {
+		name = "民兵第一师"
+		location = 4704
+		division_template = "民兵师"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.75
+		start_manpower_factor = 1
+	}
+
+	division = {
+		name = "民兵第二师"
+		location = 4843
+		division_template = "民兵师"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.75
+		start_manpower_factor = 1
+	}
+}

@@ -1,0 +1,55 @@
+# Runs after TNO_Country_Info_Setup_on_actions.txt. Keep the country tab,
+# its expanded folders and the copy restored on tab switches in sync.
+on_actions = {
+    on_startup = {
+        effect = {
+            CHN = {
+                if = {
+                    limit = { NOT = { is_in_array = { array = CountryInfo_array_main value = 101 } } }
+                    add_to_array = { CountryInfo_array_main = 101 }
+                    add_to_array = { CountryInfo_array_main = 1 }
+                    add_to_array = { CountryInfo_array_main = 2 }
+                    add_to_array = { CountryInfo_folder_country_101 = 1 }
+                    add_to_array = { CountryInfo_folder_country_101 = 2 }
+
+                    add_to_array = { CountryInfo_array_main = 102 }
+                    add_to_array = { CountryInfo_array_main = 3 }
+                    add_to_array = { CountryInfo_array_main = 4 }
+                    add_to_array = { CountryInfo_folder_country_102 = 3 }
+                    add_to_array = { CountryInfo_folder_country_102 = 4 }
+
+                    add_to_array = { CountryInfo_array_main = 103 }
+                    add_to_array = { CountryInfo_array_main = 5 }
+                    add_to_array = { CountryInfo_array_main = 6 }
+                    add_to_array = { CountryInfo_folder_country_103 = 5 }
+                    add_to_array = { CountryInfo_folder_country_103 = 6 }
+
+                    # The fourth heading opens page 7 directly, with no child row.
+                    add_to_array = { CountryInfo_array_main = 104 }
+
+                    clear_array = CountryInfo_storage_array
+                    for_each_loop = {
+                        array = CountryInfo_array_main
+                        add_to_array = { CountryInfo_storage_array = v }
+                    }
+                }
+            }
+            WRS = {
+                # Today's folder: 4, 5, 7, 8, 6. Keep all three arrays in sync.
+                if = {
+                    limit = {
+                        check_variable = { CountryInfo_array_main^7 = 6 }
+                        check_variable = { CountryInfo_folder_country_102^2 = 6 }
+                        NOT = { is_in_array = { array = CountryInfo_array_main value = 7 } }
+                    }
+                    add_to_array = { array = CountryInfo_array_main value = 7 index = 7 }
+                    add_to_array = { array = CountryInfo_folder_country_102 value = 7 index = 2 }
+                    add_to_array = { array = CountryInfo_storage_array value = 7 index = 7 }
+                    add_to_array = { array = CountryInfo_array_main value = 8 index = 8 }
+                    add_to_array = { array = CountryInfo_folder_country_102 value = 8 index = 3 }
+                    add_to_array = { array = CountryInfo_storage_array value = 8 index = 8 }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,26 @@
+on_actions = {
+    on_daily_CHN = {
+        effect = {
+            CHN = {
+                # Transfer the old +1 without spending a second project slot.
+                if = {
+                    limit = { has_idea = OTM_CHN_restored_workshops }
+                    remove_ideas = OTM_CHN_restored_workshops
+                    clr_country_flag = OTM_CHN_done_industry
+                    OTM_CHN_add_plan_pu = yes
+                }
+                if = {
+                    limit = {
+                        has_country_flag = OTM_CHN_busy
+                        OTM_CHN_plan_site = yes
+                    }
+                    subtract_from_variable = { OTM_CHN_days = 1 }
+                    if = {
+                        limit = { check_variable = { OTM_CHN_days < 1 } }
+                        OTM_CHN_finish_project = yes
+                    }
+                }
+            }
+        }
+    }
+}

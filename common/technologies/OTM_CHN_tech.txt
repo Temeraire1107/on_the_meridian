@@ -1,0 +1,392 @@
+########################################################################
+### TNO: On the Meridian - CHN 专属科技
+###
+### 设计原则：
+###  1) 不新开科技分栏，全部插进 TNO 现有分栏的底部空档（y 坐标均在
+###     原 Tech 最大 y 之下），避免与本体科技撞位。
+###  2) 全部用 allow = { original_tag = CHN } 锁定，只有 CHN（及其后继
+###     tag）能研究；其他国家在科技树里看不到可研究状态。
+###  3) 装备不进 TNO 的通用线，而是单独定义 CHN 命名装备（见
+###     common/units/equipment/OTM_CHN_equipment.txt），由这里 enable。
+###  4) 年份 + 前置科技双重限制；CHN 内部用 path 串成线，跨文件前置
+###     用 allow 里的 has_tech 表达。
+########################################################################
+
+technologies = {
+
+	############################################################
+	### 工业线（industry_folder）
+	############################################################
+
+	# 1962 · 自力更生
+	CHN_self_reliance = {
+		allow = {
+			original_tag = CHN
+		}
+
+		production_factory_max_efficiency_factor = 0.05
+		production_factory_efficiency_gain_factor = 0.05
+		line_change_production_efficiency_factor = 0.05
+
+		path = {
+			leads_to_tech = CHN_third_front
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 1962
+
+		folder = {
+			name = industry_folder
+			position = { x = 0 y = 20 }
+		}
+
+		categories = {
+			industry
+		}
+
+		ai_will_do = {
+			factor = 80
+		}
+	}
+
+	# 1965 · 三线建设
+	CHN_third_front = {
+		allow = {
+			original_tag = CHN
+		}
+
+		production_speed_buildings_factor = 0.10
+		global_building_slots_factor = 0.10
+
+		path = {
+			leads_to_tech = CHN_peoples_industry
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2
+		start_year = 1965
+
+		folder = {
+			name = industry_folder
+			position = { x = 2 y = 20 }
+		}
+
+		categories = {
+			industry
+			construction_tech
+		}
+
+		ai_will_do = {
+			factor = 90
+		}
+	}
+
+	# 1966 · 大庆油田
+	CHN_daqing_oil = {
+		allow = {
+			original_tag = CHN
+			has_tech = CHN_self_reliance
+		}
+
+		production_oil_factor = 0.10
+		local_resources_factor = 0.05
+		industrial_capacity_factory = 0.03
+
+		research_cost = 2
+		start_year = 1966
+
+		folder = {
+			name = industry_folder
+			position = { x = 0 y = 22 }
+		}
+
+		categories = {
+			industry
+			excavation_tech
+		}
+
+		ai_will_do = {
+			factor = 70
+		}
+	}
+
+	# 1968 · 社队工业
+	CHN_peoples_industry = {
+		allow = {
+			original_tag = CHN
+			has_tech = CHN_third_front
+		}
+
+		production_factory_start_efficiency_factor = 0.05
+		production_factory_max_efficiency_factor = 0.03
+		consumer_goods_production_factor = -0.05
+
+		research_cost = 2
+		start_year = 1968
+
+		folder = {
+			name = industry_folder
+			position = { x = 2 y = 22 }
+		}
+
+		categories = {
+			industry
+		}
+
+		ai_will_do = {
+			factor = 60
+		}
+	}
+
+	# 1970 · 罗布泊工程（核）
+	CHN_lop_nur = {
+		allow = {
+			original_tag = CHN
+			has_tech = CHN_transistor
+		}
+
+		production_speed_nuclear_reactor_factor = 0.15
+		production_speed_missile_silo_factor = 0.10
+		research_speed_factor = 0.02
+
+		research_cost = 2.5
+		start_year = 1970
+
+		folder = {
+			name = industry_folder
+			position = { x = 0 y = 24 }
+		}
+
+		categories = {
+			industry
+			nuclear_tech
+		}
+
+		ai_will_do = {
+			factor = 40
+		}
+	}
+
+	############################################################
+	### 电子线（electronics_folder）
+	############################################################
+
+	# 1966 · 晶体管
+	CHN_transistor = {
+		allow = {
+			original_tag = CHN
+		}
+
+		research_speed_factor = 0.03
+		encryption = 0.05
+		decryption = 0.05
+
+		path = {
+			leads_to_tech = CHN_lop_nur
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 1966
+
+		folder = {
+			name = electronics_folder
+			position = { x = 0 y = 28 }
+		}
+
+		categories = {
+			electronics
+			computing_tech
+		}
+
+		ai_will_do = {
+			factor = 60
+		}
+	}
+
+	############################################################
+	### 陆军装备线（infantry_folder / artillery_folder）
+	############################################################
+
+	# 1962 · 56式枪族
+	CHN_type56_rifle = {
+		allow = {
+			original_tag = CHN
+			has_tech = infantry_weapons_3
+		}
+
+		enable_equipments = {
+			CHN_infantry_equipment_56
+		}
+
+		path = {
+			leads_to_tech = CHN_type56_rpg
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 1962
+
+		folder = {
+			name = infantry_folder
+			position = { x = 0 y = 54 }
+		}
+
+		categories = {
+			infantry_weapons
+		}
+
+		ai_will_do = {
+			factor = 90
+		}
+	}
+
+	# 1963 · 54式榴弹炮
+	CHN_type54_howitzer = {
+		allow = {
+			original_tag = CHN
+			has_tech = artillery_1950
+		}
+
+		enable_equipments = {
+			CHN_artillery_equipment_54
+		}
+
+		research_cost = 1.5
+		start_year = 1963
+
+		folder = {
+			name = artillery_folder
+			position = { x = 0 y = 36 }
+		}
+
+		categories = {
+			artillery
+		}
+
+		ai_will_do = {
+			factor = 80
+		}
+	}
+
+	# 1964 · 56式火箭筒
+	CHN_type56_rpg = {
+		allow = {
+			original_tag = CHN
+			has_tech = infantry_at
+		}
+
+		enable_equipments = {
+			CHN_anti_tank_equipment_56
+		}
+
+		research_cost = 1.5
+		start_year = 1964
+
+		folder = {
+			name = infantry_folder
+			position = { x = 2 y = 54 }
+		}
+
+		categories = {
+			infantry_weapons
+			infantry_anti_tank
+		}
+
+		ai_will_do = {
+			factor = 70
+		}
+	}
+
+	# 1964 · 58式高射机枪
+	CHN_type58_aa = {
+		allow = {
+			original_tag = CHN
+			has_tech = antiair_1950
+		}
+
+		enable_equipments = {
+			CHN_anti_air_equipment_58
+		}
+
+		research_cost = 1.5
+		start_year = 1964
+
+		folder = {
+			name = artillery_folder
+			position = { x = 2 y = 36 }
+		}
+
+		categories = {
+			anti_air_tech
+			artillery
+		}
+
+		ai_will_do = {
+			factor = 60
+		}
+	}
+
+	# 1963 · 人民战争
+	CHN_peoples_war = {
+		allow = {
+			original_tag = CHN
+		}
+
+		army_org_factor = 0.05
+		army_morale_factor = 0.05
+		land_reinforce_rate = 0.05
+		supply_consumption_factor = -0.03
+
+		research_cost = 2
+		start_year = 1963
+
+		folder = {
+			name = infantry_folder
+			position = { x = 4 y = 54 }
+		}
+
+		categories = {
+			infantry_weapons
+			special_forces_tech
+		}
+
+		ai_will_do = {
+			factor = 70
+		}
+	}
+
+	############################################################
+	### 空军线（air_techs_folder）
+	############################################################
+
+	# 1964 · 歼-6
+	CHN_j6_fighter = {
+		allow = {
+			original_tag = CHN
+			has_tech = fighter_1950
+		}
+
+		enable_equipments = {
+			CHN_fighter_equipment_j6
+		}
+
+		research_cost = 2
+		start_year = 1964
+
+		folder = {
+			name = air_techs_folder
+			position = { x = 0 y = 4 }
+		}
+
+		categories = {
+			fighter
+			jet_fighter
+		}
+
+		ai_will_do = {
+			factor = 50
+		}
+	}
+}

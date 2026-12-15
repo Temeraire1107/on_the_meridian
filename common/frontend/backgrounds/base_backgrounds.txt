@@ -1,0 +1,27 @@
+# OTM 加载界面图库
+# ------------------------------------------------------------------
+# 这个文件会【整份替换】TNO 的 common/frontend/backgrounds/base_backgrounds.txt，
+# 所以只要这个文件存在，加载时就不会再随机到 TNO 的图。
+# 键名 = gfx/loadingscreens/ 下的 .dds 文件名（不含 .dds 后缀）
+# 新增一张图：把图片丢进 gfx/loadingscreens/，再在下面对应加一行即可。
+# 注意：键名必须和文件名一致，且文件必须真的存在——写了却没有图，
+#       游戏会回退到默认背景（也就是"别人的图"）。
+# 每张图还需要 GFX_<键名>_small 的缩略图 sprite，否则背景选择列表里的
+# 缩略图会缺失；001-007 的缩略图在 interface/OTM_backgrounds.gfx 里。
+# ------------------------------------------------------------------
+# 2026-11-17: 删掉了下面这 5 条 TNO 键名，因为 gfx/loadingscreens/ 里
+#   对应的 5 个 dds 与 TNO 本体的文件逐字节相同（MD5 一致），
+#   等于把 TNO 原版加载图原样拿来轮播：
+#     load_prc_steppe_cavalry / load_russia_horse_soldier /
+#     load_russia_officer_orders / load_russia_red_navy /
+#     load_russia_soldiers_tank
+#   现在列表里只剩本 mod 自己的 7 张图。
+# ------------------------------------------------------------------
+
+001 = {}
+002 = {}
+003 = {}
+004 = {}
+005 = {}
+006 = {}
+007 = {}

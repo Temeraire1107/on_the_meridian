@@ -1,0 +1,140 @@
+defined_text = {
+    name = OTM_CHN_notice
+    text = {
+        trigger = { check_variable = { OTM_CHN_completed > 2 } }
+        localization_key = OTM_CHN_finished
+    }
+    text = {
+        trigger = { OTM_CHN_plan_site = no }
+        localization_key = OTM_CHN_paused
+    }
+    text = {
+        trigger = { has_country_flag = OTM_CHN_busy }
+        localization_key = OTM_CHN_remaining
+    }
+    text = {
+        trigger = { has_country_flag = OTM_CHN_refunded }
+        localization_key = OTM_CHN_refund_note
+    }
+    text = {
+        trigger = { NOT = { has_political_power > 39.99 } }
+        localization_key = OTM_CHN_low_pp
+    }
+    text = { localization_key = OTM_CHN_choose }
+}
+
+defined_text = {
+    name = OTM_CHN_status_industry
+    text = {
+        trigger = { has_country_flag = OTM_CHN_work_industry }
+        localization_key = OTM_CHN_active
+    }
+    text = {
+        trigger = {
+            check_variable = { OTM_CHN_completed > 2 }
+            check_variable = { OTM_CHN_plan_pus > 0 }
+        }
+        localization_key = OTM_CHN_done
+    }
+    text = {
+        trigger = { check_variable = { OTM_CHN_completed > 2 } }
+        localization_key = OTM_CHN_skipped
+    }
+    text = {
+        trigger = { OTM_CHN_can_industry = yes }
+        localization_key = OTM_CHN_start
+    }
+    text = { localization_key = OTM_CHN_locked }
+}
+
+defined_text = {
+    name = OTM_CHN_status_roads
+    text = {
+        trigger = { has_country_flag = OTM_CHN_done_roads }
+        localization_key = OTM_CHN_done
+    }
+    text = {
+        trigger = { has_country_flag = OTM_CHN_work_roads }
+        localization_key = OTM_CHN_active
+    }
+    text = {
+        trigger = { check_variable = { OTM_CHN_completed > 2 } }
+        localization_key = OTM_CHN_skipped
+    }
+    text = {
+        trigger = { OTM_CHN_space_roads = no }
+        localization_key = OTM_CHN_full
+    }
+    text = {
+        trigger = { OTM_CHN_can_roads = yes }
+        localization_key = OTM_CHN_start
+    }
+    text = { localization_key = OTM_CHN_locked }
+}
+
+defined_text = {
+    name = OTM_CHN_status_power
+    text = {
+        trigger = { has_country_flag = OTM_CHN_done_power }
+        localization_key = OTM_CHN_done
+    }
+    text = {
+        trigger = { has_country_flag = OTM_CHN_work_power }
+        localization_key = OTM_CHN_active
+    }
+    text = {
+        trigger = { check_variable = { OTM_CHN_completed > 2 } }
+        localization_key = OTM_CHN_skipped
+    }
+    text = {
+        trigger = { OTM_CHN_space_power = no }
+        localization_key = OTM_CHN_full
+    }
+    text = {
+        trigger = { OTM_CHN_can_power = yes }
+        localization_key = OTM_CHN_start
+    }
+    text = { localization_key = OTM_CHN_locked }
+}
+
+defined_text = {
+    name = OTM_CHN_status_steel
+    text = {
+        trigger = { has_country_flag = OTM_CHN_done_steel }
+        localization_key = OTM_CHN_done
+    }
+    text = {
+        trigger = { has_country_flag = OTM_CHN_work_steel }
+        localization_key = OTM_CHN_active
+    }
+    text = {
+        trigger = { check_variable = { OTM_CHN_completed > 2 } }
+        localization_key = OTM_CHN_skipped
+    }
+    text = {
+        trigger = { OTM_CHN_can_steel = yes }
+        localization_key = OTM_CHN_start
+    }
+    text = { localization_key = OTM_CHN_locked }
+}
+
+defined_text = {
+    name = OTM_CHN_status_oil
+    text = {
+        trigger = { has_country_flag = OTM_CHN_done_oil }
+        localization_key = OTM_CHN_done
+    }
+    text = {
+        trigger = { has_country_flag = OTM_CHN_work_oil }
+        localization_key = OTM_CHN_active
+    }
+    text = {
+        trigger = { check_variable = { OTM_CHN_completed > 2 } }
+        localization_key = OTM_CHN_skipped
+    }
+    text = {
+        trigger = { OTM_CHN_can_oil = yes }
+        localization_key = OTM_CHN_start
+    }
+    text = { localization_key = OTM_CHN_locked }
+}

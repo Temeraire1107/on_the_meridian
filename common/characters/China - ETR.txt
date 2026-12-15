@@ -1,0 +1,52 @@
+characters = {
+	ETR_Yusuf_Alptekin = {
+		name = ETR_Yusuf_Alptekin_name
+		#desc = "POLITICS_YUSUF_ALPTEKIN_DESC"
+		country_leader = {
+			expire = "1999.1.1"
+			ideology = despotism_personalistic_dictatorship_subtype
+			id = -1
+		}
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/ETR/Portrait_East_Turkestan_Isa_Yusuf_Alptekin.png"
+			}
+			army = {
+				large = "gfx/leaders/ETR/Portrait_East_Turkestan_Isa_Yusuf_Alptekin.png"
+			}
+		}
+	}
+	ETR_ma_chenxiang = {
+		name = ETR_ma_chenxiang
+		corps_commander = {
+			skill = 2
+			attack_skill = 2
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 2
+		}
+		portraits = {
+			army = {
+				large = "gfx/leaders/ETR/ma_chenxiang.png"
+			}
+		}
+	}
+	ETR_wusiman_silamu = {
+		name = ETR_wusiman_silamu
+		corps_commander = {
+			traits = {
+				cavalry_commander
+			}
+			skill = 3
+			attack_skill = 1
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 1
+		}
+		portraits = {
+			army = {
+				large = "gfx/leaders/ETR/wusiman_silamu.png"
+			}
+		}
+	}
+}

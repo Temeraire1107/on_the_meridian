@@ -1,0 +1,42 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_kuz_signing"
+		texturefile = "gfx/texticons/Sign_of_Nikolai_Kuznetsov.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_nelson_1"
+		texturefile = "gfx/texticons/nelson_1.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_nelson_2"
+		texturefile = "gfx/texticons/nelson_2.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_nelson_2"
+		texturefile = "gfx/texticons/nelson_2.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_kuz_normal"
+		texturefile = "gfx/texticons/kuz_normal_ending.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_kuz_vkpb"
+		texturefile = "gfx/texticons/kuz_vkpb_ending.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_kuz_xuanze"
+		texturefile = "gfx/texticons/kuz_country_selection.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_kuz_wrw"
+		texturefile = "gfx/event/news_event_RUS_russia_generic.png"
+		legacy_lazy_load = no
+	}
+}

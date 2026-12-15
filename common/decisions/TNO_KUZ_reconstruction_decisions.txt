@@ -1,0 +1,489 @@
+KUZ_reconstruction_decisions = {
+	tukhacoup_mission = {     
+		allowed = {
+			tag = WRS
+		}
+		available = {
+			always = no
+		}
+		activation = {                
+			always = no
+		}    
+		cancel_trigger = {
+			OR = {
+				check_variable = { KUZtukhacoup > 100 }
+				has_country_flag = KUZ_tukha_caught
+				has_country_flag = KUZ_tukha_caught_good#可能会改成scripted_effect
+				has_country_flag = TukhaCaptured
+			}
+		}
+		is_good = no 
+		days_mission_timeout = 10
+		selectable_mission = no
+		timeout_effect = {                      
+			add_to_variable = {KUZtukhacoup= 1}   
+			activate_mission = tukhacoup_mission
+		}       
+	}
+	KUZ_shei_gao_xiaodongzuo = {
+		cost = 30
+		days_remove = 70
+		fire_only_once = yes
+		allowed = {
+			tag = WRS
+		}
+		available = {
+			tag = WRS
+			check_variable = {KUZtukhacoup > 30}
+		}
+		visible = {
+			tag = WRS
+			check_variable = {KUZtukhacoup > 15}
+			has_country_flag = KUZ_finding
+		}
+		ai_will_do = {
+			factor = 99
+		}
+		remove_effect = {
+			set_country_flag = KUZ_found_you_cyka
+			add_to_variable = { KUZtukhacoup = -5 }
+			country_event = {id = KUZ.xibixibi.13 days = 1}
+		}
+
+	}
+	KUZ_contact_zhukov = {
+		allowed = {
+			tag = WRS
+		}
+		available = {
+			always = no
+		}
+		activation = {                
+			always = no
+		}    
+		cancel_trigger = {
+			always = no
+		}
+		is_good = yes 
+		days_mission_timeout = 3
+		selectable_mission = no
+		timeout_effect = {
+			set_country_flag = zhukov_supports_us
+			set_country_flag = KUZ_tukha_caught_good
+			random_list = {
+				60 = {
+					country_event = {id = KUZ.xibixibi.12 days = 0}
+				}
+				40 = {
+					country_event = {id = KUZ.xibixibi.0 days = 0}
+				}
+			}
+		}
+	}
+	KUZ_final_blow_1 = {
+		allowed = {
+			tag = WRS
+		}
+		available = {
+			always = no
+		}
+		activation = {                
+			always = no
+		}    
+		cancel_trigger = {
+			always = no
+		}
+		is_good = yes 
+		days_mission_timeout = 10
+		selectable_mission = no
+		timeout_effect = {                      
+			random_list = {
+					60 = {
+						country_event = {id = KUZ.xibixibi.12 days = 0}
+					}
+					40 = {
+						country_event = {id = KUZ.xibixibi.0 days = 0}
+					}
+				}
+				clr_country_flag = KUZ_found_you_cyka
+				clr_country_flag = zhukov_supports_us
+				set_country_flag = KUZ_tukha_caught_good
+		}
+	}
+	KUZ_final_blow_2 = {
+		allowed = {
+			tag = WRS
+		}
+		available = {
+			always = no
+		}
+		activation = {                
+			always = no
+		}    
+		cancel_trigger = {
+			always = no
+		}
+		is_good = yes 
+		days_mission_timeout = 10
+		selectable_mission = no
+		timeout_effect = {
+			country_event = {id = KUZ.xibixibi.0 days = 0}
+			clr_country_flag = KUZ_found_you_cyka
+			clr_country_flag = zhukov_supports_us
+			set_country_flag = KUZ_tukha_caught_good
+		}
+	}
+	KUZ_build_more_power_plants = {
+		cost = 10
+		days_remove = 60
+		fire_only_once = no
+		days_re_enable = 30
+		allowed = {
+			tag = WRS
+		}
+		available = {
+			tag = WRS
+		}
+		visible = {
+			tag = WRS
+			has_completed_focus = WRS_KUZ_incerase_electric_accessiblity
+		}
+		ai_will_do = {
+			factor = 99
+		}
+		modifier = {
+			civilian_factory_use = 5
+		}
+		remove_effect = {
+			add_to_variable = {KUZ_reconstruction= 1}  
+			random_list = {
+				80 = {  
+					random_owned_controlled_state = {
+						add_extra_state_shared_building_slots=1
+						add_building_construction = {
+							type = thermoelectric_plant
+							level = 1
+							instant_build = yes
+						}
+					}
+				}
+				10 = {  
+					random_owned_controlled_state = {
+						add_extra_state_shared_building_slots=2
+						add_building_construction = {
+							type = thermoelectric_plant
+							level = 2
+							instant_build = yes
+						}
+					}
+				}
+				10 = {  
+					random_owned_controlled_state = {
+						add_extra_state_shared_building_slots=3
+						add_building_construction = {
+							type = thermoelectric_plant
+							level = 3
+							instant_build = yes
+						}
+					}
+				}
+			}
+		}
+	}
+	KUZ_build_more_infanstucture = {
+		cost = 10
+		days_remove = 60
+		fire_only_once = no
+		days_re_enable = 30
+		allowed = {
+			tag = WRS
+		}
+		available = {
+			tag = WRS
+		}
+		visible = {
+			tag = WRS
+		}
+		ai_will_do = {
+			factor = 99
+		}
+		modifier = {
+			civilian_factory_use = 5
+		}
+		remove_effect = {
+			add_to_variable = {KUZ_reconstruction= 1}  
+			random_list = {
+				25 = {  
+					random_owned_controlled_state = {
+						add_extra_state_shared_building_slots=1
+						add_building_construction = {
+							type = infrastructure
+							level = 1
+							instant_build = yes
+						}
+					}
+				}
+				25 = {  
+					random_owned_controlled_state = {
+						add_extra_state_shared_building_slots=1
+						add_building_construction = {
+							type = schools
+							level = 1
+							instant_build = yes
+						}
+					}
+				}
+				25 = {  
+					random_owned_controlled_state = {
+						add_extra_state_shared_building_slots=1
+						add_building_construction = {
+							type = hospitals
+							level = 1
+							instant_build = yes
+						}
+					}
+				}
+				25 = {
+					random_owned_controlled_state = {
+						add_extra_state_shared_building_slots=1
+						add_building_construction = {
+							type = thermoelectric_plant
+							level = 1
+							instant_build = yes
+						}
+					}
+				}
+			}
+		}
+	}
+	KUZ_build_more_factories_first_five = {
+		cost = 10
+		days_remove = 20
+		fire_only_once = yes
+		allowed = {
+			tag = WRS
+		}
+		available = {
+			tag = WRS
+			has_completed_focus = WRS_KUZ_repair_old_factories
+		}
+		visible = {
+			tag = WRS
+		}
+		ai_will_do = {
+			factor = 100000
+		}
+		remove_effect = {
+			set_temp_variable = { pus_temp = 5 }
+			econ_pus_change = yes
+			update_economy_tab = yes
+			set_country_flag = kuz_first_five
+		}
+	}
+	
+	KUZ_build_more_factories = {
+		cost = 10
+		days_remove = 60
+		fire_only_once = no
+		days_re_enable = 30
+		allowed = {
+			tag = WRS
+		}
+		available = {
+			tag = WRS
+			has_country_flag = kuz_first_five
+		}
+		visible = {
+			tag = WRS
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		modifier = {
+			civilian_factory_use = 5
+		}
+		remove_effect = {
+			set_temp_variable = { pus_temp = 6 }
+			econ_pus_change = yes
+			update_economy_tab = yes
+		}
+	}
+	KUZ_build_more_civilian_factories = {
+		cost = 10
+		days_remove = 60
+		fire_only_once = no
+		days_re_enable = 30
+		allowed = {
+			tag = WRS
+		}
+		available = {
+			tag = WRS
+			has_country_flag = kuz_first_five
+		}
+		visible = {
+			tag = WRS
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		modifier = {
+			civilian_factory_use = 5
+		}
+		remove_effect = {
+			add_to_variable = {KUZ_reconstruction=1}
+			add_offsite_civilian_factory = 5
+		}
+	}
+	KUZ_build_more_dockyards = {
+		cost = 0
+		days_remove = 80
+		fire_only_once = yes
+		allowed = {
+			tag = WRS
+		}
+		available = {
+			tag = WRS
+			has_country_flag = kuz_first_five
+		}
+		visible = {
+			tag = WRS
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		modifier = {
+			civilian_factory_use = 5
+		}
+		remove_effect = {
+			214 = {
+				add_extra_state_shared_building_slots=3
+				add_building_construction = {
+					type = dockyard
+					level = 3
+					instant_build = yes
+				}
+			}
+		}
+	}
+	KUZ_find_iron_ores = {
+		cost = 10
+		days_remove = 60
+		fire_only_once = no
+		days_re_enable = 30
+		allowed = {
+			tag = WRS
+		}
+		available = {
+			tag = WRS
+		}
+		visible = {
+			tag = WRS
+			has_country_flag = kuz_first_five
+		}
+		ai_will_do = {
+			factor = 40
+		}
+		modifier = {
+			civilian_factory_use = 5
+		}
+		remove_effect = {
+			random_list = {
+				30 = {  
+					random_controlled_state = {
+						add_resource = {
+							type = steel
+							amount = 1
+						}
+					}
+				}
+				30 = {  
+					random_controlled_state = {
+						add_resource = {
+							type = steel
+							amount = 2
+						}
+					}
+				}
+				40 = {  
+					random_controlled_state = {
+						add_resource = {
+							type = steel
+							amount = 3
+						}
+					}
+				}
+			}
+		}
+	}
+	KUZ_find_oil = {
+		cost = 10
+		days_remove = 60
+		fire_only_once = no
+		days_re_enable = 30
+		allowed = {
+			tag = WRS
+		}
+		available = {
+			tag = WRS
+		}
+		visible = {
+			tag = WRS
+			has_country_flag = kuz_first_five
+		}
+		ai_will_do = {
+			factor = 40
+		}
+		remove_effect = {
+			random_list = {
+				50 = {  
+					random_controlled_state = {
+						add_resource = {
+							type = oil
+							amount = 5
+						}
+					}
+				}
+				50 = {  
+					random_controlled_state = {
+						add_resource = {
+							type = oil
+							amount = 8
+						}
+					}
+				}
+			}
+		}
+	}
+	KUZ_build_more_refinary_plants = {
+		cost = 10
+		days_remove = 180
+		fire_only_once = no
+		days_re_enable = 30
+		allowed = {
+			tag = WRS
+		}
+		available = {
+			tag = WRS
+		}
+		visible = {
+			tag = WRS
+			has_country_flag = kuz_first_five
+		}
+		ai_will_do = {
+			factor = 40
+		}
+		modifier = {
+			civilian_factory_use = 5
+		}
+		remove_effect = {
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots=1
+				add_building_construction = {
+						type = synthetic_refinery
+						level = 2
+						instant_build = yes
+				}
+			}
+		}
+	}
+}

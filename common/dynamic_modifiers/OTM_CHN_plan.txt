@@ -1,0 +1,5 @@
+# No icon: follow TNO's SAF_misc_stuff_hidden pattern.
+OTM_CHN_plan_industry = {
+    enable = { always = yes }
+    free_production_units_modifier = OTM_CHN_plan_pus
+}
