@@ -33,7 +33,6 @@ TNO_is_russian_nation_initialize = {
 				original_tag = ONG
 				original_tag = ORE
 				original_tag = PRM
-				original_tag = PRC
 				original_tag = SAM
 				original_tag = SBA
 				original_tag = SGV

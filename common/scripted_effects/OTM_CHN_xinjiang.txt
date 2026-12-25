@@ -1,0 +1,20 @@
+# Limit the settlement to the original Xinjiang states, even in a wider war.
+OTM_CHN_integrate_xinjiang = {
+	if = { limit = { NOT = { owns_state = 619 } } transfer_state = 619 }
+	if = { limit = { NOT = { owns_state = 958 } } transfer_state = 958 }
+	if = { limit = { NOT = { owns_state = 2431 } } transfer_state = 2431 }
+	if = { limit = { NOT = { owns_state = 2428 } } transfer_state = 2428 }
+	if = { limit = { NOT = { owns_state = 1964 } } transfer_state = 1964 }
+	if = { limit = { NOT = { owns_state = 957 } } transfer_state = 957 }
+	add_state_core = 617
+	add_state_core = 618
+	add_state_core = 2430
+	add_state_core = 2432
+	add_state_core = 2433
+	add_state_core = 619
+	add_state_core = 958
+	add_state_core = 2431
+	add_state_core = 2428
+	add_state_core = 1964
+	add_state_core = 957
+}

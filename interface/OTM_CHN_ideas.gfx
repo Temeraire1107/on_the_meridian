@@ -1,0 +1,6 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_idea_CHN_red_army"
+		texturefile = "gfx/interface/goals/CHN/SRC_Commune_wartime_Communist_Policy.dds"
+	}
+}

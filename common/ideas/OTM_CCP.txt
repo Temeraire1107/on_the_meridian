@@ -1,7 +1,7 @@
 ideas = {
 	country = {	
 		CHN_red_army = {
-			picture = WRS_veterans_of_the_long_war
+			picture = CHN_red_army
 			allowed = {
 				original_tag = CHN
 				always = no
@@ -11,7 +11,7 @@ ideas = {
 			}
 			removal_cost = -1
 			modifier = {
-				army_experience_gain = 0.10
+				experience_gain_army_factor = 0.10
 				army_attack_factor = 0.15
 				army_org_factor = 0.15
 				army_morale_factor = 0.15
@@ -77,6 +77,13 @@ ideas = {
 				training_time_factor = 0.05
 			}
 		}
+		CHN_one_party_rule = {
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				political_power_gain = 0.05
+			}
+		}
 		CHN_factory_efficiency = {
 			allowed = {
 				original_tag = CHN
@@ -101,7 +108,7 @@ ideas = {
 			}
 			removal_cost = -1
 			modifier = {
-				army_experience_gain = -0.10
+				experience_gain_army_factor = -0.10
 				army_attack_factor = -0.15
 				army_org_factor = -0.15
 				army_morale_factor = -0.15

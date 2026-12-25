@@ -6792,7 +6792,7 @@ focus_tree={
 				RUS_Smuta_ScriptedTrigger_OnlyOneContenderLeft = yes
 			}
 			completion_reward = {
-				RUS_Smuta_Disable
+				RUS_Smuta_Disable = yes
 				add_political_power = 100
 				add_ideas = WRS_front_victorious
 				country_event = {id=KUZ.5, days = 1}

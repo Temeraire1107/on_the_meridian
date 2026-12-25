@@ -1,0 +1,7 @@
+CHN_mongol_settlement_ready = {
+	country_exists = PRC
+	NOT = { has_war_with = PRC }
+	NOT = { has_war_with = MEN }
+	PRC = { NOT = { has_war_with = MEN } }
+	OR = { owns_state = 330 PRC = { owns_state = 330 } }
+}

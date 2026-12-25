@@ -1,0 +1,16 @@
+CHN_people_army = {
+	icon = GFX_idea_CHN_red_army
+	enable = { always = yes }
+	experience_gain_army_factor = 0.10
+	conscription_factor = 0.10
+	army_attack_factor = CHN_pla_combat
+	army_defence_factor = CHN_pla_combat
+	army_org_factor = CHN_pla_org
+	army_morale_factor = CHN_pla_recovery
+	planning_speed = CHN_pla_planning
+	land_reinforce_rate = CHN_pla_reinforce
+	training_time_army_factor = CHN_pla_training
+	supply_consumption_factor = CHN_pla_supply
+	army_artillery_attack_factor = CHN_pla_artillery
+	army_speed_factor = CHN_pla_speed
+}

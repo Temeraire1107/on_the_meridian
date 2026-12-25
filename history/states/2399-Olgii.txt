@@ -6,8 +6,8 @@ state = {
 		buildings = {
 			infrastructure = 1
 		}
-		owner = CHN
-		add_core_of = CHN
+		owner = PRC
+		add_core_of = PRC
 		add_claim_by = MEN
 
 		set_variable = { china_state_ref = 43 }

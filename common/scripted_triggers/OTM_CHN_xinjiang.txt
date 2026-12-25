@@ -1,0 +1,50 @@
+# Accept direct ownership or occupation after the original opponent capitulates.
+OTM_CHN_south_secured = {
+	controls_state = 619
+	controls_state = 958
+	controls_state = 2431
+	OR = {
+		AND = {
+			owns_state = 619
+			owns_state = 958
+			owns_state = 2431
+			owns_state = 2428
+			owns_state = 1964
+		}
+		AND = {
+			has_war_with = ETR
+			ETR = { has_capitulated = yes }
+			OR = { owns_state = 619 ETR = { owns_state = 619 } }
+			OR = { owns_state = 958 ETR = { owns_state = 958 } }
+			OR = { owns_state = 2431 ETR = { owns_state = 2431 } }
+			OR = { owns_state = 2428 ETR = { owns_state = 2428 } }
+			OR = { owns_state = 1964 ETR = { owns_state = 1964 } }
+		}
+	}
+}
+
+OTM_CHN_hami_secured = {
+	controls_state = 957
+	OR = {
+		owns_state = 957
+		AND = {
+			has_war_with = SHE
+			SHE = { owns_state = 957 has_capitulated = yes }
+		}
+	}
+}
+
+OTM_CHN_xinjiang_secured = {
+	owns_state = 617
+	controls_state = 617
+	owns_state = 618
+	controls_state = 618
+	owns_state = 2430
+	controls_state = 2430
+	owns_state = 2432
+	controls_state = 2432
+	owns_state = 2433
+	controls_state = 2433
+	OTM_CHN_south_secured = yes
+	OTM_CHN_hami_secured = yes
+}

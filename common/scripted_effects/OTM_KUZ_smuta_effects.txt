@@ -3,7 +3,16 @@
 # Called from WRS_Admiral_Kuznetsov (the first focus of WRS_kuznetsov_warlord).
 
 OTM_KUZ_smuta_package = {
-	add_ideas = KUZ_smuta_vanguard
+	hidden_effect = { add_ideas = KUZ_smuta_vanguard }
+	if = {
+		limit = { NOT = { has_country_flag = OTM_KUZ_reserves_issued } }
+		set_country_flag = OTM_KUZ_reserves_issued
+		add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 5000 producer = WRS }
+		add_equipment_to_stockpile = { type = artillery_equipment_2 amount = 600 producer = WRS }
+		add_equipment_to_stockpile = { type = support_equipment_1 amount = 300 producer = WRS }
+		add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 300 producer = WRS }
+		add_manpower = 15000
+	}
 	add_ideas = KUZ_smuta_veterans
 
 	division_template = {
@@ -108,5 +117,25 @@ OTM_KUZ_spawn_smuta_div_7 = {
 		division = "name = \"7-ya Udarnaya Strelkovaya Diviziya\" division_template = \"OTM_Smuta_Strelkovaya_Diviziya\" start_experience_factor = 0.8 start_equipment_factor = 1.0 start_manpower_factor = 1"
 		owner = ROOT
 		prioritize_location = 3338
+	}
+}
+
+OTM_KUZ_check_samara_war = {
+	if = {
+		limit = {
+			tag = WRS
+			has_country_flag = RUS_Smuta_Enabled
+			has_idea = KUZ_smuta_vanguard
+			NOT = { has_country_flag = RUS_cancel_all_ideas }
+			country_exists = SAM
+			has_war_with = SAM
+			NOT = { has_idea = KUZ_smuta_settle_scores }
+		}
+		add_ideas = KUZ_smuta_settle_scores
+		if = {
+			limit = { NOT = { has_country_flag = OTM_KUZ_samara_event_seen } }
+			set_country_flag = OTM_KUZ_samara_event_seen
+			country_event = { id = OTMKUZSmuta.1 }
+		}
 	}
 }

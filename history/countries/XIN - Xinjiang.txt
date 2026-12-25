@@ -15,10 +15,7 @@ recruit_character = XIN_power_vacuum
 
 set_variable = { chi_influence = 0 }
 
-country_event = {
-	id = CHN.0
-	days = 800
-}
+# Xinjiang is divided in state history. The old day-800 split would undo unification.
 set_technology = {
 	basic_train = 1
 

@@ -1,0 +1,116 @@
+# CHN scope. Only settle land held by either signatory.
+CHN_mongol_settlement = {
+	if = {
+		limit = { has_country_flag = CHN_mongolia_independent }
+		every_owned_state = {
+			limit = { OR = { state = 329 state = 330 state = 814 state = 815 state = 2399 state = 2400 state = 2401 state = 2402 state = 2403 state = 2404 state = 2405 } }
+			add_core_of = PRC
+			transfer_state_to = PRC
+		}
+		PRC = {
+			every_owned_state = {
+				limit = { OR = { state = 329 state = 330 state = 814 state = 815 state = 2399 state = 2400 state = 2401 state = 2402 state = 2403 state = 2404 state = 2405 } }
+				add_core_of = PRC
+			}
+			every_owned_state = {
+				limit = { OR = { state = 2406 state = 2407 state = 2408 state = 2409 state = 2422 state = 612 state = 616 state = 621 state = 955 } }
+				transfer_state_to = CHN
+			}
+		}
+	}
+	else = {
+		330 = { if = { limit = { OR = { is_owned_by = CHN is_owned_by = PRC } } add_core_of = CHN } }
+		814 = { if = { limit = { OR = { is_owned_by = CHN is_owned_by = PRC } } add_core_of = CHN } }
+		815 = { if = { limit = { OR = { is_owned_by = CHN is_owned_by = PRC } } add_core_of = CHN } }
+		2399 = { if = { limit = { OR = { is_owned_by = CHN is_owned_by = PRC } } add_core_of = CHN } }
+		2400 = { if = { limit = { OR = { is_owned_by = CHN is_owned_by = PRC } } add_core_of = CHN } }
+		2401 = { if = { limit = { OR = { is_owned_by = CHN is_owned_by = PRC } } add_core_of = CHN } }
+		2402 = { if = { limit = { OR = { is_owned_by = CHN is_owned_by = PRC } } add_core_of = CHN } }
+		2403 = { if = { limit = { OR = { is_owned_by = CHN is_owned_by = PRC } } add_core_of = CHN } }
+		2404 = { if = { limit = { OR = { is_owned_by = CHN is_owned_by = PRC } } add_core_of = CHN } }
+		2405 = { if = { limit = { OR = { is_owned_by = CHN is_owned_by = PRC } } add_core_of = CHN } }
+	}
+	PRC = {
+		if = {
+			limit = { has_character = PRC_Jamiyangiin_Lkhagvasuren }
+			PRC_Jamiyangiin_Lkhagvasuren = {
+				set_portraits = { civilian = { large = "gfx/leaders/PRC/Portrait_PRC_Jamiyangiin_Lkhagvasuren.png" } }
+			}
+			add_country_leader_role = {
+				character = PRC_Jamiyangiin_Lkhagvasuren
+				country_leader = { ideology = communist_bolshevism_subtype expire = "1999.1.1" }
+				promote_leader = yes
+			}
+			if = {
+				limit = { has_character = PRC_Aleksandr_Vasilevsky }
+				remove_country_leader_role = { character = PRC_Aleksandr_Vasilevsky ideology = communist_bolshevism_subtype }
+			}
+		}
+	}
+}
+
+CHN_mongol_officers_to_china = {
+	if = {
+		limit = { has_character = PRC_Aleksandr_Vasilevsky }
+		PRC_Aleksandr_Vasilevsky = { set_nationality = CHN }
+	}
+	if = {
+		limit = { has_character = PRC_Grigory_Shtern }
+		PRC_Grigory_Shtern = { set_nationality = CHN }
+	}
+	if = {
+		limit = { has_character = PRC_Issa_Pliev }
+		PRC_Issa_Pliev = { set_nationality = CHN }
+	}
+	if = {
+		limit = { has_character = PRC_Pavel_Batitsky }
+		PRC_Pavel_Batitsky = { set_nationality = CHN }
+	}
+	if = {
+		limit = { has_character = PRC_Leonid_Brezhnev }
+		PRC_Leonid_Brezhnev = { set_nationality = CHN }
+	}
+	if = {
+		limit = { has_character = PRC_Alexander_Oskin }
+		PRC_Alexander_Oskin = { set_nationality = CHN }
+	}
+	if = {
+		limit = { has_character = PRC_Batyn_Dorzh }
+		PRC_Batyn_Dorzh = { set_nationality = CHN }
+	}
+	if = {
+		limit = { has_character = PRC_Butochiyn_Tsog }
+		PRC_Butochiyn_Tsog = { set_nationality = CHN }
+	}
+	if = {
+		limit = { has_character = PRC_Lodongiin_Dandar }
+		PRC_Lodongiin_Dandar = { set_nationality = CHN }
+	}
+}
+
+CHN_soviet_officers_home = {
+	if = {
+		limit = { has_character = PRC_Aleksandr_Vasilevsky }
+		PRC_Aleksandr_Vasilevsky = { set_nationality = WRS }
+	}
+	if = {
+		limit = { has_character = PRC_Grigory_Shtern }
+		PRC_Grigory_Shtern = { set_nationality = WRS }
+	}
+	if = {
+		limit = { has_character = PRC_Issa_Pliev }
+		PRC_Issa_Pliev = { set_nationality = WRS }
+	}
+	if = {
+		limit = { has_character = PRC_Pavel_Batitsky }
+		PRC_Pavel_Batitsky = { set_nationality = WRS }
+	}
+	if = {
+		limit = { has_character = PRC_Leonid_Brezhnev }
+		PRC_Leonid_Brezhnev = { set_nationality = WRS }
+	}
+	if = {
+		limit = { has_character = PRC_Alexander_Oskin }
+		PRC_Alexander_Oskin = { set_nationality = WRS }
+	}
+}

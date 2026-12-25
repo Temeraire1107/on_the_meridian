@@ -1,0 +1,41 @@
+global_debug_decisions = {
+	OTM_CHN_preview_stage_two = {
+		allowed = { original_tag = CHN }
+		visible = { tag = CHN NOT = { has_country_flag = hide_debug_decisions } }
+		days_re_enable = 0
+		icon = generic_political_discourse
+		cost = 0
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			clr_country_flag = OTM_CHN_preview_postwar
+			load_focus_tree = { tree = CHN_stage_two keep_completed = yes }
+			mark_focus_tree_layout_dirty = yes
+		}
+	}
+	OTM_CHN_preview_transition = {
+		allowed = { original_tag = CHN }
+		visible = { tag = CHN NOT = { has_country_flag = hide_debug_decisions } }
+		days_re_enable = 0
+		icon = generic_political_discourse
+		cost = 0
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			set_country_flag = OTM_CHN_preview_postwar
+			load_focus_tree = { tree = CHN_focus_tree keep_completed = yes }
+			mark_focus_tree_layout_dirty = yes
+		}
+	}
+	OTM_CHN_preview_stage_one = {
+		allowed = { original_tag = CHN }
+		visible = { tag = CHN NOT = { has_country_flag = hide_debug_decisions } }
+		days_re_enable = 0
+		icon = generic_political_discourse
+		cost = 0
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			clr_country_flag = OTM_CHN_preview_postwar
+			load_focus_tree = { tree = CHN_focus_tree keep_completed = yes }
+			mark_focus_tree_layout_dirty = yes
+		}
+	}
+}

@@ -1260,7 +1260,6 @@ country_event = {
 			}
 			MEN = {
 				transfer_state = 330
-				transfer_state = 814
 				set_politics = {
 					ruling_party = communist
 				}

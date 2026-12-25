@@ -1,0 +1,13 @@
+on_actions = {
+	on_war = {
+		effect = {
+			WRS = { OTM_KUZ_check_samara_war = yes }
+		}
+	}
+	# Covers later entry into an existing war and saves already at war.
+	on_daily_WRS = {
+		effect = {
+			WRS = { OTM_KUZ_check_samara_war = yes }
+		}
+	}
+}

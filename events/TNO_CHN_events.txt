@@ -14,8 +14,6 @@ country_event = {
 			add_state_core = 2432
 			transfer_state = 618
 			add_state_core = 618
-			transfer_state = 2399
-			add_state_core = 2399
 			transfer_state = 2430
 			add_state_core = 2430
 		}
@@ -88,8 +86,6 @@ country_event = {
 			add_state_core = 2432
 			transfer_state = 618
 			add_state_core = 618
-			transfer_state = 2399
-			add_state_core = 2399
 			transfer_state = 2430
 			add_state_core = 2430
 			transfer_state = 2431
@@ -531,7 +527,14 @@ country_event = {
 	id = CHN_start.7
 	title = CHN_start.7.t
 	desc = CHN_start.7.d
-	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		tag = CHN
+		has_completed_focus = CHN_nanjiang_feihuan
+		NOT = { has_country_flag = CHN_xinjiang_unified }
+		OTM_CHN_south_secured = yes
+	}
+	mean_time_to_happen = { days = 1 }
 
 	option = {
 		name = CHN_start.7.a
@@ -553,7 +556,14 @@ country_event = {
 	id = CHN_start.9
 	title = CHN_start.9.t
 	desc = CHN_start.9.d
-	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		tag = CHN
+		has_completed_focus = CHN_daducaizhe
+		NOT = { has_country_flag = CHN_xinjiang_unified }
+		OTM_CHN_hami_secured = yes
+	}
+	mean_time_to_happen = { days = 1 }
 
 	option = {
 		name = CHN_start.9.a
@@ -568,5 +578,11 @@ country_event = {
 
 	option = {
 		name = CHN_start.10.a
+		if = {
+			limit = { tag = CHN has_country_flag = CHN_xinjiang_unified }
+			set_country_flag = CHN_postwar_conference
+			mark_focus_tree_layout_dirty = yes
+			custom_effect_tooltip = CHN_postwar_conference_tt
+		}
 	}
 }

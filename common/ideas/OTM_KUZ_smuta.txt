@@ -1,5 +1,5 @@
 ideas = {
-	country = {
+	hidden_ideas = {
 		KUZ_smuta_vanguard = {
 			on_add = { log = "[GetDateText]: [Root.GetName]: add idea KUZ_smuta_vanguard" }
 			allowed = {
@@ -17,6 +17,33 @@ ideas = {
 				war_support = 0.05
 				stability = 0.03
 				command_power_gain = 0.1
+			}
+		}
+
+	}
+
+	country = {
+		KUZ_smuta_settle_scores = {
+			allowed = { always = no }
+			removal_cost = -1
+			picture = WRS_veterans_of_the_long_war
+			cancel = {
+				OR = {
+					has_country_flag = RUS_cancel_all_ideas
+					NOT = { has_country_flag = RUS_Smuta_Enabled }
+					NOT = { has_war_with = SAM }
+					NOT = { country_exists = SAM }
+				}
+			}
+			targeted_modifier = {
+				tag = SAM
+				attack_bonus_against = 0.25
+				defense_bonus_against = 0.15
+			}
+			modifier = {
+				army_morale_factor = 0.15
+				land_reinforce_rate = 0.05
+				war_support = 0.10
 			}
 		}
 

@@ -1,4 +1,32 @@
 SpriteTypes = {
+	SpriteType = {
+		name = "GFX_focus_CHN_xue_man_gong"
+		texturefile = "gfx/interface/goals/CHN/xuemangong.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_CHN_chongzu_menggu_zhibu"
+		texturefile = "gfx/interface/goals/CHN/mobeipengyou.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_CHN_tongyi_jundui_zhihui"
+		texturefile = "gfx/interface/goals/CHN/junwei.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_CHN_zhiding_weilai_jihua"
+		texturefile = "gfx/interface/goals/CHN/The_Eighth_Congress_of_the_Communist_Party_of_China.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_CHN_new_five_year_plan"
+		texturefile = "gfx/interface/goals/CHN/Sorting_out_the_economy_of_base_areas.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_CHN_dongyuan_mingzhong"
+		texturefile = "gfx/interface/goals/CHN/GFX_goal_SRC_look_forward.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_CHN_kaishi_xingdong"
+		texturefile = "gfx/interface/goals/CHN/GFX_goal_Take_care_of_your_head.dds"
+	}
 
 	### Generic Focus Icons ###
 	SpriteType = {

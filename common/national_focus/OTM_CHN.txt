@@ -15,6 +15,7 @@ focus_tree = {
 	# ========================================
 	focus = {
 		id = CHN_xue_man_gong#雪满弓
+		icon = GFX_focus_CHN_xue_man_gong
 		x = 5
 		y = 0
 		cost = 3
@@ -34,6 +35,7 @@ focus_tree = {
 	# ========================================
 	focus = {
 		id = CHN_chongzu_menggu_zhibu
+		icon = GFX_focus_CHN_chongzu_menggu_zhibu
 		prerequisite = { focus = CHN_xue_man_gong }
 		relative_position_id = CHN_xue_man_gong
 		x = -3
@@ -43,6 +45,7 @@ focus_tree = {
 			add_manpower = 500
 			add_war_support = 0.03
 			set_country_flag = CHN_mongol_bureau
+			country_event = { id = CHN_start.2 days = 1 }
 		}
 	}
 
@@ -51,6 +54,7 @@ focus_tree = {
 	# ========================================
 	focus = {
 		id = CHN_tongyi_jundui_zhihui
+		icon = GFX_focus_CHN_tongyi_jundui_zhihui
 		prerequisite = { focus = CHN_xue_man_gong }
 		relative_position_id = CHN_xue_man_gong
 		x = 0
@@ -60,6 +64,7 @@ focus_tree = {
 		completion_reward = {
 			army_experience = 25
 			add_ideas = CHN_unified_command
+			country_event = { id = CHN_start.3 days = 1 }
 		}
 	}
 
@@ -67,7 +72,8 @@ focus_tree = {
 	# 节点 4：指定未来计划
 	# ========================================
 	focus = {
-		id = CHN_zhiding_weilai_jihua
+		id = CHN_zhiding_weilai_jihua#使用The_Eighth_Congress_of_the_Communist_Party_of_China.dds
+		icon = GFX_focus_CHN_zhiding_weilai_jihua
 		prerequisite = { focus = CHN_xue_man_gong }
 		relative_position_id = CHN_xue_man_gong
 		x = 3
@@ -81,14 +87,16 @@ focus_tree = {
 				uses = 1
 				category = industry
 			}
+			country_event = { id = CHN_start.4 days = 1 }
 		}
 	}
 
 	# ========================================
-	# 节点 5：开始行动 (需要完成以上三个)
+	# 节点 5：五年计划
 	# ========================================
 	focus = {
-		id = CHN_new_five_year_plan
+		id = CHN_new_five_year_plan#使用Sorting_out_the_economy_of_base_areas.dds
+		icon = GFX_focus_CHN_new_five_year_plan
 		prerequisite = { focus = CHN_chongzu_menggu_zhibu }
 		prerequisite = { focus = CHN_tongyi_jundui_zhihui }
 		prerequisite = { focus = CHN_zhiding_weilai_jihua }
@@ -107,6 +115,7 @@ focus_tree = {
 				add_extra_state_shared_building_slots = 1
 			}
 			update_economy_tab = yes
+			custom_effect_tooltip = OTM_CHN_plan_unlocked_tt
 		}
 	}
 
@@ -121,9 +130,9 @@ focus_tree = {
 		y = 1
 		cost = 4
 		completion_reward = {
-			add_tech_bonus = {
+			add_doctrine_cost_reduction = {
 				name = CHN_academy
-				bonus = 0.75
+				cost_reduction = 0.75
 				uses = 2
 				category = land_doctrine
 			}
@@ -162,11 +171,10 @@ focus_tree = {
 	}
 
 	focus = {
-		id = CHN_dongyuan_mingzhong
+		id = CHN_dongyuan_mingzhong#使用GFX_goal_SRC_look_forward.dds
+		icon = GFX_focus_CHN_dongyuan_mingzhong
 		prerequisite = {
 			focus = CHN_junshi_kexueyuan
-		}
-		prerequisite = {
 			focus = CHN_xiurong_gongchang
 		}
 		relative_position_id = CHN_new_five_year_plan
@@ -187,8 +195,6 @@ focus_tree = {
 		id = CHN_qingxi_neijian
 		prerequisite = {
 			focus = CHN_junshi_kexueyuan
-		}
-		prerequisite = {
 			focus = CHN_xiurong_gongchang
 		}
 		relative_position_id = CHN_new_five_year_plan
@@ -204,9 +210,6 @@ focus_tree = {
 	focus = {
 		id = CHN_gongchang_xiaolv
 		prerequisite = {
-			focus = CHN_junshi_kexueyuan
-		}
-		prerequisite = {
 			focus = CHN_xiurong_gongchang
 		}
 		relative_position_id = CHN_new_five_year_plan
@@ -214,11 +217,14 @@ focus_tree = {
 		y = 2
 		cost = 4
 		completion_reward = {
-			add_ideas = CHN_factory_efficiency
+			add_to_variable = { chn_factory_efficiency = 0.10 }
+			add_to_variable = { chn_line_change = 0.10 }
+			add_dynamic_modifier = { modifier = CHN_industry }
 		}
 	}
 	focus = {
-		id =CHN_kaishi_xingdong
+		id = CHN_kaishi_xingdong#使用GFX_goal_Take_care_of_your_head.dds
+		icon = GFX_focus_CHN_kaishi_xingdong
 		prerequisite = {
 			focus = CHN_qingxi_neijian
 		}
@@ -249,7 +255,14 @@ focus_tree = {
 		relative_position_id = CHN_kaishi_xingdong
 		x = -2
 		y = 1
+		cost = 3
 		completion_reward = {
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 500 }
+			if = {
+				limit = { country_exists = ETR NOT = { has_war_with = ETR } }
+				declare_war_on = { target = ETR type = annex_everything }
+			}
+			country_event = { id = CHN_start.6 days = 1 }
 		}
 	}
 	focus = {
@@ -260,8 +273,18 @@ focus_tree = {
 		relative_position_id = CHN_kaishi_xingdong
 		x = 2
 		y = 1
-		completion_reward = {}
-
+		cost = 3
+		completion_reward = {
+			add_political_power = 100
+			add_stability = 0.10
+			add_popularity = { ideology = communist popularity = 0.05 }
+			add_ideas = CHN_one_party_rule
+			if = {
+				limit = { country_exists = SHE NOT = { has_war_with = SHE } }
+				declare_war_on = { target = SHE type = annex_everything }
+			}
+			country_event = { id = CHN_start.8 days = 1 }
+		}
 	}
 	focus = {
 		id = CHN_quanjiang_yitong
@@ -275,15 +298,727 @@ focus_tree = {
 		x = 0
 		y = 2
 		cost = 5
+		available = {
+			OTM_CHN_xinjiang_secured = yes
+		}
+		cancel_if_invalid = yes
 		completion_reward = {
-			every_owned_state = {
-				add_core_of = CHN
-			}
-			set_cosmetic_tag = CHN_unitied
+			OTM_CHN_integrate_xinjiang = yes
+			set_country_flag = CHN_xinjiang_unified
 			country_event = {
 				id = CHN_start.10
 				days = 1
 			}
+		}
+	}
+
+	# CHN_start.10 reveals the postwar conference branch.
+	focus = {
+		id = CHN_baifei_daixing
+		allow_branch = { OR = { has_country_flag = CHN_postwar_conference has_country_flag = OTM_CHN_preview_postwar } }
+		prerequisite = { focus = CHN_quanjiang_yitong }
+		relative_position_id = CHN_quanjiang_yitong
+		x = -2
+		y = 1
+		cost = 3
+		completion_reward = {
+			add_stability = 0.03
+			add_timed_idea = { idea = CHN_postwar_repair days = 120 }
+		}
+	}
+	focus = {
+		id = CHN_guren_laifang
+		allow_branch = { OR = { has_country_flag = CHN_postwar_conference has_country_flag = OTM_CHN_preview_postwar } }
+		prerequisite = { focus = CHN_quanjiang_yitong }
+		relative_position_id = CHN_quanjiang_yitong
+		x = 2
+		y = 1
+		cost = 3
+		completion_reward = {
+			add_political_power = 35
+			set_country_flag = CHN_inland_contacts_restored
+		}
+	}
+	focus = {
+		id = CHN_tianxia_dashi
+		allow_branch = { OR = { has_country_flag = CHN_postwar_conference has_country_flag = OTM_CHN_preview_postwar } }
+		prerequisite = { focus = CHN_baifei_daixing }
+		prerequisite = { focus = CHN_guren_laifang }
+		relative_position_id = CHN_quanjiang_yitong
+		x = 0
+		y = 2
+		cost = 5
+		completion_reward = {
+			custom_effect_tooltip = CHN_stage_two_unlock_tt
+			load_focus_tree = { tree = CHN_stage_two keep_completed = yes }
+		}
+	}
+}
+focus_tree = {
+	id = CHN_stage_two
+	# Loaded by CHN_tianxia_dashi.
+	country = { factor = 0 }
+	default = no
+	reset_on_civilwar = no
+
+	# 天山雪霁
+	focus = {
+		id = CHN_tianshan_xueji
+		x = 9
+		y = 0
+		cost = 2
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.02
+		}
+	}
+
+	# 建立人民解放军
+	focus = {
+		id = CHN_establish_pla
+		x = 8
+		y = 1
+		cost = 3
+		prerequisite = { focus = CHN_tianshan_xueji }
+		completion_reward = {
+			remove_ideas = CHN_red_army
+			set_variable = { CHN_pla_combat = 0.15 }
+			set_variable = { CHN_pla_org = 0.15 }
+			set_variable = { CHN_pla_recovery = 0.15 }
+			set_variable = { CHN_pla_planning = 0 }
+			set_variable = { CHN_pla_reinforce = 0 }
+			set_variable = { CHN_pla_training = 0 }
+			set_variable = { CHN_pla_supply = 0 }
+			set_variable = { CHN_pla_artillery = 0 }
+			set_variable = { CHN_pla_speed = 0 }
+			add_dynamic_modifier = { modifier = CHN_people_army }
+			army_experience = 15
+		}
+	}
+
+	# 确立政委制度
+	focus = {
+		id = CHN_pla_commissars
+		x = 10
+		y = 1
+		cost = 3
+		prerequisite = { focus = CHN_establish_pla }
+		completion_reward = {
+			army_experience = 20
+			add_command_power = 15
+			add_to_variable = { CHN_pla_combat = 0.03 }
+			add_to_variable = { CHN_pla_org = 0.05 }
+			add_to_variable = { CHN_pla_recovery = 0.05 }
+			add_to_variable = { CHN_pla_reinforce = 0.03 }
+			force_update_dynamic_modifier = yes
+			custom_effect_tooltip = CHN_commissars_tt
+		}
+	}
+
+	# 中央军委与总参谋部
+	focus = {
+		id = CHN_central_military_commission
+		x = 9
+		y = 2
+		cost = 5
+		prerequisite = { focus = CHN_pla_commissars }
+		prerequisite = {
+			focus = CHN_establish_pla
+		}
+		completion_reward = {
+			remove_ideas = CHN_unified_command
+			add_to_variable = { CHN_pla_org = 0.05 }
+			add_to_variable = { CHN_pla_planning = 0.05 }
+			force_update_dynamic_modifier = yes
+			set_country_flag = CHN_cmc_established
+			add_ideas = CHN_central_commission
+			custom_effect_tooltip = CHN_cmc_tt
+		}
+	}
+
+	# 草原上的红星
+	focus = {
+		id = CHN_steppe_star
+		x = 4
+		y = 3
+		cost = 2
+		prerequisite = { focus = CHN_central_military_commission }
+		available = {
+			country_exists = PRC
+			NOT = { has_war_with = PRC }
+		}
+		completion_reward = {
+			set_variable = { CHN_mongol_balance = 0 }
+			give_military_access = PRC
+			PRC = { give_military_access = CHN }
+			add_political_power = 25
+		}
+	}
+
+	# 远方的战友
+	focus = {
+		id = CHN_distant_comrades
+		x = 4
+		y = 4
+		cost = 3
+		prerequisite = { focus = CHN_steppe_star }
+		available = {
+			country_exists = PRC
+			NOT = { has_war_with = PRC }
+			OR = { country_exists = MEN controls_state = 330 PRC = { controls_state = 330 } }
+		}
+		completion_reward = {
+			set_country_flag = CHN_mongol_war_declared
+			if = {
+				limit = { country_exists = MEN NOT = { has_war_with = MEN } }
+				MEN = {
+					if = { limit = { is_subject = yes } overlord = { end_puppet = MEN } }
+					if = { limit = { is_in_faction = yes } leave_faction = yes }
+				}
+				declare_war_on = { target = MEN type = annex_everything }
+			}
+			if = {
+				limit = { has_war_with = MEN PRC = { NOT = { has_war_with = MEN } } }
+				PRC = { add_to_war = { targeted_alliance = CHN enemy = MEN } }
+			}
+		}
+	}
+
+	# 兄弟之邦
+	focus = {
+		id = CHN_brother_nations
+		x = 2
+		y = 5
+		cost = 3
+		prerequisite = { focus = CHN_distant_comrades }
+		mutually_exclusive = { focus = CHN_national_family }
+		available = {
+			has_country_flag = CHN_mongol_event_completing
+		}
+		completion_reward = {
+			add_political_power = 45
+			PRC = { add_stability = 0.05 }
+			add_to_variable = { CHN_mongol_balance = 1 tooltip = CHN_independence_tt }
+		}
+	}
+
+	# 中华民族大家庭
+	focus = {
+		id = CHN_national_family
+		x = 6
+		y = 5
+		cost = 3
+		prerequisite = { focus = CHN_distant_comrades }
+		mutually_exclusive = { focus = CHN_brother_nations }
+		available = {
+			has_country_flag = CHN_mongol_event_completing
+		}
+		completion_reward = {
+			add_stability = 0.04
+			add_to_variable = { CHN_mongol_balance = -1 tooltip = CHN_autonomy_tt }
+		}
+	}
+
+	# 平等互惠
+	focus = {
+		id = CHN_equal_trade
+		x = 2
+		y = 6
+		cost = 3
+		prerequisite = { focus = CHN_brother_nations focus = CHN_national_family }
+		mutually_exclusive = { focus = CHN_united_planning }
+		available = {
+			NOT = { has_completed_focus = CHN_united_planning }
+			has_country_flag = CHN_mongol_event_completing
+		}
+		completion_reward = {
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 800 }
+			PRC = { add_equipment_to_stockpile = { type = infantry_equipment amount = 800 } }
+			add_to_variable = { CHN_mongol_balance = 1 tooltip = CHN_independence_tt }
+		}
+	}
+
+	# 统一经济建设
+	focus = {
+		id = CHN_united_planning
+		x = 6
+		y = 6
+		cost = 3
+		prerequisite = { focus = CHN_brother_nations focus = CHN_national_family }
+		mutually_exclusive = { focus = CHN_equal_trade }
+		available = {
+			NOT = { has_completed_focus = CHN_equal_trade }
+			has_country_flag = CHN_mongol_event_completing
+		}
+		completion_reward = {
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 100 }
+			add_political_power = 20
+			add_to_variable = { CHN_mongol_balance = -1 tooltip = CHN_autonomy_tt }
+		}
+	}
+
+	# 两国巡骑
+	focus = {
+		id = CHN_joint_patrols
+		x = 2
+		y = 7
+		cost = 3
+		prerequisite = { focus = CHN_equal_trade focus = CHN_united_planning }
+		mutually_exclusive = { focus = CHN_frontier_command }
+		available = {
+			has_country_flag = CHN_mongol_event_completing
+		}
+		completion_reward = {
+			PRC = { army_experience = 20 add_manpower = 2000 }
+			army_experience = 20
+			add_to_variable = { CHN_mongol_balance = 1 tooltip = CHN_independence_tt }
+		}
+	}
+
+	# 边防一体
+	focus = {
+		id = CHN_frontier_command
+		x = 6
+		y = 7
+		cost = 3
+		prerequisite = { focus = CHN_equal_trade focus = CHN_united_planning }
+		mutually_exclusive = { focus = CHN_joint_patrols }
+		available = {
+			has_country_flag = CHN_mongol_event_completing
+		}
+		completion_reward = {
+			add_manpower = 2000
+			army_experience = 15
+			add_to_variable = { CHN_mongol_balance = -1 tooltip = CHN_autonomy_tt }
+		}
+	}
+
+	# 两面红旗
+	focus = {
+		id = CHN_two_red_flags
+		x = 2
+		y = 8
+		cost = 4
+		prerequisite = { focus = CHN_joint_patrols focus = CHN_frontier_command }
+		mutually_exclusive = { focus = CHN_one_family }
+		available = {
+			CHN_mongol_settlement_ready = yes
+			custom_trigger_tooltip = { tooltip = CHN_independence_vote_tt check_variable = { CHN_mongol_balance > 0 } }
+		}
+		completion_reward = {
+			set_country_flag = CHN_mongolia_independent
+			CHN_mongol_settlement = yes
+			PRC = {
+				set_cosmetic_tag = CHN_MPR
+				set_capital = { state = 330 remember_old_capital = no }
+				add_ideas = CHN_mpr_army_spirit
+				if = { limit = { is_subject_of = CHN } CHN = { end_puppet = PRC } }
+			}
+			if = {
+				limit = { is_in_faction = no PRC = { is_in_faction = no } }
+				create_faction = CHN_mongol_alliance
+				add_to_faction = PRC
+			}
+			else_if = {
+				limit = { is_faction_leader = yes PRC = { is_in_faction = no } }
+				add_to_faction = PRC
+			}
+			add_ideas = CHN_mpr_trade
+		}
+	}
+
+	# 长城内外是一家
+	focus = {
+		id = CHN_one_family
+		x = 6
+		y = 8
+		cost = 4
+		prerequisite = { focus = CHN_joint_patrols focus = CHN_frontier_command }
+		mutually_exclusive = { focus = CHN_two_red_flags }
+		available = {
+			CHN_mongol_settlement_ready = yes
+			custom_trigger_tooltip = { tooltip = CHN_autonomy_vote_tt check_variable = { CHN_mongol_balance < 0 } }
+		}
+		completion_reward = {
+			CHN_mongol_settlement = yes
+			PRC = { CHN_mongol_officers_to_china = yes }
+			annex_country = { target = PRC transfer_troops = yes }
+			set_country_flag = CHN_mongolia_autonomous
+		}
+	}
+
+	# 红旗漫卷西风
+	focus = {
+		id = CHN_red_flags_west
+		x = 4
+		y = 10
+		cost = 4
+		prerequisite = { focus = CHN_two_red_flags focus = CHN_one_family }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = CHN_wrs_unified_tt
+				has_global_flag = RUS_national_unification
+				country_exists = WRS
+				event_target:RUS_total_unifier = { original_tag = WRS }
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = CHN_wrs_return_tt
+			hidden_effect = {
+				CHN_soviet_officers_home = yes
+				if = { limit = { country_exists = PRC } PRC = { CHN_soviet_officers_home = yes } }
+			}
+			set_country_flag = CHN_soviet_mission_returned
+		}
+	}
+
+	# 5 今日之友
+	focus = {
+		id = CHN_friends_today
+		x = 8
+		y = 3
+		cost = 3
+		prerequisite = { focus = CHN_central_military_commission }
+		completion_reward = {
+			add_popularity = { ideology = socialist popularity = 0.01 }
+			add_popularity = { ideology = progressivism popularity = 0.01 }
+			add_political_power = 35
+		}
+	}
+
+	# 6 昨日之敌
+	focus = {
+		id = CHN_foes_yesterday
+		x = 10
+		y = 3
+		cost = 3
+		prerequisite = { focus = CHN_central_military_commission }
+		completion_reward = {
+			add_stability = 0.025
+			add_political_power = 25
+		}
+	}
+
+	# 7 求同存异
+	focus = {
+		id = CHN_common_ground
+		x = 9
+		y = 4
+		cost = 4
+		prerequisite = { focus = CHN_friends_today }
+		prerequisite = { focus = CHN_foes_yesterday }
+		completion_reward = {
+			remove_ideas = CHN_one_party_rule
+			add_ideas = CHN_coalition_council
+		}
+	}
+
+	# 8 地下长城
+	focus = {
+		id = CHN_underground_wall
+		x = 9
+		y = 5
+		cost = 3
+		prerequisite = { focus = CHN_common_ground }
+		completion_reward = {
+			add_ideas = CHN_inland_network
+			set_country_flag = CHN_underground_network_restored
+		}
+	}
+
+	# 9 一刻也不能忘记
+	focus = {
+		id = CHN_never_forget
+		x = 9
+		y = 6
+		cost = 3
+		prerequisite = { focus = CHN_underground_wall }
+		completion_reward = {
+			add_war_support = 0.05
+			add_political_power = 30
+			set_country_flag = CHN_occupation_archives
+		}
+	}
+
+	# 15 三大纪律八项注意
+	focus = {
+		id = CHN_three_rules
+		x = 13
+		y = 3
+		cost = 2
+		prerequisite = { focus = CHN_central_military_commission }
+		completion_reward = {
+			add_stability = 0.05
+			add_war_support = 0.05
+		}
+	}
+
+	# 16 老兵新传
+	focus = {
+		id = CHN_veteran_instructors
+		x = 15
+		y = 3
+		cost = 3
+		prerequisite = { focus = CHN_central_military_commission }
+		completion_reward = {
+			army_experience = 40
+			add_to_variable = { CHN_pla_training = -0.10 }
+			force_update_dynamic_modifier = yes
+			custom_effect_tooltip = CHN_veteran_instructors_tt
+		}
+	}
+
+	# 17 军政双全
+	focus = {
+		id = CHN_military_political_cadres
+		x = 14
+		y = 4
+		cost = 4
+		prerequisite = { focus = CHN_three_rules }
+		prerequisite = { focus = CHN_veteran_instructors }
+		completion_reward = {
+			army_experience = 30
+			add_to_variable = { CHN_pla_recovery = 0.05 }
+			force_update_dynamic_modifier = yes
+			custom_effect_tooltip = CHN_military_political_cadres_tt
+		}
+	}
+
+	# 18 机械化作战
+	focus = {
+		id = CHN_mechanized_warfare
+		x = 14
+		y = 5
+		cost = 3
+		prerequisite = { focus = CHN_military_political_cadres }
+		completion_reward = {
+			army_experience = 40
+			add_to_variable = { CHN_pla_supply = -0.05 }
+			force_update_dynamic_modifier = yes
+			custom_effect_tooltip = CHN_mechanized_warfare_tt
+		}
+	}
+
+	# 19 从小米到大炮
+	focus = {
+		id = CHN_millet_to_cannon
+		x = 12
+		y = 6
+		cost = 4
+		prerequisite = { focus = CHN_mechanized_warfare }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 250 }
+			add_to_variable = { CHN_pla_artillery = 0.10 }
+			force_update_dynamic_modifier = yes
+			custom_effect_tooltip = CHN_millet_to_cannon_tt
+		}
+	}
+
+	# 20 铁流滚滚
+	focus = {
+		id = CHN_steel_torrent
+		x = 14
+		y = 6
+		cost = 5
+		prerequisite = { focus = CHN_mechanized_warfare }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 400 }
+			add_to_variable = { CHN_pla_speed = 0.05 }
+			force_update_dynamic_modifier = yes
+			custom_effect_tooltip = CHN_steel_torrent_tt
+		}
+	}
+
+	# 21 鹰击长空
+	focus = {
+		id = CHN_eagles_soar
+		x = 16
+		y = 6
+		cost = 5
+		prerequisite = { focus = CHN_mechanized_warfare }
+		completion_reward = {
+			air_experience = 75
+			if = {
+				limit = { owns_state = 617 controls_state = 617 }
+				617 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+			}
+			add_ideas = CHN_peoples_air_force
+		}
+	}
+
+	# 22 百万雄师
+	focus = {
+		id = CHN_million_strong
+		x = 14
+		y = 7
+		cost = 5
+		prerequisite = { focus = CHN_millet_to_cannon }
+		prerequisite = { focus = CHN_steel_torrent }
+		prerequisite = { focus = CHN_eagles_soar }
+		completion_reward = {
+			set_country_flag = CHN_field_armies_formed
+			army_experience = 60
+			add_manpower = 3000
+			add_to_variable = { CHN_pla_planning = 0.10 }
+			force_update_dynamic_modifier = yes
+			custom_effect_tooltip = CHN_million_strong_tt
+		}
+	}
+
+	# 30 雪域来信
+	focus = {
+		id = CHN_letter_from_lhasa
+		x = 20
+		y = 3
+		cost = 2
+		prerequisite = { focus = CHN_central_military_commission }
+		completion_reward = {
+			add_political_power = 25
+			set_country_flag = CHN_lhasa_contacts
+		}
+	}
+
+	# 31 越过昆仑山
+	focus = {
+		id = CHN_cross_kunlun
+		x = 19
+		y = 4
+		cost = 4
+		prerequisite = { focus = CHN_letter_from_lhasa }
+		completion_reward = {
+			if = {
+				limit = { owns_state = 906 controls_state = 906 }
+				906 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+			if = {
+				limit = { owns_state = 604 controls_state = 604 }
+				604 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+			if = {
+				limit = {
+					OR = { NOT = { owns_state = 604 } NOT = { controls_state = 604 } }
+					owns_state = 958
+					controls_state = 958
+				}
+				958 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 60 }
+		}
+	}
+
+	# 32 佛前问政
+	focus = {
+		id = CHN_talks_in_lhasa
+		x = 19
+		y = 5
+		cost = 3
+		prerequisite = { focus = CHN_cross_kunlun }
+		bypass = { OR = { NOT = { country_exists = TIB } has_war_with = TIB owns_state = 765 } }
+		completion_reward = {
+			if = {
+				limit = { country_exists = TIB NOT = { has_war_with = TIB } }
+				declare_war_on = { target = TIB type = annex_everything }
+			}
+		}
+	}
+
+	# 33 农奴的眼泪
+	focus = {
+		id = CHN_serfs_tears
+		x = 21
+		y = 4
+		cost = 3
+		prerequisite = { focus = CHN_letter_from_lhasa }
+		completion_reward = {
+			add_war_support = 0.025
+			add_political_power = 20
+			set_country_flag = CHN_tibetan_work_teams
+		}
+	}
+
+	# 34 金珠玛米来了
+	focus = {
+		id = CHN_golden_star_soldiers
+		x = 20
+		y = 6
+		cost = 4
+		prerequisite = { focus = CHN_talks_in_lhasa }
+		prerequisite = { focus = CHN_serfs_tears }
+		available = {
+			owns_state = 765
+			controls_state = 765
+			NOT = { has_war_with = TIB }
+		}
+		completion_reward = {
+			set_country_flag = CHN_tibet_secured
+			if = {
+				limit = { country_exists = XIK NOT = { has_war_with = XIK } XIK = { has_country_leader = { character = XIK_liu_wenhui ruling_only = yes } } }
+				custom_effect_tooltip = CHN_xik_accession_tt
+				annex_country = { target = XIK transfer_troops = yes }
+				if = {
+					limit = { country_exists = SIC NOT = { has_war_with = SIC } }
+					custom_effect_tooltip = CHN_sichuan_accession_tt
+					SIC = {
+						every_owned_state = { add_core_of = CHN }
+					}
+					annex_country = { target = SIC transfer_troops = yes }
+				}
+			}
+			add_stability = 0.02
+		}
+	}
+
+	# 35 雪山升起红太阳
+	focus = {
+		id = CHN_sun_over_snow
+		x = 20
+		y = 7
+		cost = 4
+		prerequisite = { focus = CHN_golden_star_soldiers }
+		available = {
+			owns_state = 765
+			controls_state = 765
+		}
+		completion_reward = {
+			every_owned_state = {
+				limit = {
+					is_controlled_by = CHN
+					OR = { state = 322 state = 601 state = 765 state = 1961 state = 1962 state = 1963 state = 2209 state = 2395 state = 2396 state = 2397 state = 2398 }
+				}
+				add_core_of = CHN
+			}
+			add_stability = 0.03
+		}
+	}
+
+	# 36 康定情歌
+	focus = {
+		id = CHN_kangding_love_song
+		x = 20
+		y = 8
+		cost = 3
+		prerequisite = { focus = CHN_sun_over_snow }
+		available = {
+			owns_state = 2374
+			controls_state = 2374
+		}
+		completion_reward = {
+			every_owned_state = {
+				limit = {
+					is_controlled_by = CHN
+					OR = { state = 905 state = 964 state = 2374 state = 2375 }
+				}
+				add_core_of = CHN
+			}
+			if = {
+				limit = { owns_state = 2374 controls_state = 2374 }
+				2374 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+			if = {
+				limit = { owns_state = 905 controls_state = 905 }
+				905 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+			set_country_flag = CHN_southwest_corridor_open
 		}
 	}
 }

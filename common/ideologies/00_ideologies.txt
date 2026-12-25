@@ -372,6 +372,7 @@ ideologies = {
 	progressivism = {
 		types = {
 			progressivism_subtype = {}
+			progressivism_left_sanmin_subtype = { can_be_randomly_selected = no }
 			progressivism_sanming_socialism_subtype = { can_be_randomly_selected = no }
 			progressivism_reformist_socialism_subtype = { can_be_randomly_selected = no }
 			progressivism_left_wing_populism_subtype = { can_be_randomly_selected = no }
@@ -428,6 +429,7 @@ ideologies = {
 			socialist_islamic_socialism_subtype = { can_be_randomly_selected = no }
 			socialist_social_democracy_subtype = { can_be_randomly_selected = no }
 			socialist_buddhist_socialism_subtype = { can_be_randomly_selected = no }
+			socialist_new_sanmin_subtype = { can_be_randomly_selected = no }
 			socialist_chinese_socialism_subtype = { can_be_randomly_selected = no }
 			socialist_revolutionary_gaitanismo_subtype = { can_be_randomly_selected = no }
 			socialist_socialist_zionism_subtype = { can_be_randomly_selected = no }

@@ -10,7 +10,7 @@
 
 1962 年的边区政府不是"国家"，是一块**被三国夹在中间的根据地**：工业靠苏联援助、兵源靠土改红利、合法性靠延安叙事、生存靠日本和国民党互相牵制。所以这棵树的主轴不是"变强"，而是**用有限资源把一个根据地改造成能发动全国战争的政权**。
 
-**阶段节奏**：新疆阶段从 1962 年开局到「全疆一统」，时间上对应俄罗斯军阀的大动乱，新疆预计可在 1964 年前统一。全疆统一后进入收服其余军阀的阶段，时间上对应俄罗斯的地区阶段。
+**阶段节奏**：新疆阶段从 1962 年开局到「戈止西域」，时间上对应俄罗斯军阀的大动乱，新疆预计可在 1964 年前统一。全疆统一后进入收服其余军阀的阶段，时间上对应俄罗斯的地区阶段。
 
 **开局国家精神**：「边区政府」（`CHN_border_government`）由 CHN 的国家历史赋予，效果为稳定度 +5%、消费品需求修正 −3%、科研速度 −5%。
 
@@ -39,10 +39,10 @@ CHN_xue_man_gong 雪满弓 (root, cost 3, 触发 CHN_start.1)
             ├── CHN_dongyuan_mingzhong 动员民众
             ├── CHN_qingxi_neijian 清洗内奸
             └── CHN_gongchang_xiaolv 工厂效率
-                └── CHN_kaishi_xingdong 开始行动
+                └── CHN_kaishi_xingdong 起戈武定
                     ├── CHN_nanjiang_feihuan 南疆…
                     └── CHN_daducaizhe 大独裁者
-                        └── CHN_quanjiang_yitong 全疆一统
+                        └── CHN_quanjiang_yitong 戈止西域
 ```
 
 实际前置链（比坐标看起来更严）：
@@ -50,9 +50,9 @@ CHN_xue_man_gong 雪满弓 (root, cost 3, 触发 CHN_start.1)
 - `五年计划` ← 蒙古支部 + 统一指挥 + 未来计划（三个都要）
 - `军事科学院` / `修械工厂` ← `五年计划`
 - `动员民众` / `清洗内奸` / `工厂效率` ← **同时要求** `军事科学院` + `修械工厂`
-- `开始行动` ← 上述三个
-- `南疆` / `大独裁者` ← `开始行动`
-- `全疆一统` ← `南疆` + `大独裁者`
+- `起戈武定` ← 上述三个
+- `南疆` / `大独裁者` ← `起戈武定`
+- `戈止西域` ← `南疆` + `大独裁者`
 
 这条链很"线性"，16 个节点实际只能按顺序点，缺少分叉。**建议拆开**：三个第三层节点改成"只要任一前置"，让玩家有取舍（详见 §4.3）。
 
@@ -148,19 +148,19 @@ update_economy_tab = yes
 | `CHN_qingxi_neijian` 清洗内奸 | 3 | 军事科学院 + 修械工厂（建议改为任一） | `add_stability = 0.08`<br>`add_political_power = -50`<br>`add_manpower = -500` | **唯一带明确代价的节点**：用政治点和人力换稳定度。TNO 的"选择感"就靠这种取舍 |
 | `CHN_gongchang_xiaolv` 工厂效率 | 4 | 修械工厂 | `add_to_variable = { chn_factory_efficiency = 0.1 }`<br>`add_to_variable = { chn_line_change = 0.1 }`<br>`add_dynamic_modifier = { modifier = CHN_industry }` | 走"效率流"而不是"堆厂流"；与修械工厂二选一的感觉，但都放开也行 |
 
-### 4.4 第四层：开始行动
+### 4.4 第四层：起戈武定
 
 | 节点 | 成本 | 前置 | 效果 | 为什么 |
 |---|---|---|---|---|
-| `CHN_kaishi_xingdong` 开始行动 | 5 | 清洗内奸 + 动员民众 + 工厂效率 | `set_country_flag = CHN_campaign_ready`<br>`add_war_support = 0.1`<br>`country_event = { id = CHN_start.5 days = 1 }`<br>解锁决议组「新疆战役」 | 全树的闸门：在此之前只能建设，之后才能动武 |
+| `CHN_kaishi_xingdong` 起戈武定 | 5 | 清洗内奸 + 动员民众 + 工厂效率 | `set_country_flag = CHN_campaign_ready`<br>`add_war_support = 0.1`<br>`country_event = { id = CHN_start.5 days = 1 }`<br>解锁决议组「新疆战役」 | 全树的闸门：在此之前只能建设，之后才能动武 |
 
 ### 4.5 第五层：新疆战役与终局
 
 | 节点 | 成本 | 前置 | 效果 | 为什么 |
 |---|---|---|---|---|
-| `CHN_nanjiang_feihuan` 南疆 | 3 | 开始行动 | 对南疆军阀/马家军 `create_wargoal` 或 `declare_war_on`；`add_equipment_to_stockpile` 一批<br>`country_event = { id = CHN_start.6 days = 1 }` | 第一场实战，规模控制在 2–3 个师 |
-| `CHN_daducaizhe` 大独裁者 | 3 | 开始行动 | `add_political_power = 100`<br>`add_stability = 0.1`<br>`add_popularity = { ideology = communism popularity = 0.05 }`<br>`add_ideas = CHN_one_party_rule` | 政治集权路线：短期强，长期要靠稳定度维持；与"清洗内奸"形成叙事呼应 |
-| `CHN_quanjiang_yitong` 全疆一统 | 5 | 南疆 + 大独裁者 | 合并新疆：`annex_country` / `add_state_core`<br>`set_cosmetic_tag = CHN_unitied`<br>`country_event = { id = CHN_start.10 days = 1 }` | 阶段性结局，也是 0.3.0 的收尾点 |
+| `CHN_nanjiang_feihuan` 南疆 | 3 | 起戈武定 | 对南疆军阀/马家军 `create_wargoal` 或 `declare_war_on`；`add_equipment_to_stockpile` 一批<br>`country_event = { id = CHN_start.6 days = 1 }` | 第一场实战，规模控制在 2–3 个师 |
+| `CHN_daducaizhe` 大独裁者 | 3 | 起戈武定 | `add_political_power = 100`<br>`add_stability = 0.1`<br>`add_popularity = { ideology = communism popularity = 0.05 }`<br>`add_ideas = CHN_one_party_rule` | 政治集权路线：短期强，长期要靠稳定度维持；与"清洗内奸"形成叙事呼应 |
+| `CHN_quanjiang_yitong` 戈止西域 | 5 | 南疆 + 大独裁者 | 合并新疆：`annex_country` / `add_state_core`<br>`set_cosmetic_tag = CHN_unitied`<br>`country_event = { id = CHN_start.10 days = 1 }` | 阶段性结局，也是 0.3.0 的收尾点 |
 
 ### 4.6 建议新增的 4 个节点（可选）
 
@@ -169,7 +169,7 @@ update_economy_tab = yes
 | `CHN_zhongsu_yuanzhu` 中苏同盟 | 五年计划 → 军事科学院之间 | 4 | `set_country_flag = CHN_soviet_aid_unlocked`<br>`add_dynamic_modifier = { modifier = CHN_soviet_aid_modifier }`<br>与 WRS 建交/入阵营的决议 | 把 §3.1 的机制接进树里 |
 | `CHN_minzu_zhengce` 民族政策 | 清洗内奸 旁 | 3 | 二选一：`set_variable = { CHN_ethnic_policy = 100 }`（统战）或 `-100`（压制） | 给 §3.3 一个树内入口 |
 | `CHN_kangda` 抗日军政大学 | 军事科学院 旁 | 3 | `add_tech_bonus`（ infantry 0.5/2）+ `army_experience = 20` | 补足"干部培养"叙事，成本低 |
-| `CHN_beifang_junqu` 北方军区 | 开始行动 旁 | 4 | `add_ideas = CHN_northern_command`（`army_core_defence_factor` 等） | 为对日作战预留 |
+| `CHN_beifang_junqu` 北方军区 | 起戈武定 旁 | 4 | `add_ideas = CHN_northern_command`（`army_core_defence_factor` 等） | 为对日作战预留 |
 
 ---
 
@@ -181,9 +181,9 @@ update_economy_tab = yes
 |---|---|---|
 | `CHN_start.1` | 雪满弓 | 1962 开局叙事（朱德接棒） |
 | `CHN_start.2–4` | 三个第一层节点 | 分支小故事 |
-| `CHN_start.5` | 开始行动 | 战役动员讲话 |
+| `CHN_start.5` | 起戈武定 | 战役动员讲话 |
 | `CHN_start.6–9` | 南疆 / 大独裁者 | 战役与政治事件 |
-| `CHN_start.10` | 全疆一统 | 阶段结局 |
+| `CHN_start.10` | 戈止西域 | 阶段结局 |
 
 决议组建议（`common/decisions/`）：
 
@@ -224,13 +224,13 @@ update_economy_tab = yes
 - 军事科学院 → `GFX_focus_generic_teach_the_sciences`
 - 修械工厂 → `GFX_focus_generic_houses_to_factories`
 - 清洗内奸 → `GFX_focus_generic_propaganda`
-- 全疆一统 → `GFX_goal_generic_victory`
+- 戈止西域 → `GFX_goal_generic_victory`
 
 ---
 
 ## 8. 风险与待定
 
 1. **`CHN_nanjiang_feihuan` / `CHN_daducaizhe` 的语义**我按字面理解（南疆行动 / 集权路线），如果原意不同，效果要重排。
-2. **对日作战是否属于本树**：现有树止于"全疆一统"。若 0.3.0 要做到"收复全部失地"，需要再加 5–8 个节点的"东进/抗日"子树，建议放到 0.4.0。
+2. **对日作战是否属于本树**：现有树止于"戈止西域"。若 0.3.0 要做到"收复全部失地"，需要再加 5–8 个节点的"东进/抗日"子树，建议放到 0.4.0。
 3. **与 TNO 法律的耦合**：CHN 现在挂了一整套 `tno_*` 法律。国策里的稳定度/消费品效果要避免和法律的动态修正打架，建议先跑一遍数值再看。
 4. **WRS 联动强度**：如果苏联太强，CHN 线会变成"等爹"；如果太弱，又打不动日本。建议苏援只在 2WRW 胜利后开放，且上限固定。

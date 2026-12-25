@@ -2,6 +2,7 @@
  CHN_Mao_Anying: "Mao Anying"
  CHN_Zhu_De: "Zhu De"
  CHN_Peng_Dehuai: "Peng Dehuai"
+ CHN_Chen_Yun: "Chen Yun"
  CHN_Zhou_Enlai: "Zhou Enlai"
  CHN_Deng_Xiaoping: "Deng Xiaoping"
  CHN_wu_lanfu: "Ulanhu"
@@ -18,3 +19,10 @@
  CHN_Xu_xiangqian: "Xu Xiangqian"
  CHN_chen_gen: "Chen Geng"
  CHN_su_rongshen: "Su Rongsheng"
+
+ # Jean de La Fontaine, Le Rat et l'Huître
+ TNO_PEACE_POPUP_FLAVOR_SHE: "Tel est pris qui croyait prendre."
+ # Victor Hugo, L'Expiation
+ TNO_PEACE_POPUP_FLAVOR_QIN: "Il neigeait. On était vaincu par sa conquête."
+ # Pierre Corneille, Le Cid
+ TNO_PEACE_POPUP_FLAVOR_ETR: "Le flux les apporta ; le reflux les remporte."

@@ -1,6 +1,6 @@
 # 统一新疆之后的国策路线 · 策划案 v0.1
 
-> 承接 `CHN_focus_tree` 的 `CHN_quanjiang_yitong`（全疆一统）
+> 承接 `CHN_focus_tree` 的 `CHN_quanjiang_yitong`（戈止西域）
 > 对应版本：0.3.0「燎原星火」主体 + 0.4.0 收尾
 > 前置阅读：`OTM_CHN_focus_design.md`
 
@@ -18,8 +18,8 @@
 
 | 阶段 | 树 | 起 | 止 | 核心问题 |
 |---|---|---|---|---|
-| 一 | `CHN_focus_tree` | 1962 | 全疆一统（预计可在 1964 年前） | 活下去、把根据地变成政权 |
-| 二 | `CHN_northwest` | 全疆一统 | 控制西北 | **出得去吗**——河西走廊与马家军 |
+| 一 | `CHN_focus_tree` | 1962 | 戈止西域（预计可在 1964 年前） | 活下去、把根据地变成政权 |
+| 二 | `CHN_northwest` | 戈止西域 | 控制西北 | **出得去吗**——河西走廊与马家军 |
 | 三 | `CHN_gaw` | 西北在手 | 日本投降 | **打得赢吗**——大东亚战争 |
 | 四 | `CHN_founding` | 战争结束 | 结局 | **建得成吗**——建国与接班 |
 
@@ -46,7 +46,7 @@ CHN_nw_march_out 出师西北 (root)
 
 | 节点 | 成本 | 前置 | 效果 | 叙事 |
 |---|---|---|---|---|
-| `CHN_nw_march_out` 出师西北 | 4 | 全疆一统 | `add_war_support = 0.05`<br>`create_wargoal = { type = annex_everything target = QIN }`<br>`set_country_flag = CHN_march_out` | 出疆第一步。**QIN = 马家军**，据青海＋甘肃（不含玉树、兰州、天水） |
+| `CHN_nw_march_out` 出师西北 | 4 | 戈止西域 | `add_war_support = 0.05`<br>`create_wargoal = { type = annex_everything target = QIN }`<br>`set_country_flag = CHN_march_out` | 出疆第一步。**QIN = 马家军**，据青海＋甘肃（不含玉树、兰州、天水） |
 | `CHN_nw_hexi_corridor` 河西走廊 | 4 | 出师西北 | 核心化 **2427 酒泉 / 764 武威 / 604 海西 / 906 西宁**<br>`build_railway`（等级 2）<br>`add_equipment_to_stockpile` 一批<br>`add_ideas = CHN_supply_corps` | 打下走廊并把它变成补给线，比多占两座城重要 |
 | `CHN_nw_lanzhou` 兰州 | 5 | 河西走廊 | `create_wargoal = { target = GAN }`<br>占领 1302 后：`add_building_construction` 2 座民用工厂 + `econ_gdp_growth_change` | **兰州（1302）与天水（283）在 `GAN`＝日本西北方面军手里**，得先打下来 |
 | `CHN_nw_longdong` 陇东通道 | 4 | 兰州 | 核心化 **2424 庆阳 / 2425 平凉 / 2426 银川**<br>`build_railway` | 陇东与宁夏是通往陕北的必经之路，同样在 GAN 手里 |

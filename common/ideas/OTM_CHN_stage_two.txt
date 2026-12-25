@@ -1,0 +1,43 @@
+ideas = {
+	country = {
+		CHN_coalition_council = {
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = { political_power_gain = 0.05 stability_factor = 0.03 }
+		}
+		CHN_inland_network = {
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = { decryption_factor = 0.10 }
+		}
+		CHN_peoples_air_force = {
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = { air_mission_efficiency = 0.10 experience_gain_air_factor = 0.15 }
+		}
+		CHN_postwar_repair = {
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = { industry_repair_factor = 0.15 industrial_capacity_factory = 0.03 }
+		}
+		CHN_central_commission = {
+			picture = CHN_red_army
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = { command_power_gain_mult = 0.05 }
+		}
+		CHN_mpr_army_spirit = {
+			picture = CHN_red_army
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = { army_org_factor = 0.05 supply_consumption_factor = -0.05 }
+		}
+		CHN_mpr_trade = {
+			picture = CHN_red_army
+			allowed = { always = no }
+			removal_cost = -1
+			cancel = { NOT = { country_exists = PRC } }
+			modifier = { supply_consumption_factor = -0.03 free_production_units_modifier = 1 }
+		}
+	}
+}

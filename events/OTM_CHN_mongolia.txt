@@ -1,0 +1,79 @@
+add_namespace = CHN_mongol
+
+# 蒙疆战事结束、库伦归属明确后，第一轮抉择自动触发。
+# 三个事件依次推进；选项通过临时标记让对应国策可完成，立即结算奖励后清除标记。
+country_event = {
+	id = CHN_mongol.1
+	title = CHN_mongol.1.t
+	desc = CHN_mongol.1.d
+	fire_only_once = yes
+	trigger = {
+		tag = CHN
+		has_country_flag = CHN_mongol_war_declared
+		NOT = { has_country_flag = CHN_mongol_round_1_done }
+		CHN_mongol_settlement_ready = yes
+	}
+	mean_time_to_happen = { days = 1 }
+	option = {
+		name = CHN_mongol.1.a
+		set_country_flag = CHN_mongol_event_completing
+		complete_national_focus = CHN_brother_nations
+		clr_country_flag = CHN_mongol_event_completing
+		set_country_flag = CHN_mongol_round_1_done
+		country_event = { id = CHN_mongol.2 days = 1 }
+	}
+	option = {
+		name = CHN_mongol.1.b
+		set_country_flag = CHN_mongol_event_completing
+		complete_national_focus = CHN_national_family
+		clr_country_flag = CHN_mongol_event_completing
+		set_country_flag = CHN_mongol_round_1_done
+		country_event = { id = CHN_mongol.2 days = 1 }
+	}
+}
+
+country_event = {
+	id = CHN_mongol.2
+	title = CHN_mongol.2.t
+	desc = CHN_mongol.2.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = CHN_mongol.2.a
+		set_country_flag = CHN_mongol_event_completing
+		complete_national_focus = CHN_equal_trade
+		clr_country_flag = CHN_mongol_event_completing
+		set_country_flag = CHN_mongol_round_2_done
+		country_event = { id = CHN_mongol.3 days = 1 }
+	}
+	option = {
+		name = CHN_mongol.2.b
+		set_country_flag = CHN_mongol_event_completing
+		complete_national_focus = CHN_united_planning
+		clr_country_flag = CHN_mongol_event_completing
+		set_country_flag = CHN_mongol_round_2_done
+		country_event = { id = CHN_mongol.3 days = 1 }
+	}
+}
+
+country_event = {
+	id = CHN_mongol.3
+	title = CHN_mongol.3.t
+	desc = CHN_mongol.3.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = CHN_mongol.3.a
+		set_country_flag = CHN_mongol_event_completing
+		complete_national_focus = CHN_joint_patrols
+		clr_country_flag = CHN_mongol_event_completing
+		set_country_flag = CHN_mongol_round_3_done
+	}
+	option = {
+		name = CHN_mongol.3.b
+		set_country_flag = CHN_mongol_event_completing
+		complete_national_focus = CHN_frontier_command
+		clr_country_flag = CHN_mongol_event_completing
+		set_country_flag = CHN_mongol_round_3_done
+	}
+}

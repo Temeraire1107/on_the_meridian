@@ -1,0 +1,5 @@
+CHN_industry = {
+	enable = { always = yes }
+	production_factory_efficiency_gain_factor = chn_factory_efficiency
+	line_change_production_efficiency_factor = chn_line_change
+}

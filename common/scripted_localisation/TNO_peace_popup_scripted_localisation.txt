@@ -3894,6 +3894,28 @@ defined_text = {
 		}
 		localization_key = TNO_PEACE_POPUP_FLAVOR_JAP
 	}
+	text = {
+		trigger = {
+			event_target:losing_country = {
+				original_tag = SHE
+			}
+		}
+		localization_key = TNO_PEACE_POPUP_FLAVOR_SHE
+	}
+	text = {
+		trigger = {
+			event_target:winning_country = { original_tag = CHN }
+			event_target:losing_country = { original_tag = QIN }
+		}
+		localization_key = TNO_PEACE_POPUP_FLAVOR_QIN
+	}
+	text = {
+		trigger = {
+			event_target:winning_country = { original_tag = CHN }
+			event_target:losing_country = { original_tag = ETR }
+		}
+		localization_key = TNO_PEACE_POPUP_FLAVOR_ETR
+	}
 	### OTM additions end ###
 	text = {
 		localization_key = TNO_PEACE_POPUP_FLAVOR_DEFAULT

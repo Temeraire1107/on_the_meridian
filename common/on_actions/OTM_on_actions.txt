@@ -1,4 +1,10 @@
 on_actions = {
+    # TNO 原版在历史文件中把 PRC 加入俄罗斯军阀数组；PRC 已作为蒙古问题的一方单独处理，启动时移除。
+    on_startup = {
+        effect = {
+            remove_from_array = { array = global.russian_warlords value = PRC }
+        }
+    }
     on_state_control_changed = {
         effect = {
             #if = {

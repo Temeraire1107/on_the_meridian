@@ -1294,40 +1294,6 @@ RUS_DecisionCategory_Smuta = {
 
 	}
 
-	RUS_Decision_Smuta_Occupation_PRC = {
-
-		icon = GFX_decision_generic_document_building
-		visible = {
-			PRC = { exists = no }
-			any_owned_state = { is_core_of = PRC }
-		}
-		available = {
-			NOT = { has_decision = RUS_Decision_Smuta_Chaos_Decrease_FuckFuckFUck }
-		}
-		cost = var:Smuta_CoringCost
-
-		fire_only_once = yes
-		complete_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision Complete RUS_Decision_Smuta_Occupation_PRC"
-			set_temp_variable = { TargetTag = PRC }
-			custom_effect_tooltip = RUS_Smuta_Occupation_TargetTag_Tt
-			add_command_power = PRC.command_power
-			hidden_effect = {
-				FROM = {
-					every_owned_state = {
-						limit = { is_core_of = PRC }
-						add_core_of = PREV
-						remove_core_of = PRC
-					}
-				}
-			}
-			RUS_Smuta_Occupation_Generic = yes
-			RUS_Smuta_Occupation_Unique_PRC = yes
-		}
-
-		ai_will_do = { factor = 100 }
-
-	}
 
 	RUS_Decision_Smuta_Occupation_KRS = {
 
@@ -4329,68 +4295,6 @@ RUS_DecisionCategory_Smuta = {
 	# {=| PEOPLES REVOLUTIONARY COUNCIL |=} #
 	#########################################
 
-	RUS_Decision_Smuta_Expansion_PRC_Generic = {
-
-		icon = GFX_decision_generic_assault
-
-		visible = {
-			is_central_siberian_nation = yes
-			is_neighbor_of = PRC
-			has_war = no
-			NOT = { has_non_aggression_pact_with = PRC }
-			RUS_Smuta_ScriptedTrigger_Expansion_PRC_Generic_NotVisible = yes
-		}
-		available = {
-			set_temp_variable = { Y = 250 }
-			RUS_Smuta_ScriptedTrigger_Chaos_LessThanY = yes
-		}
-
-		fire_only_once = yes
-
-		custom_cost_trigger = {
-			set_temp_variable = { N = 0.3 }
-			check_variable = { Smuta_Supplies > 0.29 }
-		}
-		custom_cost_text = decision_cost_N_smuta_supplies
-
-		modifier = {
-			command_power_gain = -0.5
-			political_power_gain = -1
-		}
-
-		complete_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision Complete RUS_Decision_Smuta_Expansion_PRC_Generic"
-			hidden_effect = {
-				set_temp_variable = { Y = -0.3 }
-				RUS_Smuta_Supplies_Add_Y = yes
-				set_country_flag = RUS_Smuta_preparing_expansion
-			}
-			if = {
-				limit = { tag = TOM }
-				country_event = TOM.45
-			}
-		}
-
-		days_remove = 15
-		remove_effect = {
-			log = "[GetDateText]: [Root.GetName]: Decision Remove RUS_Decision_Smuta_Expansion_PRC_Generic"
-			declare_war_on = { target = PRC type = annex_everything }
-			clr_country_flag = RUS_Smuta_preparing_expansion
-		}
-
-		cancel_trigger = { hidden_trigger = { NOT = { country_exists = PRC } } }
-		cancel_effect = {
-			clr_country_flag = RUS_Smuta_preparing_expansion
-		}
-
-		ai_will_do = { #AI can't prepare multiple wars, players can cause more if they want
-			factor = 100
-			modifier = {
-				factor = 0
-				has_country_flag = RUS_Smuta_preparing_expansion
-			}
-		}
-	}
 
 	#######################
 	# {=| KRASNOYARSK |=} #

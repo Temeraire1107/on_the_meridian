@@ -101,6 +101,19 @@ characters = {
 			ai_will_do = { factor = 0 }
 		}
 	}
+	CHN_Chen_Yun = {
+		name = CHN_Chen_Yun
+		advisor = {
+			slot = economy_minister
+			idea_token = CHN_Chen_Yun_eco
+			traits = { }
+			allowed = { original_tag = CHN }
+			ledger = civilian
+			cost = -1
+			can_be_fired = no
+			ai_will_do = { factor = 0 }
+		}
+	}
 	CHN_bo_gu = {
 		name = CHN_bo_gu
 		advisor = {
@@ -187,6 +200,22 @@ characters = {
 			logistics_skill = 1
 		}
 	}
+	CHN_kmt_left_committee = {
+		name = CHN_progressivism_party
+		country_leader = {
+			expire = "1999.1.1"
+			ideology = progressivism_left_sanmin_subtype
+			id = -1
+		}
+	}
+	CHN_kmt_orthodox_committee = {
+		name = CHN_conservatism_party
+		country_leader = {
+			expire = "1999.1.1"
+			ideology = conservatism_sanmin_subtype
+			id = -1
+		}
+	}
 	CHN_Zhang_ZhiZhong = {
 		name = CHN_Zhang_ZhiZhong
 		portraits = {
@@ -199,7 +228,7 @@ characters = {
 		}
 		country_leader = {
 			expire = "1999.1.1"
-			ideology = progressivism_sanming_socialism_subtype
+			ideology = socialist_new_sanmin_subtype
 			id = -1
 		}
 	}
