@@ -164,6 +164,10 @@ country_event = {#最终胜利
 
 	option = {
 		name = KUZ.wrw.3.a
+		if = {
+			limit = { owns_state = 1532 controls_state = 1532 }
+			country_event = { id = KUZ_sea.2 }
+		}
 	}
 }
 
@@ -370,6 +374,7 @@ country_event = {#结局2-莫斯科+高加索+东方+乌克兰
 			set_state_name = STATE_1532_sevastopol
 		}
 		set_province_name = { id = 3686 name = VICTORY_POINTS_3686_sevastopol }
+		country_event = { id = KUZ_sea.2 days = 7 }
 		news_event = {id = RUS_news.96 days = 1}
 		country_event = {id = KUZ.wrw.13 days = 3}#迁都莫斯科
 	}

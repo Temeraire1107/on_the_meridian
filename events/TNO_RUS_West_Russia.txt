@@ -743,6 +743,7 @@ country_event = { #Death of Yegorov
 		hidden_effect = {
 			load_focus_tree = WRS_kuznetsov_warlord
 			promote_character = WRS_Nikolai_Kuznetsov
+			country_event = { id = KUZ_sea.1 days = 1 }
 			retire_character = WRS_Nikolay_Ryzhkov_2
 			promote_character = WRS_Nikolay_Ryzhkov
 			if = {
